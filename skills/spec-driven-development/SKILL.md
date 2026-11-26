@@ -15,6 +15,17 @@ Antes de comenzar, lee `.agents/skills-context.md` si existe. El flujo es agnós
 
 Cargar este skill para `docs/constitution.md`, `specs/` o trabajo de specs, planes, tareas, implementación o validación. Gobierna el flujo SDD de este proyecto; permite herramientas compatibles con esta cadena de autoridad.
 
+## Constitution Bootstrap
+
+Si `docs/constitution.md` no existe y el proyecto necesita iniciar SDD:
+
+1. Lee `.agents/skills-context.md` si existe y después inspecciona las fuentes de mayor valor del repositorio: README, manifests, configuración de build/test/lint/typecheck, CI y documentación existente.
+2. Propón un borrador basado únicamente en evidencia del repositorio. Incluye principios verificables sobre alcance, arquitectura, calidad, testing, comandos oficiales, documentación y límites; no inventes reglas ni asumas un stack.
+3. Muestra el borrador y las dudas abiertas al usuario. No crees `docs/constitution.md` hasta recibir aprobación explícita.
+4. Tras la aprobación, crea `docs/constitution.md` y verifica que los comandos y controles definidos existan realmente.
+
+Si `docs/constitution.md` ya existe, léela antes de proponer o ejecutar cualquier fase. Si contradice el repositorio o el contexto, detente y pregunta; no la sobrescribas automáticamente.
+
 ## Hard Rules
 
 1. Nunca pases de fase sin aprobación explícita. Un lote solo es válido tras aprobar `tasks.md` e identificar sus tareas o rango.
@@ -64,18 +75,19 @@ Cargar este skill para `docs/constitution.md`, `specs/` o trabajo de specs, plan
 
 ## Execution Steps
 
-1. **Spec** — Redactar `spec.md` con `assets/spec-template.md`; RF en EARS.
-2. **Clarificación** — Revisar ambigüedades, casos límite y contradicciones; registrar dudas y esperar aprobación (`references/phases.md`).
-3. **Plan** — `plan.md`: archivos, lógica, algoritmos, interfaces, decisiones técnicas y estrategia de tests; cada sección indica sus RF-x. Sin requisitos nuevos: si falta uno, volver a Spec.
-4. **Tareas** — `tasks.md` con `assets/tasks-template.md`, derivadas solo del plan aprobado. Esperar aprobación.
-5. **Implementación** — Por tarea: RF → RED o `RED: N/A` → código mínimo → GREEN o verificación proporcional → marcar en `tasks.md`. Esperar aprobación salvo lote autorizado. Para capacidades de módulo, aplica `.agents/skills/feature-implementation/SKILL.md`.
-6. **Documentación final** — Crear o actualizar el documento definido: ruta, fuentes, comportamiento actual,
+1. **Constitución** — Si falta `docs/constitution.md`, ejecutar `Constitution Bootstrap` y esperar aprobación antes de continuar.
+2. **Spec** — Redactar `spec.md` con `assets/spec-template.md`; RF en EARS.
+3. **Clarificación** — Revisar ambigüedades, casos límite y contradicciones; registrar dudas y esperar aprobación (`references/phases.md`).
+4. **Plan** — `plan.md`: archivos, lógica, algoritmos, interfaces, decisiones técnicas y estrategia de tests; cada sección indica sus RF-x. Sin requisitos nuevos: si falta uno, volver a Spec.
+5. **Tareas** — `tasks.md` con `assets/tasks-template.md`, derivadas solo del plan aprobado. Esperar aprobación.
+6. **Implementación** — Por tarea: RF → RED o `RED: N/A` → código mínimo → GREEN o verificación proporcional → marcar en `tasks.md`. Esperar aprobación salvo lote autorizado. Para capacidades de módulo, aplica `.agents/skills/feature-implementation/SKILL.md`.
+7. **Documentación final** — Crear o actualizar el documento definido: ruta, fuentes, comportamiento actual,
    límites y dirección futura cuando aplique. Marcar su tarea solo con evidencia proporcional.
-7. **Validación** — RF, casos límite, criterios de finalización, documentación final, tests y trazabilidad
+8. **Validación** — RF, casos límite, criterios de finalización, documentación final, tests y trazabilidad
    spec → plan → tareas → código → docs (`references/phases.md`). Si cambió `resources/js`, ejecuta y registra
    `make format-frontend-check` como control separado de ESLint/i18n y de los tests. Si cambió PHP, ejecuta y
    registra `make phpstan` en nivel 8 como control separado de los tests.
-8. **Cambio de requisitos** — Spec → clarificación → plan → tareas → implementación. Nunca adaptar primero el código.
+9. **Cambio de requisitos** — Spec → clarificación → plan → tareas → implementación. Nunca adaptar primero el código.
 
 ## Output Contract
 
