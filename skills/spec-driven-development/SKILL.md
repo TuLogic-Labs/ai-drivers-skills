@@ -3,7 +3,7 @@ name: spec-driven-development
 description: "Trigger: SDD, spec-driven, specs/, constitution, spec, plan o tareas en este proyecto. Flujo SDD: spec, clarificación, plan, tareas, implementación y validación."
 license: MIT
 metadata:
-  author: swoo10
+  author: "Felipe Viñoles"
   version: "1.0"
 ---
 

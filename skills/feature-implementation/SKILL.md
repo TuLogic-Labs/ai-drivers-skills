@@ -1,6 +1,8 @@
 ---
 name: feature-implementation
 description: "Implementa o refactoriza capacidades completas de un módulo siguiendo los contratos existentes del proyecto y su stack."
+metadata:
+  author: "Felipe Viñoles"
 ---
 
 ## Contrato de activacion

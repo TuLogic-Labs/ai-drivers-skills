@@ -1,6 +1,8 @@
 ---
 name: ai-drivers-context
 description: "Reglas compartidas para usar skills instaladas por AI Drivers en cualquier stack."
+metadata:
+  author: "Felipe Viñoles"
 ---
 
 # Contexto del proyecto

@@ -1,6 +1,8 @@
 ---
 name: issue-management
 description: "Crear o modificar issues del repositorio usando la herramienta oficial configurada por el proyecto."
+metadata:
+  author: "Felipe Viñoles"
 ---
 
 Antes de empezar, lee `.agents/skills-context.md` si existe. Usa el proveedor, CLI, tablero, etiquetas y formato definidos allí; no asumas GitHub ni un tablero concreto.

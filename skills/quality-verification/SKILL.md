@@ -1,6 +1,8 @@
 ---
 name: quality-verification
 description: "Selecciona y ejecuta pruebas enfocadas mediante los comandos soportados por el proyecto y separa regresiones de fallos de infraestructura."
+metadata:
+  author: "Felipe Viñoles"
 ---
 
 ## Contrato de activacion

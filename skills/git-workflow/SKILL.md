@@ -1,6 +1,8 @@
 ---
 name: git-workflow
 description: "Crear commits y pull requests de forma segura y trazable según las convenciones del proyecto."
+metadata:
+  author: "Felipe Viñoles"
 ---
 
 # Sincronizar el repositorio y ramas con los cambios locales
