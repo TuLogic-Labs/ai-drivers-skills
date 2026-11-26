@@ -1,6 +1,8 @@
 ---
-name: explain-code
+name: code-explanation
 description: "Explicar código, funciones, recorridos y módulos basándose en la evidencia del proyecto actual."
+metadata:
+  author: "Felipe Viñoles"
 ---
 
 # Explicar código para aprender del proyecto

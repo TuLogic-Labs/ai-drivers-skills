@@ -2,7 +2,7 @@
 
 Lee la issue y localiza, según corresponda:
 
-- spec activa en `specs/NNN-*/` (`spec.md`, `plan.md`, `tasks.md`) cuando exista; si existe, su flujo manda (ver `.agents/skills/sdd-specs/SKILL.md`);
+- spec activa en `specs/NNN-*/` (`spec.md`, `plan.md`, `tasks.md`) cuando exista; si existe, su flujo manda (ver `.agents/skills/spec-driven-development/SKILL.md`);
 - contrato del módulo;
 - arquitectura general;
 - domain glossary;

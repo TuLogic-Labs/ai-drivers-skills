@@ -22,7 +22,7 @@ Opciones de install:
 
 Ejemplos:
   npx ai-drivers install --all --context "API Node con PostgreSQL y Vitest"
-  npx ai-drivers install explain-code test-verification --context-file ./PROJECT.md
+  npx ai-drivers install code-explanation quality-verification --context-file ./PROJECT.md
 `);
 }
 

@@ -1,6 +1,8 @@
 ---
-name: implement-module
+name: feature-implementation
 description: "Implementa o refactoriza capacidades completas de un módulo siguiendo los contratos existentes del proyecto y su stack."
+metadata:
+  author: "Felipe Viñoles"
 ---
 
 ## Contrato de activacion
@@ -11,7 +13,7 @@ Usa esta skill para implementar una capacidad completa, un módulo nuevo o una r
 
 No la uses para cambios aislados, correcciones pequeñas, ajustes exclusivamente visuales, modificaciones triviales o explicaciones de código.
 
-Cuando el trabajo esté regido por una spec activa en `specs/NNN-*/`, combina esta skill con `sdd-specs`: `sdd-specs` define el proceso (fases, aprobaciones, una tarea a la vez) y el QUÉ; esta skill define el CÓMO técnico del módulo. Lee `.agents/skills/sdd-specs/SKILL.md` antes de empezar.
+ Cuando el trabajo esté regido por una spec activa en `specs/NNN-*/`, combina esta skill con `spec-driven-development`: `spec-driven-development` define el proceso (fases, aprobaciones, una tarea a la vez) y el QUÉ; esta skill define el CÓMO técnico del módulo. Lee `.agents/skills/spec-driven-development/SKILL.md` antes de empezar.
 
 CQRS, eventos, jobs y realtime son herramientas disponibles dentro de la skill, no requisitos obligatorios de cada implementación. Úsalos únicamente cuando el dominio, la issue o los contratos existentes lo justifiquen.
 
@@ -71,7 +73,7 @@ CQRS, eventos, jobs y realtime son herramientas disponibles dentro de la skill, 
 
 | Situación                                      | Acción                                                                                                                |
 | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Trabajo regido por una spec activa             | Carga `.agents/skills/sdd-specs/SKILL.md`, sigue su fase actual y sus aprobaciones; esta skill aporta solo el CÓMO.    |
+| Trabajo regido por una spec activa             | Carga `.agents/skills/spec-driven-development/SKILL.md`, sigue su fase actual y sus aprobaciones; esta skill aporta solo el CÓMO.    |
 | Nuevo aggregate expuesto                       | Conserva `id`, agrega `ulid` según el contrato arquitectónico existente y expone el ULID en contratos públicos.       |
 | Nueva regla de dominio                         | Define primero la invariante y determina dónde debe protegerse antes de diseñar UI o persistencia.                    |
 | Cambio dentro de un aggregate                  | Usa una transacción acotada y audita mediante el mecanismo existente.                                                 |
@@ -169,7 +171,7 @@ Documenta explícitamente cualquier problema encontrado que haya quedado fuera d
 
 ## Referencias
 
-- `.agents/skills/sdd-specs/SKILL.md` — flujo SDD del repo; obligatorio cuando el trabajo está regido por una spec activa en `specs/NNN-*/`.
+- `.agents/skills/spec-driven-development/SKILL.md` — flujo SDD del repo; obligatorio cuando el trabajo está regido por una spec activa en `specs/NNN-*/`.
 - `docs/architecture/modular-monolith.md`
 - `docs/architecture/contracts/01-architecture-contract.md`
 - `docs/architecture/contracts/02-domain-glossary.md`

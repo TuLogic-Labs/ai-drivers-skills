@@ -1,7 +1,7 @@
 {
   "name": "@vinoles/ai-drivers-skills",
   "version": "0.1.0",
-  "description": "Skills de desarrollo reutilizables para agentes de código",
+  "description": "Reusable development skills for coding agents",
   "type": "module",
   "bin": {
     "ai-drivers": "dist/cli.js"

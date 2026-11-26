@@ -1,10 +1,10 @@
 export const skillNames = [
-  'commit-code',
-  'create-issue',
-  'explain-code',
-  'implement-module',
-  'sdd-specs',
-  'test-verification',
+  'git-workflow',
+  'issue-management',
+  'code-explanation',
+  'feature-implementation',
+  'spec-driven-development',
+  'quality-verification',
 ] as const;
 
 export type SkillName = (typeof skillNames)[number];

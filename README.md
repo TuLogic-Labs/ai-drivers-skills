@@ -12,15 +12,15 @@ npx ai-drivers install --all \
 Instalar un subconjunto:
 
 ```bash
-npx ai-drivers install explain-code test-verification
-npx ai-drivers install implement-module sdd-specs --context-file PROJECT.md
+npx ai-drivers install code-explanation quality-verification
+npx ai-drivers install feature-implementation spec-driven-development --context-file PROJECT.md
 ```
 
 El comando crea `.agents/skills/<skill>/` y, si se proporciona contexto, `.agents/skills-context.md`. Las skills deben leer ese archivo antes de actuar: ahí se define el stack, comandos, arquitectura, convenciones, herramientas y límites del proyecto destino.
 
 ## Catálogo inicial
 
-`commit-code`, `create-issue`, `explain-code`, `implement-module`, `sdd-specs` y `test-verification`.
+`git-workflow`, `issue-management`, `code-explanation`, `feature-implementation`, `spec-driven-development` y `quality-verification`.
 
 ## Decisiones del MVP
 
