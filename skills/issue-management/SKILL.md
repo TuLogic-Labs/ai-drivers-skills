@@ -1,5 +1,5 @@
 ---
-name: create-issue
+name: issue-management
 description: "Crear o modificar issues del repositorio usando la herramienta oficial configurada por el proyecto."
 ---
 

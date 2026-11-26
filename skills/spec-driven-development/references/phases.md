@@ -150,7 +150,7 @@ Implementa **una sola tarea cada vez**. No implementes trabajo correspondiente a
 
 Un estado transitorio solo puede introducirse si el plan lo declara, el repositorio conserva una verificación válida y una tarea posterior contiene su eliminación explícita.
 
-Cuando la tarea sea una capacidad completa de módulo, aplica `.agents/skills/implement-module/SKILL.md` para el CÓMO técnico del módulo (tenancy, CQRS, eventos, jobs, realtime, i18n, pruebas); `sdd-specs` sigue mandando sobre el QUÉ y el proceso.
+Cuando la tarea sea una capacidad completa de módulo, aplica `.agents/skills/feature-implementation/SKILL.md` para el CÓMO técnico del módulo (tenancy, CQRS, eventos, jobs, realtime, i18n, pruebas); `spec-driven-development` sigue mandando sobre el QUÉ y el proceso.
 
 ### Flujo por tarea
 

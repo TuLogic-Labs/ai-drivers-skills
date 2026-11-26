@@ -1,5 +1,5 @@
 ---
-name: commit-code
+name: git-workflow
 description: "Crear commits y pull requests de forma segura y trazable según las convenciones del proyecto."
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: sdd-specs
+name: spec-driven-development
 description: "Trigger: SDD, spec-driven, specs/, constitution, spec, plan o tareas en este proyecto. Flujo SDD: spec, clarificación, plan, tareas, implementación y validación."
 license: MIT
 metadata:
@@ -7,7 +7,7 @@ metadata:
   version: "1.0"
 ---
 
-# sdd-specs — Flujo SDD de este proyecto
+# spec-driven-development — Flujo SDD de este proyecto
 
 Antes de comenzar, lee `.agents/skills-context.md` si existe. El flujo es agnóstico al stack; los comandos, rutas canónicas y herramientas de validación deben salir del contexto y del repositorio actual.
 
@@ -68,7 +68,7 @@ Cargar este skill para `docs/constitution.md`, `specs/` o trabajo de specs, plan
 2. **Clarificación** — Revisar ambigüedades, casos límite y contradicciones; registrar dudas y esperar aprobación (`references/phases.md`).
 3. **Plan** — `plan.md`: archivos, lógica, algoritmos, interfaces, decisiones técnicas y estrategia de tests; cada sección indica sus RF-x. Sin requisitos nuevos: si falta uno, volver a Spec.
 4. **Tareas** — `tasks.md` con `assets/tasks-template.md`, derivadas solo del plan aprobado. Esperar aprobación.
-5. **Implementación** — Por tarea: RF → RED o `RED: N/A` → código mínimo → GREEN o verificación proporcional → marcar en `tasks.md`. Esperar aprobación salvo lote autorizado. Para capacidades de módulo, aplica `.agents/skills/implement-module/SKILL.md`.
+5. **Implementación** — Por tarea: RF → RED o `RED: N/A` → código mínimo → GREEN o verificación proporcional → marcar en `tasks.md`. Esperar aprobación salvo lote autorizado. Para capacidades de módulo, aplica `.agents/skills/feature-implementation/SKILL.md`.
 6. **Documentación final** — Crear o actualizar el documento definido: ruta, fuentes, comportamiento actual,
    límites y dirección futura cuando aplique. Marcar su tarea solo con evidencia proporcional.
 7. **Validación** — RF, casos límite, criterios de finalización, documentación final, tests y trazabilidad
