@@ -1,0 +1,88 @@
+# Probar el paquete sin publicarlo en npm
+
+El paquete puede probarse desde un checkout local o instalarse directamente desde GitHub. Requiere Node.js 20 o superior.
+
+## Desde el checkout local
+
+En este repositorio:
+
+```bash
+npm install
+npm run check
+npm test
+npm pack --pack-destination /tmp
+```
+
+`npm pack` crea un archivo como `/tmp/vinoles-ai-drivers-skills-0.1.0.tgz`.
+
+En el repositorio consumidor:
+
+```bash
+npm install --no-save /tmp/vinoles-ai-drivers-skills-0.1.0.tgz
+```
+
+Si se trata de un proyecto de prueba nuevo:
+
+```bash
+mkdir /tmp/ai-drivers-consumer
+cd /tmp/ai-drivers-consumer
+npm init -y
+npm install --no-save /tmp/vinoles-ai-drivers-skills-0.1.0.tgz
+```
+
+El contexto que leerán las skills se crea directamente en el proyecto consumidor:
+
+```bash
+mkdir -p .agents
+cat > .agents/skills-context.md <<'EOF'
+Proyecto Node.js con TypeScript.
+Usa npm y Vitest.
+La arquitectura está organizada por módulos.
+El análisis estático se ejecuta con npm run check.
+EOF
+```
+
+Comprueba la CLI e instala skills:
+
+```bash
+npx ai-drivers list
+npx ai-drivers install code-explanation
+npx ai-drivers install --all
+```
+
+## Directamente desde GitHub
+
+En el repositorio consumidor:
+
+```bash
+npm install --no-save github:TuLogic-Labs/ai-drivers-skills#main
+npx ai-drivers list
+npx ai-drivers install spec-driven-development
+```
+
+También se puede probar una rama concreta:
+
+```bash
+npm install --no-save \
+  github:TuLogic-Labs/ai-drivers-skills#feat/sdd-constitution-bootstrap
+```
+
+Al instalar desde GitHub, npm clona el repositorio y prepara el paquete usando sus scripts de build antes de instalarlo.
+
+## Probar el bootstrap de la constitución
+
+Después de instalar `spec-driven-development`, abre OpenCode en el proyecto consumidor:
+
+```bash
+opencode
+```
+
+Solicita:
+
+> Usa la skill `spec-driven-development`. Lee `.agents/skills-context.md` y analiza este repositorio. No existe `docs/constitution.md`; inspecciona README, manifests, configuración de build, tests, CI y documentación. Propón un borrador de constitución basado únicamente en la evidencia encontrada. No crees el archivo hasta que lo apruebe.
+
+Tras revisar el borrador:
+
+> Aprobado. Crea `docs/constitution.md` y verifica que los comandos y controles definidos existan realmente.
+
+El contexto final vive en `.agents/skills-context.md`; `PROJECT.md` es opcional y solo sirve como archivo externo para usar `--context-file`.
