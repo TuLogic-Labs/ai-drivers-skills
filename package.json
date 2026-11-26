@@ -1,0 +1,23 @@
+{
+  "name": "@vinoles/ai-drivers-skills",
+  "version": "0.1.0",
+  "description": "Skills de desarrollo reutilizables para agentes de código",
+  "type": "module",
+  "bin": {
+    "ai-drivers": "dist/cli.js"
+  },
+  "files": ["dist", "skills", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "test": "npm run build && node --test dist/installer.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  },
+  "license": "MIT"
+}
