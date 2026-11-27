@@ -6,6 +6,18 @@ Complemento de `SKILL.md`. Aquí vive el detalle operativo de cada fase del fluj
 
 ---
 
+## Constitución opcional
+
+Si no existe `docs/constitution.md`, el inicio del flujo no debe bloquearse automáticamente. Pregunta si el usuario quiere preparar un borrador:
+
+- Con respuesta afirmativa, inspecciona el repositorio, presenta el borrador y espera aprobación antes de crear la Constitución.
+- Con respuesta negativa, registra la Constitución como `omitida` y continúa con la Spec.
+- Si existe, léela y respétala; si contradice el repositorio o el contexto, detente y pregunta.
+
+La ausencia de Constitución no elimina las aprobaciones obligatorias de la Spec, el plan, las tareas ni las fases posteriores.
+
+---
+
 ## Clarificación
 
 Antes de crear el plan, revisa la spec buscando:

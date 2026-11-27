@@ -18,6 +18,24 @@ try {
   assert.deepEqual(selected, ['code-explanation']);
   assert.match(await readFile(join(packageRoot, '.agents/skills/code-explanation/SKILL.md'), 'utf8'), /name: code-explanation/);
   assert.equal(await readFile(join(packageRoot, '.agents/skills-context.md'), 'utf8'), 'Node.js + TypeScript\n');
+
+  const languageRoot = await mkdtemp(join(tmpdir(), 'dev-skills-language-'));
+  try {
+    await install({
+      cwd: languageRoot,
+      skills: ['code-explanation'],
+      all: false,
+      language: 'pt-br',
+      force: false,
+    });
+
+    assert.match(
+      await readFile(join(languageRoot, '.agents/skills-context.md'), 'utf8'),
+      /Usa pt-BR como idioma preferido/,
+    );
+  } finally {
+    await rm(languageRoot, { recursive: true, force: true });
+  }
 } finally {
   await rm(packageRoot, { recursive: true, force: true });
 }

@@ -16,19 +16,37 @@ Opciones de install:
   --all                 Instala las seis skills del catálogo
   --context "..."       Guarda contexto del proyecto en .agents/skills-context.md
   --context-file <ruta> Lee contexto desde un archivo existente
+  --language <código>   Idioma de respuestas y documentación (en, es, fr, pt-BR)
+  --lang <código>       Alias de --language
   --cwd <ruta>          Proyecto destino (por defecto: directorio actual)
   --force               Sobrescribe archivos existentes
   --help                Muestra esta ayuda
 
 Ejemplos:
-  npx ai-drivers install --all --context "API Node con PostgreSQL y Vitest"
+  npx ai-drivers install --all --language es --context "API Node con PostgreSQL y Vitest"
   npx ai-drivers install code-explanation quality-verification --context-file ./PROJECT.md
 `);
 }
 
-function value(args: string[], flag: string): string | undefined {
-  const index = args.indexOf(flag);
+function value(args: string[], ...flags: string[]): string | undefined {
+  const index = args.findIndex((arg) => flags.includes(arg));
   return index >= 0 ? args[index + 1] : undefined;
+}
+
+function positionalSkills(args: string[]): string[] {
+  const valueFlags = new Set(['--context', '--context-file', '--language', '--lang', '--cwd']);
+  const skills: string[] = [];
+
+  for (let index = 0; index < args.length; index += 1) {
+    const arg = args[index];
+    if (valueFlags.has(arg)) {
+      index += 1;
+    } else if (!arg.startsWith('--')) {
+      skills.push(arg);
+    }
+  }
+
+  return skills;
 }
 
 async function main(): Promise<void> {
@@ -42,10 +60,10 @@ async function main(): Promise<void> {
     return;
   }
 
-  const reserved = new Set(['--all', '--force', '--help', '--context', '--context-file', '--cwd']);
-  const skills = args.filter((arg) => !arg.startsWith('--') && !reserved.has(arg));
+  const skills = positionalSkills(args);
   const context = value(args, '--context');
   const contextFile = value(args, '--context-file');
+  const language = value(args, '--language', '--lang');
   const cwd = resolve(value(args, '--cwd') ?? process.cwd());
   const selected = await install({
     cwd,
@@ -53,6 +71,7 @@ async function main(): Promise<void> {
     all: args.includes('--all'),
     context,
     contextFile,
+    language,
     force: args.includes('--force'),
   });
 

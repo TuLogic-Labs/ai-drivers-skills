@@ -17,12 +17,14 @@ Cargar este skill para `docs/constitution.md`, `specs/` o trabajo de specs, plan
 
 ## Constitution Bootstrap
 
-Si `docs/constitution.md` no existe y el proyecto necesita iniciar SDD:
+Si `docs/constitution.md` no existe:
 
-1. Lee `.agents/skills-context.md` si existe y después inspecciona las fuentes de mayor valor del repositorio: README, manifests, configuración de build/test/lint/typecheck, CI y documentación existente.
-2. Propón un borrador basado únicamente en evidencia del repositorio. Incluye principios verificables sobre alcance, arquitectura, calidad, testing, comandos oficiales, documentación y límites; no inventes reglas ni asumas un stack.
-3. Muestra el borrador y las dudas abiertas al usuario. No crees `docs/constitution.md` hasta recibir aprobación explícita.
-4. Tras la aprobación, crea `docs/constitution.md` y verifica que los comandos y controles definidos existan realmente.
+1. Explica que la Constitución es opcional y pregunta explícitamente si el usuario quiere que prepares un borrador.
+2. Si responde **no**, registra en la respuesta de fase que se continúa sin Constitución y pasa a Spec. No bloquees el flujo ni crees `docs/constitution.md`.
+3. Si responde **sí**, lee `.agents/skills-context.md` si existe y después inspecciona las fuentes de mayor valor del repositorio: README, manifests, configuración de build/test/lint/typecheck, CI y documentación existente.
+4. Propón un borrador basado únicamente en evidencia del repositorio. Incluye principios verificables sobre alcance, arquitectura, calidad, testing, comandos oficiales, documentación y límites; no inventes reglas ni asumas un stack.
+5. Muestra el borrador y las dudas abiertas al usuario. No crees `docs/constitution.md` hasta recibir aprobación explícita del borrador.
+6. Tras la aprobación, crea `docs/constitution.md` y verifica que los comandos y controles definidos existan realmente.
 
 Si `docs/constitution.md` ya existe, léela antes de proponer o ejecutar cualquier fase. Si contradice el repositorio o el contexto, detente y pregunta; no la sobrescribas automáticamente.
 
@@ -75,7 +77,7 @@ Si `docs/constitution.md` ya existe, léela antes de proponer o ejecutar cualqui
 
 ## Execution Steps
 
-1. **Constitución** — Si falta `docs/constitution.md`, ejecutar `Constitution Bootstrap` y esperar aprobación antes de continuar.
+1. **Constitución** — Si falta `docs/constitution.md`, ofrecer `Constitution Bootstrap`; con rechazo explícito, continuar a Spec sin Constitución. Con aceptación, preparar el borrador y esperar su aprobación antes de crearlo.
 2. **Spec** — Redactar `spec.md` con `assets/spec-template.md`; RF en EARS.
 3. **Clarificación** — Revisar ambigüedades, casos límite y contradicciones; registrar dudas y esperar aprobación (`references/phases.md`).
 4. **Plan** — `plan.md`: archivos, lógica, algoritmos, interfaces, decisiones técnicas y estrategia de tests; cada sección indica sus RF-x. Sin requisitos nuevos: si falta uno, volver a Spec.
@@ -91,7 +93,7 @@ Si `docs/constitution.md` ya existe, léela antes de proponer o ejecutar cualqui
 
 ## Output Contract
 
-- **Cierre de fase:** estado de la spec (`borrador | aprobada | implementada`), dudas abiertas pendientes y la pregunta de aprobación.
+- **Cierre de fase:** estado de la spec (`borrador | aprobada | implementada`), estado de Constitución (`existente | aprobada | omitida`), dudas abiertas pendientes y la pregunta de aprobación.
 - **Cierre de tarea:** RF cubiertos, RED/GREEN o `RED: N/A`, comandos y resultados, estado transitorio pendiente y marcador actualizado.
 - **Validación final:** tabla `RF-x → cubierto | no cubierto | bloqueado`, documentación final con ruta y
   evidencia, criterios de finalización y clasificación de problemas (`references/phases.md`). Solo entonces,

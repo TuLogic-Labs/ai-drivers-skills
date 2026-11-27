@@ -85,4 +85,8 @@ Tras revisar el borrador:
 
 > Aprobado. Crea `docs/constitution.md` y verifica que los comandos y controles definidos existan realmente.
 
+Si no se desea una Constitución, la skill debe registrar la decisión y continuar directamente con la Spec:
+
+> No quiero crear una Constitución ahora. Continúa con la Spec sin bloquear el flujo.
+
 El contexto final vive en `.agents/skills-context.md`; `PROJECT.md` es opcional y solo sirve como archivo externo para usar `--context-file`.
