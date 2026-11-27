@@ -37,6 +37,10 @@ try {
       await readFile(join(languageRoot, '.agents/skills/code-explanation/SKILL.md'), 'utf8'),
       /description: "Explain code, functions, flows/,
     );
+    assert.match(
+      await readFile(join(languageRoot, '.agents/skills/code-explanation/SKILL.md'), 'utf8'),
+      /# Explain code to learn from the project/,
+    );
   } finally {
     await rm(languageRoot, { recursive: true, force: true });
   }

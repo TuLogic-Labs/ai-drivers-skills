@@ -1,5 +1,5 @@
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isSkillName, skillNames, type SkillName } from './catalog.js';
 
@@ -43,8 +43,8 @@ export async function install(options: InstallOptions): Promise<SkillName[]> {
     const source = join(packageRoot, 'skills', name);
     const destination = join(targetRoot, name);
     await cp(source, destination, { recursive: true, force: options.force });
-    if (locale?.description) {
-      await localizeSkillDescription(destination, locale.description);
+    if (locale) {
+      await installLocalizedFiles(destination, locale);
     }
 
     localeForContext ??= locale;
@@ -104,14 +104,15 @@ async function loadLocale(skill: SkillName, language: string): Promise<LocaleCat
   }
 }
 
-async function localizeSkillDescription(destination: string, description: string): Promise<void> {
-  const skillFile = join(destination, 'SKILL.md');
-  const content = await readFile(skillFile, 'utf8');
-  const localized = content.replace(
-    /^(description:\s*)"(?:[^"\\]|\\.)*"$/m,
-    (_match, prefix: string) => `${prefix}"${description.replaceAll('"', '\\"')}"`,
-  );
-  await writeFile(skillFile, localized, 'utf8');
+async function installLocalizedFiles(destination: string, locale: LocaleCatalog): Promise<void> {
+  for (const [relativePath, content] of Object.entries(locale.files)) {
+    const target = resolve(destination, relativePath);
+    if (!target.startsWith(`${resolve(destination)}${sep}`) && target !== resolve(destination)) {
+      throw new Error(`Ruta de locale no válida: ${relativePath}`);
+    }
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, content, 'utf8');
+  }
 }
 
 function isFileNotFound(error: unknown): boolean {
