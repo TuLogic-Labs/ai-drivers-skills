@@ -1,272 +1,114 @@
 ### 1. Inspeccionar
 
-Lee la issue y localiza, según corresponda:
+Lee la solicitud aprobada y localiza, según corresponda:
 
-- spec activa en `specs/NNN-*/` (`spec.md`, `plan.md`, `tasks.md`) cuando exista; si existe, su flujo manda (ver `.agents/skills/spec-driven-development/SKILL.md`);
-- contrato del módulo;
-- arquitectura general;
-- domain glossary;
-- migraciones;
-- modelos y aggregates;
-- enums y estados;
-- invariantes existentes;
-- requests;
-- policies y autorización;
-- rutas;
-- controllers;
-- commands/casos de uso;
-- queries;
-- resources y contratos públicos;
-- auditoría;
-- eventos y listeners;
-- jobs;
-- broadcasting y canales;
-- hooks realtime;
+- spec, plan y tareas activas;
+- contexto del proyecto;
+- contratos del área afectada;
+- arquitectura y glosario;
+- configuración y dependencias;
+- modelos, estados, validaciones y reglas existentes;
+- interfaces públicas y superficies de entrada;
+- persistencia e integraciones;
+- efectos secundarios y procesos diferidos;
+- autorización, seguridad y observabilidad;
 - traducciones;
-- factories y seeders;
-- pruebas backend/frontend relacionadas.
+- pruebas relacionadas.
 
-No empieces a modificar hasta entender qué foundation ya existe.
+No modifiques nada hasta entender la base existente y sus límites.
 
-### 2. Resumen de implementacion (Implementation Brief)
+### 2. Resumen técnico
 
 Antes de modificar código, informa de forma concisa:
 
 #### Base existente
 
-- Models / aggregates:
-- Enums / states:
-- Requests / policies:
-- Commands / use cases:
-- Queries:
-- Events / listeners:
-- Jobs:
-- Audit:
-- Realtime:
-- UI patterns:
-- Existing tests:
+- módulos o componentes afectados;
+- contratos y datos relevantes;
+- interfaces de entrada y salida;
+- integraciones;
+- pruebas existentes;
+- herramientas oficiales de validación.
 
 #### Cambios propuestos
 
-- Invariants:
-- Schema / migrations:
-- Commands:
-- Queries:
-- Events:
-- Listeners:
-- Jobs:
-- Audit:
-- HTTP / Inertia:
-- Realtime:
-- Frontend:
-- i18n:
-- Tests:
+- comportamiento;
+- reglas e invariantes;
+- datos y persistencia;
+- interfaces;
+- efectos secundarios;
+- seguridad y autorización;
+- observabilidad;
+- traducciones;
+- pruebas;
+- documentación.
 
-#### Limites transaccionales (Transaction Boundaries)
+#### Consistencia
 
-Indica qué operaciones requieren transacción y dónde termina cada límite transaccional.
-
-#### Concurrencia e idempotencia (Concurrency / Idempotency)
-
-Indica:
-
-- qué operaciones pueden ejecutarse concurrentemente;
-- qué operaciones pueden repetirse;
-- qué protección utilizarás;
-- qué transiciones de estado deben impedirse.
+Indica qué operaciones pueden ejecutarse en paralelo o repetirse, qué garantías existentes las
+protegen y qué transiciones inválidas deben impedirse.
 
 #### Riesgos y contratos desconocidos
 
-Declara cualquier comportamiento no definido por la issue, los contratos o el código existente.
-
+Declara cualquier comportamiento no definido por la solicitud, los contratos o el código existente.
 No inventes decisiones de producto importantes para continuar silenciosamente.
 
 #### Planificación
 
-Una vez identificadas las bases existentes, los cambios propuestos, los límites transaccionales, los riesgos de concurrencia y los contratos desconocidos, prepara un plan detallado para su implementación.
+Una vez identificadas las bases, los cambios, los límites y los riesgos, prepara un plan detallado.
+El plan no puede agregar requisitos nuevos.
 
-### 3. Implementar primero el dominio (Domain First)
+### 3. Implementar de forma incremental
 
-Implementa siguiendo este orden conceptual:
+Implementa siguiendo este orden conceptual cuando sea aplicable:
 
-`invariantes → modelo/schema → comando/query → transacción → efectos → superficie → UI`
+`reglas → modelo de datos → lógica → límites → integraciones → superficies → presentación → pruebas`
 
-Empieza por las invariantes y límites del dominio.
+No es obligatorio utilizar todas las capas. Usa únicamente las que existan o sean necesarias según el
+contexto y el alcance aprobado.
 
-Después implementa, según aplique:
+### 4. Efectos secundarios
 
-1. schema y constraints;
-2. modelos / aggregate;
-3. enums y estados;
-4. comando o query;
-5. límite transaccional;
-6. protección de concurrencia/idempotencia;
-7. auditoría;
-8. eventos de dominio;
-9. listeners/jobs;
-10. broadcasting;
-11. HTTP/Inertia;
-12. frontend;
-13. traducciones;
-14. pruebas.
+Los efectos externos, procesos diferidos y notificaciones deben respetar el mecanismo configurado por
+el proyecto. No introduzcas infraestructura adicional solo porque la capacidad podría beneficiarse de
+ella.
 
-No es obligatorio que una implementación utilice todas estas capas.
+Cuando una operación dependa de datos persistidos o pueda repetirse, documenta el orden, la consistencia,
+los reintentos y la idempotencia según las garantías existentes.
 
-### 4. Eventos y efectos secundarios (Events and Side Effects)
+### 5. Interfaces y presentación
 
-Los eventos representan hechos de dominio significativos, no simples llamadas internas.
+Implementa las superficies requeridas por la solicitud y respeta sus contratos existentes. No impongas
+un framework de interfaz, cliente HTTP, patrón de estado, canal o mecanismo de navegación.
 
-Ejemplo conceptual:
+Usa las herramientas y convenciones definidas por el contexto. Si no están definidas, inspecciona el
+repositorio y pregunta antes de introducir una alternativa.
 
-`Command → Transaction → Domain Event → afterCommit → Listener/Job → Broadcast`
+### 6. Autorización y límites de datos
 
-No utilices un broadcast como sustituto del evento de dominio cuando otros módulos también necesiten reaccionar al hecho.
+Verifica explícitamente, cuando aplique:
 
-No acoples el dominio a Echo o al frontend.
+- identidad y permisos;
+- ownership y aislamiento;
+- validación de entrada;
+- exposición de datos;
+- rutas, interfaces e integraciones;
+- procesos diferidos y efectos externos.
 
-Cuando un listener produzca un efecto externo o dependa de información persistida, ejecútalo después del commit.
+No aceptes un dato proporcionado por el cliente como prueba suficiente de autorización u ownership.
 
-### 5. Tiempo real (Realtime)
+### 7. Calidad
 
-Implementa realtime únicamente cuando exista una necesidad explícita de sincronización.
+Añade pruebas para el comportamiento principal, límites, errores y reglas críticas. Ejecuta los
+comandos oficiales del proyecto y registra sus resultados. Si una verificación está bloqueada por
+infraestructura, regístrala como bloqueada; no la marques como superada.
 
-Cuando aplique:
+### 8. Cierre
 
-- usa `broadcastAs()` en minúsculas con segmentos separados por puntos: `dominio.entidad.accion`;
-- utiliza los canales privados definidos por el contrato existente, como `backoffice.{ulid}` o `tenant.{ulid}`;
-- no expongas IDs internos si el contrato público utiliza ULIDs;
-- utiliza Resources o DTOs existentes para construir payloads seguros;
-- no envíes datos sensibles o innecesarios;
-- escucha eventos mediante `.on('.evento')`;
-- encapsula la suscripción en un hook `*Realtime.ts`;
-- realiza cleanup mediante `Echo.leave()`;
-- evita duplicar estado cuando TanStack Query u otro mecanismo ya sea la fuente de verdad;
-- prueba autorización del canal y contrato del payload.
+Antes de finalizar, comprueba que:
 
-El evento de dominio y el evento de broadcast pueden ser objetos diferentes cuando tengan responsabilidades distintas.
-
-### 6. Backend y frontend
-
-Implementa la slice completa requerida por la issue.
-
-Backend, según aplique:
-
-- migration;
-- model;
-- enum;
-- request;
-- policy;
-- command/use case;
-- query;
-- controller;
-- resource;
-- event;
-- listener;
-- job;
-- audit;
-- route;
-- factory;
-- seeder;
-- tests.
-
-Frontend, según aplique:
-
-- página;
-- componente;
-- formulario;
-- tipos;
-- props;
-- hooks;
-- integración HTTP/Inertia;
-- mutaciones sin navegación Inertia mediante `useMutation` de TanStack Query y un cliente HTTP compartido, sin `fetch` directo en componentes;
-- realtime;
-- loading state;
-- empty state;
-- error state;
-- feedback de éxito/error;
-- traducciones.
-
-Usa requests y policies existentes.
-
-Mantén controllers delgados.
-
-Evita lógica de dominio en controllers o componentes React.
-
-Evita N+1 y carga únicamente las relaciones necesarias en queries administrativas.
-
-### 7. Autorizacion y multitenancy (Tenancy)
-
-Verifica explícitamente:
-
-- aislamiento tenant;
-- ownership de recursos;
-- policies;
-- acceso Backoffice;
-- rutas;
-- queries;
-- jobs;
-- listeners;
-- broadcasting channels.
-
-Un job, listener o evento no puede convertirse en una vía para saltarse el aislamiento tenant.
-
-No aceptes un `tenant_id` proporcionado por el cliente como prueba suficiente de ownership.
-
-### 8. Auditoria
-
-Audita cambios significativos mediante el mecanismo existente.
-
-La auditoría debe permitir identificar, cuando corresponda:
-
-- actor;
-- tenant;
-- entidad;
-- acción;
-- estado anterior;
-- estado posterior;
-- timestamp;
-- contexto relevante.
-
-No inventes un segundo sistema de auditoría si ya existe uno en el proyecto.
-
-### 9. Pruebas (Testing)
-
-Ejecuta pruebas enfocadas primero y amplía el alcance cuando sea necesario.
-
-Cubre según aplique:
-
-- invariantes;
-- happy path;
-- autorización;
-- aislamiento tenant;
-- transiciones inválidas;
-- concurrencia;
-- idempotencia;
-- rollback;
-- eventos;
-- comportamiento `afterCommit`;
-- listeners;
-- jobs y retries;
-- auditoría;
-- HTTP/Inertia;
-- queries;
-- contratos de Resources;
-- autorización de canales;
-- payload de broadcast;
-- frontend;
-- realtime;
-- traducciones.
-
-### 10. Documentación (Documentation)
-
-- Una vez implementado el modulo, documenta el mismo dentro de `/docs/modules/dominio-module.md`.
-
-Ejecuta también las herramientas de calidad establecidas por el proyecto.
-
-Separa claramente:
-
-- regresiones introducidas por la implementación;
-- fallos preexistentes;
-- fallos de infraestructura o entorno.
-
-No modifiques código ajeno al alcance únicamente para conseguir una suite verde.
+- el cambio cumple únicamente el alcance aprobado;
+- no se introdujeron tecnologías o comandos no definidos;
+- las pruebas y controles tienen evidencia;
+- la documentación final está actualizada;
+- las decisiones y limitaciones están registradas.

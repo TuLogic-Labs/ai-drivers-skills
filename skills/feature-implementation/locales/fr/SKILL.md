@@ -1,179 +1,107 @@
 ---
 name: feature-implementation
-description: "Implémenter ou refactoriser les capacités complètes d'un module en suivant les contrats et la stack existants du projet."
+description: "Implémenter une capacité complète ou une refactorisation importante en respectant les contrats et les modèles du projet."
 metadata:
   author: "Felipe Viñoles"
 ---
 
 Contrat d'activation
 
-Lee `.agents/skills-context.md` avant la mise en œuvre. Les références à PHP, Laravel, Inertia, TanStack, `.agents/skills-context.md` ou à la location sont des exemples de capacités possibles : elles ne sont obligatoires que si le contexte et le dépôt les utilisent. Adapter les commandes, itinéraires, analyses et conventions au projet réel.
+Lire `.agents/skills-context.md` avant de mettre en œuvre. Le contexte et le dépôt définissent le langage,
+cadre, architecture, commandes, outils, itinéraires, conventions et limites de projet.
 
-Utilisez cette compétence pour implémenter une pleine capacité, un nouveau module ou un refactoring important dans un module ou un domaine existant.
+Utilisez cette compétence pour mettre en oeuvre une capacité complète ou un refactoring important
+un module, un composant ou une zone existant.
 
-Ne l'utilisez pas pour des modifications isolées, de petites corrections, des paramètres visuels, des modifications triviales ou des explications de code.
+Ne l'utilisez pas pour des modifications isolées, de petites corrections, des ajustements triviaux, des explications de code ou
+travail qui ne nécessite pas de comprendre plusieurs contrats connexes.
 
-Lorsque l'œuvre est régie par une spécification active en `specs/NNN-*/`, elle combine cette compétence avec `spec-driven-development`: `specs/NNN-*/` définit le processus (phases, approbations, une tâche à la fois) et QUÉ; cette compétence définit le COMMENT technique du module. Lisez `spec-driven-development` avant de commencer.
-
-CQRS, événements, emplois et temps réel sont des outils disponibles dans la compétence, et non des exigences obligatoires pour chaque mise en oeuvre. Ne les utilisez que lorsque le domaine, l'émission ou les contrats existants le justifient.
+Si le travail est régi par une spécification active, la spécification définit ce qui doit être fait et cette compétence guide seulement
+l'analyse technique de COMMENT le faire.
 
 Règles obligatoires
 
-- S'il y a une spécification active qui couvre cette capacité, les commandes spec : n'implémente que ce qui y est défini, suit sa `tasks.md` (une tâche à la fois, RED/GREEN) et n'ajoutent pas de comportement en dehors des spécifications. Les décisions de produits non documentés ne sont pas inventées.
+- Inspecte le dépôt, le contexte, les contrats, les tests et les modèles existants
+à éditer. Distinguer le comportement actuel, la portée demandée et la direction future.
+- N'implémenter que le comportement défini par la question, la spécification ou l'application approuvée. Décisions
+de produits manquants; ils ne sont pas inventés.
+- Réutilise abstractions, modules, composants, services, persistance, intégrations et tests
+existant. N'introduisez pas d'architecture parallèle sans décision explicite.
+- Définit les invariants et les règles de domaine qui existent réellement avant de modifier l'état ou son
+les surfaces. Les protéger dans la couche appropriée conformément aux contrats de projet.
+- Identifier les opérations simultanées, répétables, externes ou asynchrones lorsque le changement les inclut.
+Utiliser les garanties qui existent déjà dans le projet et documenter la décision; ne pas imposer une technologie.
+- Garder séparément les responsabilités de la lecture, de l'écriture, du transport, de la présentation et des effets
+lorsque la conception existante les distingue. N'introduisez pas de motifs par nom.
+- Lorsque le projet est internationalisé, il utilise son mécanisme et n'ajoute pas de textes codés en dur.
+- Conserver l'autorisation, l'isolement, la validation, l'observation et la sécurité requises par les contrats
+existant. Ne pas assumer la multiténacité, les rôles, les canaux ou les limites de sécurité qui ne sont pas documentés.
+- Si une partie du changement nécessite un outil ou une intégration que le contexte ne définit pas, stop et
+demander ou enregistrer la décision pendante.
+- Pour les changements de code, exécutez l'analyse statique configurée par le projet. Si ça n'existe pas,
+enregistrer `N/A`; ne pas inventer de commandes ou faire des erreurs avec des exceptions arbitraires.
+- Ajouter ou mettre à jour des preuves proportionnelles au comportement final et à la documentation lorsque le processus ou
+La spécification l'exige.
+- Ne pas corriger les problèmes adjacents à moins qu'ils bloquent la portée directement. Enregistrez la dette
+la portée au lieu d'introduire la portée fluctuante.
 
-- Vérifier le code de module, les contrats et les modèles existants avant de les éditer. Faire clairement la distinction entre la fondation actuelle, le comportement existant et la direction planifiée.
+## Critères de décision
 
-- Si vous implémentez ou modifiez des fichiers sous `resources/js`, respectez la configuration du format canon
-dépôt, ne pas introduire de remplacements ou de conventions parallèles et exécuter `make format-frontend-check` avant
-à livrer. Face à un bug, corrigez seulement les fichiers autorisés et vérifiez à nouveau. Consultation
-`docs/architecture/platform/frontend-formatting.md`; pour les modifications sans façade, rapportez `N/A`.
-
-- Pour tout changement de code, exécutez l'analyse statique configurée par le projet avant la livraison.
-Corrige les erreurs introduites dans le code et ses contrats; non cachées par les ignorants, les castes arbitraires ou
-nouvelles lignes de base. Si le projet n'a pas d'analyse statique, enregistrez ce contrôle comme `N/A`.
-
-- Réutiliser les modèles, les enums, les demandes, les politiques, l'audit, les événements, les auditeurs, les emplois, les ressources, les composants, les hameçons et les tests existants. N'inventez pas d'architecture parallèle ou ne faites pas de réorganisations transversales inutiles.
-
-- Ne pas corriger les problèmes architecturaux adjacents à moins qu'ils bloquent directement l'implémentation. Documents de dettes, d'incohérences ou d'améliorations hors de portée.
-
-- Pour une capacité de module régie par les spécifications, compléter la documentation finale définie dans votre tâche avant
-validation. Vous devez résider à `docs/modules/`, contraster avec des sources vérifiables et retourner votre itinéraire
-et des preuves. Si la tâche ne définit pas la documentation, stop: Planner doit mettre à jour le plan et les tâches.
-
-- Tenir `tenant_id` dans toute entité détenue par le locataire et appliquer la portée du locataire dans chaque requête. L'arrière-guichet ne peut croiser les locataires qu'à partir de ses surfaces existantes et de ses mécanismes d'autorisation.
-
-- Définit et protège les invariants de domaine avant de mettre en œuvre la persistance, les paramètres ou les UI. Les critiques invariantes ne doivent pas dépendre exclusivement de la façade.
-
-- Indique les opérations sensibles à la concurrence. Lorsque deux processus peuvent modifier le même état ou la même ressource, ils utilisent les garanties existantes du projet — contraintes, verrous, mises à jour atomiques, transactions ou validations d'état — au lieu de l'exécution séquentielle.
-
-- Designs idempotence pour les opérations qui peuvent être répétées par réessayer, double soumission, webhook, travail, événement ou concours. Ne pas compter uniquement sur l'UI pour empêcher les duplicatas.
-
-- Déchargez les événements de domaine uniquement pour les événements importants qui ont déjà eu lieu. Les effets externes et les auditeurs qui dépendent de données persistantes doivent être exécutés après confirmation de la transaction (`afterCommit`). N'affichez jamais un état qui peut toujours faire un retour en arrière.
-
-- Ne confondez pas événements de domaine avec événements de transport ou UI. Un événement de domaine peut causer la diffusion par l'intermédiaire d'un auditeur, mais le domaine ne doit pas dépendre de Echo, des canaux ou des besoins spécifiques de la façade.
-
-- les auditeurs ne devraient pas lier les modules en utilisant des contrôleurs, des composants d'interface utilisateur ou des détails internes du module consommateur. Ils ne devraient pas non plus réécrire ou muter l'histoire étrangère sans contrat explicite.
-
-- Utiliser des travaux asynchrones pour des travaux lents, externes, par lots ou réintentables. Gardez-les idémpotent et évitez de réduire les opérations simples sans raison opérationnelle.
-
-- Commandes séparées qui mutent l'état des requêtes qui ne lisent que. Appliquer le CQRS de façon pragmatique dans les modèles existants; ne pas entrer les bus de commande, les bus de requête ou toute autre nouvelle infrastructure par défaut.
-
-- Le temps réel n'est pas une exigence par défaut. Il suffit de l'installer lorsque le problème, l'expérience utilisateur ou le contrat de module nécessite une synchronisation entre les sessions ou les clients.
-
-- Lorsque l'UI nécessite une synchronisation en temps réel, il implémente le contrat complet: événement de domaine le cas échéant, auditeur/diffusion, charge utile sûre, canal autorisé, hook Echo, mise à jour de l'état de l'interface utilisateur, nettoyage et tests.
-
-- Utiliser le mécanisme de radiodiffusion établi par le projet. Il n'utilise `ShouldBroadcastNow` que lorsque le contrat exige une propagation immédiate et que son coût est acceptable; sinon, il utilise la radiodiffusion collée.
-
-- Toute nouvelle copie visible doit suivre le système d'internationalisation configuré par le projet. Ne partez pas.
-Textes codés en dur lorsque le projet a i18n.
-
-- Pour les mutations frontales qui n'exigent pas de navigation par inertie, utilisez TanStack Query `useMutation`. `mutationFn` doit réutiliser `jsonMutation` ou un autre client HTTP partagé; ne pas appeler `mutationFn` directement à partir de pages ou de composants. TanStack gère l'état, les erreurs et l'invalidation, tandis que le client HTTP gère le transport. Pour les mutations qui naviguent ou dépendent des redirections Inertia, utilisez `router.post`, `router.put` ou la méthode inertia correspondante.
-
-Critères de décision
-
-日本語 Русский
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-Δ Travaux régis par une spécification active Δ Charga `.agents/skills/spec-driven-development/SKILL.md`, suit sa phase actuelle et ses approbations; cette compétence apporte seulement le HOW. 日本語
-日本語 Nouveaux agrégats exposés Δ Conserva `id`, ajoute `ulid` selon le contrat architectural existant et expose l'ULID dans les marchés publics. 日本語
-Δ Nouvelle règle de domaine Δ Définit d'abord l'invariant et détermine où il doit être protégé avant de concevoir l'UI ou la persistance. 日本語
-Δ Variation à l'intérieur d'un LCU global Utiliser une transaction cotée et une vérification au moyen du mécanisme existant. 日本語
-Δ Fonctionnement potentiellement simultané Δ contraintes Evalúa, serrures, mises à jour atomiques et transition d'état valide. 日本語
-Δ Opération potentiellement répétable Δ Conceptions idempotence en cas d'utilisation et, le cas échéant, également dans les emplois ou les consommateurs. 日本語
-Un autre module doit réagir IOS Publier un événement de domaine après le commit ; n'appelez pas votre contrôleur, UI ou implémentation interne directement. 日本語
-La réaction dépend des données persistantes Δ Exécuter l'effet `afterCommit`. 日本語
-Δ Lent, externe, batch ou rétentable, un travail idempotent et publier le résultat seulement après l'avoir correctement rempli. 日本語
-日本語 юх юх юш шш Français Español العربية шعربي Рعربي Русский Русский Русский Écriture Opération Δ Modélisez un cas de commande/d'utilisation; conserve des requêtes de lecture séparées et aucun effet secondaire. 日本語
-Δ Il suffit de modifier la présentation ou de lire Δ N'ajoutez pas d'événements, d'auditeurs ou de tâches sans besoin. 日本語
-La synchronisation des besoins en UI Δ Utilisez le contrat en temps réel existant, le canal privé autorisé et le crochet `*Realtime.ts`. 日本語
-Δ Diffusion immédiatement requise Δ Utilisez `ShouldBroadcastNow` uniquement lorsque cela est justifié; ne le convertissez pas en défaut. 日本語
-Δ Affichage frontal sans navigation Inertia Utilisez `useMutation` par TanStack Query et un client HTTP partagé; pas `useMutation` directement dans le composant. 日本語
-Δ Affichage frontal avec redirection ou navigation Δ Utilisez le routeur Inertia et conservez votre statut, défilez et `only` le cas échéant. 日本語
-Il n'existe pas de règles ou de contrats. 日本語
-English Español العربية Русский La découverte n'est pas refacturée à moins qu'elle bloque l'implémentation. 日本語
+| Situation | Action |
+|---|---|
+| Une spec active existe | Suivre ses phases, approbations, exigences et tâches ; cette skill fournit uniquement l'analyse technique. |
+| Un contrat ou une décision produit manque | Signaler l'incertitude et demander une décision avant l'implémentation. |
+| Un modèle équivalent existe | Le réutiliser et conserver ses conventions. |
+| Aucun modèle équivalent n'existe | Proposer l'option minimale compatible avec le contexte et attendre la décision nécessaire. |
+| Le changement traverse plusieurs couches | Définir le flux complet, les limites et les tests avant de modifier. |
+| Le changement peut être répété ou exécuté en parallèle | Décrire la protection de cohérence et d'idempotence supportée par le projet. |
+| Le changement requiert des effets externes | Respecter les mécanismes de livraison, de reprise et d'observabilité configurés par le projet. |
+| Seule la présentation ou la lecture change | Ne pas ajouter de persistance, d'effets ou d'infrastructure inutile. |
+| Un outil ou une commande n'est pas documenté | Ne pas l'exécuter : inspecter, demander ou marquer le contrôle comme bloqué. |
+| Un problème adjacent existe | Le documenter et le laisser hors périmètre sauf s'il bloque le périmètre approuvé. |
 
 Étapes d'exécution
 
-- Lire et suivre [Les étapes] (Zreferences/requirements.mdZ) pour mettre en œuvre
+1. Lisez le contexte et localisez le problème, les spécifications ou la demande approuvés.
+2. Il inspecte la structure, les contrats, les dépendances, la configuration et les tests pertinents.
+3. Il résume la base actuelle, les changements proposés, les risques et les décisions en suspens.
+4. Définir le débit technique et ses limites sans ajouter de nouvelles prescriptions.
+5. Mettre en place une petite unité vérifiable à chaque fois.
+6. Effectuer des essais et des contrôles avec les outils pris en charge par le projet.
+7. Il corrige seulement les problèmes introduits ou les bloqueurs à portée de main.
+8. Mettre à jour la documentation et la traçabilité requises.
 
 Contrat de sortie
 
-Après avoir complété un résumé structuré avec:
+Fournir un résumé structuré avec :
 
 # # Implémenté
 
 - comportement mis en œuvre;
-Invariants protégés;
+Règles et invariants protégés;
 - les principaux fichiers modifiés.
 
-Architecture
+Conception et contrats
 
-- commandes / cas d'utilisation;
-- les questions;
-- les limites des transactions;
-- Protections de proximité;
-la stratégie d'idempotency;
-- les événements;
-- auditeurs;
-- les emplois;
-- une audition.
+- les zones touchées;
+- les limites de responsabilité;
+- intégrations et effets externes;
+- les décisions de cohérence, d'agrément ou d'idempotence, le cas échéant;
+- décisions en suspens et champ d'application exclu.
 
-En temps réel
+Validation
 
-Lors de la demande:
+- preuves ajoutées ou modifiées;
+- les commandes et les résultats officiels exécutés;
+- l'analyse statique et formatière/linter configurée;
+- blocages d'infrastructure ou défaillances préexistantes séparées des défaillances de produits.
 
-- événement de domaine;
-- manifestation de radiodiffusion;
-- les canaux;
-- charge utile;
-- crochet frontal.
+Documentation
 
-Si ce n'est pas nécessaire, indiquez-le explicitement.
-
-# # Moteur et frontal
-
-Résumez les surfaces mises en œuvre et comment elles se connectent.
-
-Multitenance (Tenance) et autorisation
-
-Il explique les protections pertinentes ajoutées ou réutilisées.
-
-### Internationalisation (i18n)
-
-Indique les traductions ajoutées dans:
-
-- `es`;
-- `en`;
-- `fr`.
-
-- Oui.
-
-Comprend un itinéraire mis à jour, des sources contrastées et des preuves décrivant le comportement livré et
-vos limites.
-
-Essais
-
-Comprend:
-
-- preuves ajoutées/modifiées;
-- commandes exécutées;
-- résultat;
-- défaillances externes ou préexistantes, le cas échéant.
-
-Il inclut l'analyse statique du projet comme un contrôle distinct lorsqu'il y a des changements de code et enregistre son résultat.
-
-Décisions
-
-Documents les décisions architecturales pertinentes prises pendant la mise en oeuvre.
-
-Sans objet
-
-Il documente explicitement tout problème découvert hors de portée.
+- itinéraire de la documentation finale;
+- les sources contrastées;
+- les limites et le comportement actuel décrits.
 
 Référence
 
-- `.agents/skills/spec-driven-development/SKILL.md` — repo SDD flow; obligatoire lorsque l'oeuvre est régie par une spécification active dans `specs/NNN-*/`.
-- `docs/architecture/modular-monolith.md`
-- `docs/architecture/contracts/01-architecture-contract.md`
-- `docs/architecture/contracts/02-domain-glossary.md`
-- `docs/architecture/contracts/modules/<module>/domain.contract.md`
-- `docs/architecture/events-broadcast-contract.md`
+- `references/requirements.md` — liste de contrôle technique agnostique pour mettre en œuvre une capacité.

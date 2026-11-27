@@ -1,272 +1,114 @@
 Inspecter
 
-Lisez le problème et localisez, selon le cas :
+Lisez la demande approuvée et localisez, selon le cas :
 
-- spec active dans `specs/NNN-*/` (`spec.md`, `plan.md`, `tasks.md`) lorsqu'il existe; s'il existe, son flux envoie (voir `.agents/skills/spec-driven-development/SKILL.md`);
-- contrat de module;
-- architecture générale;
-- glossaire de domaine;
-- la migration;
-- modèles et agrégats;
-- les enums et les états;
-- les invariants existants;
-- les demandes;
-les politiques et les autorisations;
-- itinéraires;
-- les contrôleurs;
-- commandes/utilisations;
-- les questions;
-- ressources et marchés publics;
-- vérification des comptes;
-- événements et auditeurs;
-- les emplois;
-- la radiodiffusion et les chaînes;
-- les crochets en temps réel;
+- les tâches spécifiques, planifiées et actives;
+- contexte du projet;
+- les contrats de la zone touchée;
+- architecture et glossaire;
+- la configuration et les unités;
+- modèles, états, validations et règles existantes;
+- interfaces publiques et surfaces d'entrée;
+- la persistance et l ' intégration;
+- effets secondaires et processus différés;
+autorisation, sécurité et observabilité;
 - les traductions;
-les usines et les semis;
-- les essais de moteur/de moteur.
+- des preuves connexes.
 
-Ne commencez pas à changer avant de comprendre quelle fondation existe déjà.
+Ne modifiez rien tant que vous n'avez pas compris la base existante et ses limites.
 
-2. Résumé de la mise en œuvre (exposé de mise en œuvre)
+#2. Résumé technique
 
 Avant de modifier le code, présenter un rapport concis :
 
 base existante
 
-- Modèles / agrégats:
-- Énumères/énoncés :
-- Demandes/ politiques :
-- Commandes / cas d'utilisation:
-- Questions :
-- Événements / auditeurs:
-- Emplois :
-- Vérification :
-- En temps réel :
-- Régimes d'assurance-chômage:
-Essais existants:
+- modules ou composants affectés;
+- contrats et données pertinents;
+- interfaces d ' entrée et de sortie;
+- les intégrations;
+les preuves existantes;
+- les outils de validation officiels.
 
 Changements proposés
 
-- Invariants:
-- Schéma / migrations:
-- Commandes :
-- Questions :
-- Événements:
-- Écoutez.
-- Emplois :
-- Vérification :
-- HTTP / Inertie :
-- En temps réel :
-- Frontière :
-- 18 ans.
-- Essais:
+comportement;
+- règles et invariants;
+- les données et la persistance;
+- les interfaces;
+- les effets indésirables;
+Sécurité et autorisation;
+- l'observabilité;
+- les traductions;
+- les preuves;
+- la documentation.
 
-Limites des transactions
+- Oui.
 
-Indiquer quelles opérations nécessitent une transaction et où chaque limite de transaction prend fin.
-
-### Concurrence et idempotency (Monnaie / Idempotency)
-
-Indica:
-
-- quelles opérations peuvent être réalisées simultanément;
-- quelles opérations peuvent être répétées;
-- quelle protection utiliserez-vous?
-- Quelles transitions d'état faut-il éviter ?
+Indique quelles opérations peuvent être exécutées en parallèle ou à répétition, quelles garanties existantes
+protéger et éviter les transitions invalides.
 
 ### Risques et contrats inconnus
 
-Déclare tout comportement non défini par la question, les contrats ou le code existant.
-
+Déclare tout comportement non défini par l'application, les contrats ou le code existant.
 N'inventez pas d'importantes décisions de produits pour continuer silencieusement.
 
 Planification
 
-Une fois les bases existantes identifiées, les changements proposés, les limites transactionnelles, les risques d'agrément et les contrats inconnus, préparent un plan détaillé pour leur mise en oeuvre.
+Une fois les bases, les changements, les limites et les risques identifiés, préparez un plan détaillé.
+Le plan ne peut pas ajouter de nouvelles exigences.
 
-3. Mettre en œuvre le domaine d'abord (Domain First)
+3. Mettre en œuvre progressivement
 
-Mettre en œuvre cet ordre conceptuel :
+Mettre en œuvre en suivant cet ordre conceptuel le cas échéant :
 
-`invariantes → modelo/schema → comando/query → transacción → efectos → superficie → UI`
+`reglas → modelo de datos → lógica → límites → integraciones → superficies → presentación → pruebas`
 
-Elle commence par les invariants et les limites du domaine.
+Il n'est pas obligatoire d'utiliser toutes les couches. N'utilisez que ceux qui existent ou sont nécessaires selon
+contexte et portée.
 
-Puis mettre en œuvre, comme appliqué:
+##4. Effets secondaires
 
-1. schéma et contraintes;
-2. modèles/agrégat;
-3. les enums et les états;
-4. commande ou requête;
-5. Limite transactionnelle;
-6. protection de la présence et de l ' impuissance;
-7. audit;
-8. les événements de domaine;
-9. auditeurs/emplois;
-10. la radiodiffusion;
-11. HTTP/Inertie;
-12. la façade;
-13. les traductions;
-14. essais.
+Les effets externes, les processus différés et les notifications doivent respecter le mécanisme établi par
+le projet. N'introduisez pas un système d'événements, de files d'attente, d'emplois, d'auditeurs ou de radiodiffusion uniquement parce que
+La capacité pourrait en bénéficier.
 
-Il n'est pas obligatoire pour une implémentation d'utiliser toutes ces couches.
+Lorsqu'une opération dépend de données persistantes ou peut être répétée, elle documente l'ordre, la cohérence,
+les réintentions et l'idempotence selon les garanties existantes.
 
-##4. Événements et effets secondaires (événements et effets secondaires)
+5. Interfaces et présentation
 
-Les événements représentent des faits importants du domaine, pas des appels internes simples.
+Implémenter les surfaces requises par la demande et respecter vos contrats existants. Sans frais
+un cadre d'interface, un client HTTP, un modèle d'état, un canal ou un mécanisme de navigation.
 
-Exemple conceptuel:
+Utiliser les outils et les conventions définis par le contexte. Si elle n'est pas définie, inspecter
+dépôt et question avant d'introduire une alternative.
 
-`Command → Transaction → Domain Event → afterCommit → Listener/Job → Broadcast`
+6. Limites d'autorisation et de données
 
-Ne pas utiliser une émission comme substitut à l'événement de domaine lorsque d'autres modules doivent également réagir au fait.
+Vérifier explicitement lors de l'application:
 
-Ne pas attacher le domaine à Echo ou à la façade.
+- identité et permis;
+la propriété et l'isolement;
+- Validation des entrées;
+- exposition aux données;
+- itinéraires, interfaces et intégrations;
+- processus différés et effets externes.
 
-Lorsqu'un auditeur produit un effet externe ou dépend d'informations persistantes, exécutez après le commit.
+N'acceptez pas les données fournies par le client comme preuve suffisante d'autorisation ou de propriété.
 
-5. Temps réel
+7. Qualité
 
-Mettre en œuvre en temps réel seulement lorsqu'il y a un besoin explicite de synchronisation.
+Ajouter des tests pour le comportement principal, les limites, les erreurs et les règles critiques. Exécutez la
+commande de projet et enregistre leurs résultats. Si une vérification est bloquée par
+l'infrastructure, l'enregistrer comme bloqué; ne pas marquer comme vaincu.
 
-Lors de la demande:
+8. Fermeture
 
-- utilise `broadcastAs()` dans les minuscules avec des segments séparés par des points: `dominio.entidad.accion`;
-- utilise des canaux privés définis par le contrat existant, tels que `backoffice.{ulid}` ou `tenant.{ulid}`;
-- ne pas exposer les ID internes si le contrat public utilise des ULID;
-- utilise les ressources existantes ou les DTO pour construire des charges utiles sûres;
-- ne pas envoyer de données sensibles ou inutiles;
-- écoute les événements par l'intermédiaire de `.on('.evento')`;
-- encapsule l'abonnement sur un crochet `*Realtime.ts`;
-- effectue le nettoyage en utilisant `Echo.leave()`;
-- éviter la duplication de l'état lorsque TanStack Query ou un autre mécanisme est la source de la vérité;
-- la preuve de l'autorisation du canal et du contrat de charge utile.
+Avant de terminer, vérifiez que :
 
-L'événement de domaine et l'événement de diffusion peuvent être des objets différents lorsqu'ils ont des responsabilités différentes.
-
-6. Le moteur et la façade
-
-Mettre en oeuvre la tranche complète requise par le problème.
-
-Moteur, tel qu'appliqué:
-
-la migration;
-- modèle;
-- enum;
-- demande;
-politique;
-- cas de commande/utilisation;
-- requête;
-- le contrôleur;
-- ressources;
-- événement;
-- auditeur;
-- emploi;
-- auditeur;
-- itinéraire;
-- usine;
-- semis;
-- tests.
-
-Frontière, selon le cas:
-
-- page;
-- composant;
-- forme;
-- les types;
-- pour;
-- crochets;
-Intégration HTTP/Inertie;
-- mutations sans navigation Inertie via `useMutation` par TanStack Query et un client HTTP partagé, sans `fetch` directement dans les composants;
-- en temps réel;
-- état de chargement;
-- état vide;
-- erreur d'état;
-- Rétroaction succès/erreur;
-- traductions.
-
-Utiliser les demandes et les politiques existantes.
-
-Gardez les contrôleurs minces.
-
-Évitez la logique de domaine dans les contrôleurs ou les composants React.
-
-Évitez N+1 et ne portez que les relations nécessaires dans les requêtes administratives.
-
-7. Autorisation et multitenance (Tenance)
-
-Il vérifie explicitement :
-
-- l ' isolement des locataires;
-- la propriété des ressources;
-les politiques;
-Accès aux bureaux extérieurs;
-- itinéraires;
-- les questions;
-- les emplois;
-- auditeurs;
-- les chaînes de radiodiffusion.
-
-Un travail, un auditeur ou un événement ne peut pas devenir un moyen de sauter l'isolation du locataire.
-
-N'acceptez pas un `tenant_id` fourni par le client comme preuve suffisante de propriété.
-
-8. Auditoire
-
-Il vérifie les changements importants au moyen du mécanisme existant.
-
-La vérification devrait permettre d'identifier, le cas échéant:
-
-- acteur;
-- locataire;
-- entité;
-- action;
-- état antérieur;
-- statut ultérieur;
-- horodatage;
-- contexte pertinent.
-
-N'inventez pas un deuxième système de vérification s'il existe déjà dans le projet.
-
-9. Essais (essai)
-
-Exécuter des tests axés sur le premier et élargir la portée au besoin.
-
-Couverture selon le cas:
-
-- invariant;
-- chemin heureux;
-autorisation;
-- l ' isolement des locataires;
-- transitions invalides;
-- la présence;
-- idempotence;
-- recul;
-- les événements;
-- `afterCommit`;
-- auditeurs;
-emplois et services;
-- vérification des comptes;
-- HTTP/Inertie;
-- les questions;
-- Contrats de ressources;
-- Autorisation de la voie;
-- charge utile de la diffusion;
-- la façade;
-- en temps réel;
-- traductions.
-
-10. Documentation (documentation)
-
-- Une fois le module mis en œuvre, il documente la même chose dans `/docs/modules/dominio-module.md`.
-
-Il exécute également les outils de qualité établis par le projet.
-
-Définit clairement :
-
-- les régressions introduites par la mise en œuvre;
-défaillances préexistantes;
-- défaillances de l'infrastructure ou de l'environnement.
-
-Ne modifiez aucun autre code à portée de main seulement pour obtenir une suite verte.
+- le changement ne répond qu'à la portée approuvée;
+Aucune technologie ou commande non définie n'a été introduite;
+les preuves et les contrôles ont des preuves;
+- la documentation finale est mise à jour;
+- les décisions et les limitations sont enregistrées.
