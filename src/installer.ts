@@ -1,18 +1,10 @@
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, join, resolve, sep } from 'node:path';
+import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isSkillName, skillNames, type SkillName } from './catalog.js';
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const contextFile = '.agents/skills-context.md';
-
-interface LocaleCatalog {
-  code: string;
-  name: string;
-  responseInstruction: string;
-  description: string;
-  files: Record<string, string>;
-}
 
 export interface InstallOptions {
   cwd: string;
@@ -36,21 +28,15 @@ export async function install(options: InstallOptions): Promise<SkillName[]> {
 
   const targetRoot = resolve(options.cwd, '.agents', 'skills');
   await mkdir(targetRoot, { recursive: true });
-  let localeForContext: LocaleCatalog | undefined;
 
   for (const name of selected) {
-    const locale = language ? await loadLocale(name, language) : undefined;
-    const source = join(packageRoot, 'skills', name);
+    const source = await resolveSkillSource(name, language);
     const destination = join(targetRoot, name);
     await cp(source, destination, { recursive: true, force: options.force });
-    if (locale) {
-      await installLocalizedFiles(destination, locale);
-    }
-
-    localeForContext ??= locale;
+    await rm(join(destination, 'locales'), { recursive: true, force: true });
   }
 
-  const context = addLanguage(await loadContext(options), language, localeForContext);
+  const context = addLanguage(await loadContext(options), language);
   if (context) {
     const destination = resolve(options.cwd, contextFile);
     await mkdir(dirname(destination), { recursive: true });
@@ -76,47 +62,42 @@ function normalizeLanguage(value: string): string {
     .join('-');
 }
 
-function addLanguage(
-  context: string | undefined,
-  language: string | undefined,
-  locale: LocaleCatalog | undefined,
-): string | undefined {
+function addLanguage(context: string | undefined, language: string | undefined): string | undefined {
   if (!language) return context;
 
+  const instruction = {
+    en: 'Respond in English unless the user requests another language.',
+    es: 'Responde en español salvo que el usuario solicite otro idioma.',
+    fr: "Réponds en français sauf si l'utilisateur demande une autre langue.",
+  }[language.split('-')[0]] ?? `Usa ${language} como idioma preferido para las respuestas, especificaciones y documentación generadas.`;
   const languageContext = [
     '## Idioma de trabajo',
     '',
-    `- ${locale?.responseInstruction ?? `Usa ${language} como idioma preferido para las respuestas, especificaciones y documentación generadas.`}`,
+    `- ${instruction}`,
     '- Conserva nombres de archivos, comandos, identificadores y código tal como exige el repositorio.',
   ].join('\n');
 
   return context ? `${context.trimEnd()}\n\n${languageContext}` : languageContext;
 }
 
-async function loadLocale(skill: SkillName, language: string): Promise<LocaleCatalog | undefined> {
-  const baseLanguage = language.split('-')[0];
+async function resolveSkillSource(skill: SkillName, language: string | undefined): Promise<string> {
+  const skillRoot = join(packageRoot, 'skills', skill);
+  const requested = language?.split('-')[0] ?? 'es';
+  const localized = join(skillRoot, 'locales', requested);
+  if (await isDirectory(localized)) return localized;
+
+  const fallback = join(skillRoot, 'locales', 'es');
+  if (await isDirectory(fallback)) return fallback;
+  return skillRoot;
+}
+
+async function isDirectory(path: string): Promise<boolean> {
   try {
-    const content = await readFile(join(packageRoot, 'skills', skill, 'locales', `${baseLanguage}.json`), 'utf8');
-    return JSON.parse(content) as LocaleCatalog;
+    return (await stat(path)).isDirectory();
   } catch (error: unknown) {
-    if (isFileNotFound(error)) return undefined;
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return false;
     throw error;
   }
-}
-
-async function installLocalizedFiles(destination: string, locale: LocaleCatalog): Promise<void> {
-  for (const [relativePath, content] of Object.entries(locale.files)) {
-    const target = resolve(destination, relativePath);
-    if (!target.startsWith(`${resolve(destination)}${sep}`) && target !== resolve(destination)) {
-      throw new Error(`Ruta de locale no válida: ${relativePath}`);
-    }
-    await mkdir(dirname(target), { recursive: true });
-    await writeFile(target, content, 'utf8');
-  }
-}
-
-function isFileNotFound(error: unknown): boolean {
-  return error instanceof Error && 'code' in error && error.code === 'ENOENT';
 }
 
 async function loadContext(options: InstallOptions): Promise<string | undefined> {

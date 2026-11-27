@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { install } from './installer.js';
@@ -40,6 +40,10 @@ try {
     assert.match(
       await readFile(join(languageRoot, '.agents/skills/code-explanation/SKILL.md'), 'utf8'),
       /# Explain code to learn from the project/,
+    );
+    await assert.rejects(
+      readdir(join(languageRoot, '.agents/skills/code-explanation/locales')),
+      { code: 'ENOENT' },
     );
   } finally {
     await rm(languageRoot, { recursive: true, force: true });
