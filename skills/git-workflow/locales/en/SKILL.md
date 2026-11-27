@@ -1,61 +1,58 @@
 ---
 name: git-workflow
-description: "Create commits and pull requests safely and traceably according to the project's conventions."
+description: "Crear cambios versionados y colaboraciones remotas de forma segura y trazable según las reglas del proyecto."
 metadata:
   author: "Felipe Viñoles"
 ---
 
-# Synchronize the repository and branches with local changes
+# Change and collaboration flow
 
-Before starting, read `.agents/skills-context.md` if it exists. Its commands and rules take priority over this skill's examples. Replace `make`, Sail, linters, or specific tools with the equivalents defined by the project.
+## Activation contract
 
-## Goal
+Lee `.agents/skills-context.md` and the repository settings before operating. The project defines
+branches, commands, commits conventions, revisions, permits, remote and integration strategy.
 
-- Commit the work currently in the stash.
+## Permits
 
-## Permissions
+- You can inspect the state, diff, history and local configuration.
+- Creating commits, changing branches, changing stash, pushing, opening revisions or integrating changes
+requires the corresponding explicit authorization of the user.
+- Do not push or open a review as an implicit consequence of creating a commit.
 
-- The agent may perform the Git operations required for the approved commit. Pushing, pulling, changing branches, modifying the stash, or creating a pull request requires an explicit request from the user.
+Procedure
 
-## Inputs
+1. Read the applicable context, settings and instructions.
+2. Check the current branch, state, diff and relevant history.
+3. It verifies that the change is in the branch and the state allowed by the project.
+4. Check the files that will be included and separate unrelated changes.
+5. Run the controls configured for the affected files.
+6. Propell the scope and message before creating a commit.
+7. Create the commit only after explicit approval.
+8. For remote operations, confirms destination, base branch, title, description and desired status.
+9. Report the result and any outstanding work.
 
-- A request to create a commit.
+## Incomplete workloads
 
-## Procedure
+If the project allows commits WIP, use your convention and clearly state that it does not represent a
+completion. If there is no convention, ask before inventing one.
 
-1. Read the files to be committed.
-2. If the work is governed by an active `specs/NNN-*/tasks.md`, review that list before proposing or creating the commit. If no applicable spec exists, continue without this gate.
-3. If all applicable tasks are complete, continue normally. If tasks remain, show them and stop. Continue only after explicit confirmation to create a WIP commit.
-4. For a confirmed WIP, use the conventional subject `wip(<scope>): ...`. State that it does not represent completion and summarize the pending tasks and their reasons.
-5. Summarize commits by block when necessary and request one explicit confirmation before creating the commit; never assume approval by default.
-6. If staged changes include files under `resources/js`, run `make format-frontend-check` before creating the commit. If it fails, stop: do not create the commit until the authorized formatting is corrected and the check is repeated.
-7. Run the configured Makefile linters (`linters`, `duster-fix`, `lint-i18n`) when the changes could affect them.
-8. Do not push after committing unless the user explicitly requests it.
-9. Finish with a summary stating whether there was a problem or everything succeeded.
+## Security rules
 
-## Limits
+- Do not use reset, destructive checkout, extensive cleaning or overwriting to rule out work without
+explicit authorization.
+- Do not include secrets, generated artifacts or files out of reach.
+- Do not integrate or close a review without authorization.
+- If a branch rule, merge or review is not documented, stop and ask.
+- If there are conflicts or changes of other users, do not download them.
 
-- If there is no code to commit, inform the user. If there is a lot of code, check whether it should be split into blocks and propose those blocks.
-- Do not commit when there are no changes.
-- Only verify changes on the current branch.
-- Run Makefile linters only when the changes may affect them.
-- Do not run the entire test suite locally if it may be very heavy.
+## Output contract
 
-## Output format
+Summaries:
 
-### Summarize what was committed and its implications
+- affected branch and remote;
+- files included;
+Executed controls and results;
+- commit or review created, if authorized;
+- risks, conflicts and outstanding work.
 
-### One detail to watch
-
-## Final check
-
-Confirm that you used the real code, adjusted the vocabulary to the level, included an example, and ended with one question.
-
-## Pull Requests
-
-- Pull requests for an issue always target `develop`.
-- The initial state must be draft.
-- Pull requests based on `develop` are merged with squash and merge.
-- Pull requests from `develop` target `main`.
-- Pull requests based on `main` use a merge commit.
-- Even when the work is not fully implemented, the pull request must still be created as a draft.
+Do not declare an operation as completed if it was blocked or not executed.

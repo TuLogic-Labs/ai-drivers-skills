@@ -30,7 +30,7 @@ RF-x: EL SISTEMA <comportamiento permanente>.
 
 Règles
 
-- Chaque exigence fonctionnelle a un identificateur unique (`RF-1`, `RF-2`, etc.).
+- Chaque exigence fonctionnelle a un identifiant unique (`RF-1`, `RF-2`, etc.).
 - Chaque RF doit être vérifié.
 - Une RF décrit un comportement observable, pas des détails d'implémentation internes.
 - Éviter les termes ambigus comme « rapide », « intuitif », « intensif », « bon » ou « efficace » sans critère objectif et mesurable.

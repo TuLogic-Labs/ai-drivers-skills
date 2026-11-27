@@ -25,7 +25,7 @@ Out of reach
 ♪ Final documentation
 
 - Type: cross-sectional business module/platform/process
-- Route: `docs/modules/<modulo>.md` `docs/architecture/platform/<capacidad>.md`
+- Route: `docs/modules/<modulo>.md`
 - Verifiable sources: γarchivos, contracts or tests that support the document.
 - Scope: current tax-behavior, limits and future direction if it exists.
 

@@ -25,7 +25,7 @@ Hors de portée
 ♪ Documentation finale
 
 - Type: module/plateforme/processus transsectoriels
-- Route: `docs/modules/<modulo>.md` `docs/architecture/platform/<capacidad>.md`
+- Route : `docs/modules/<modulo>.md`
 - Sources vérifiables : γarchivos, contrats ou tests qui soutiennent le document.
 - Portée : comportement fiscal actuel, limites et orientation future s'il existe.
 

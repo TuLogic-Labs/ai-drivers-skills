@@ -1,6 +1,6 @@
 ---
 name: spec-driven-development
-description: "Flujo SDD para especificaciones, clarificación, planes, tareas, implementación y validación."
+description: "Trigger: SDD, spec-driven, specs/, constitution, spec, plan o tareas en este proyecto. Flujo SDD: spec, clarificación, plan, tareas, implementación y validación."
 license: MIT
 metadata:
   author: "Felipe Viñoles"
@@ -33,20 +33,16 @@ Si `docs/constitution.md` ya existe, léela antes de proponer o ejecutar cualqui
 1. Nunca pases de fase sin aprobación explícita. Un lote solo es válido tras aprobar `tasks.md` e identificar sus tareas o rango.
 2. La spec manda: si algo no está en la spec, no se implementa.
 3. Si falta una decisión para continuar, detente y pregunta; no inventes respuestas.
-4. Antes de modificar cualquier artefacto de una issue, verifica que el trabajo esté en una rama dedicada
-   creada desde `develop`; nunca implementes una issue directamente sobre `develop`. Usa un nombre trazable
-   como `<tipo>/<numero>-<slug>` (por ejemplo, `refactor/218-money-minor-units`).
+4. Antes de modificar cualquier artefacto de una issue, verifica la política de ramas definida por el
+   contexto y el repositorio. No trabajes directamente sobre una rama protegida o no autorizada.
 5. Un cambio de requisitos entra primero en la spec, luego en plan y tareas, y al final en el código.
 6. Cada spec vive en `specs/NNN-nombre/` con `spec.md`, `plan.md` y `tasks.md`.
-7. Cada spec define documentación final versionada bajo `docs/`: módulos de negocio en `docs/modules/`;
-   trabajo transversal, de plataforma o proceso en `docs/architecture/platform/`. El plan fija ruta,
-   fuentes verificables y alcance; las tareas incluyen una unidad documental con evidencia.
+7. Cada spec define la documentación final y su ruta según las convenciones del proyecto. El plan fija
+   la ruta, las fuentes verificables y el alcance; las tareas incluyen una unidad documental con evidencia.
 8. La spec describe QUÉ y POR QUÉ: sin stack, arquitectura, nombres de archivo ni clases.
 9. Los RF usan EARS (`references/ears.md`) y deben ser verificables; sin criterio objetivo no se aprueba.
-10. Cada tarea dura 20–30 minutos máximo, indica sus RF y un «Hecho cuando» verificable. Por defecto, una
-   spec no excede 10 tareas. Excepción: una spec que cubre el inventario completo de diagnósticos de un único
-    nivel de análisis estático puede superar 10 tareas si mantiene tareas concretas, trazables y verificables de 20–30 minutos;
-   no se aplica a otros cambios ni permite combinar niveles.
+10. Cada tarea debe ser acotada, indica sus RF y un «Hecho cuando» verificable. Si el conjunto es demasiado
+    grande para revisarlo con claridad, propón dividir la spec; no mezcles áreas no relacionadas.
 11. Implementa una tarea cada vez. Aplica TDD (RED → GREEN) a comportamiento observable; para tipos,
     documentación o refactors mecánicos, registra `RED: N/A` justificado y una verificación proporcional.
     Nunca inventes un test fallido.
@@ -68,7 +64,7 @@ Si `docs/constitution.md` ya existe, léela antes de proponer o ejecutar cualqui
 | Duda que afecta el comportamiento del producto | Detener, registrar en «Dudas abiertas», preguntar |
 | RF ambiguo, contradictorio o no verificable | Aclarar antes de aprobar la spec |
 | Requisito nuevo o cambiante durante plan, implementación o validación | Volver a Spec → Clarificación → Plan → Tareas → implementación |
-| Más de 10 tareas | Por defecto, proponer dividir la spec. Para el inventario completo de un único nivel PHPStan, permitir más de 10 tareas conforme a la excepción, manteniendo duración, trazabilidad y verificabilidad |
+ | Demasiadas tareas o alcance difuso | Proponer dividir la spec o reducir el alcance antes de continuar. |
 | Usuario aprueba un lote | Registrar y ejecutar solo el rango autorizado |
 | Tarea sin comportamiento observable | `RED: N/A` justificado + verificación proporcional |
 | Migración transitoria | Declararla en el plan y asignar su eliminación |
@@ -82,13 +78,12 @@ Si `docs/constitution.md` ya existe, léela antes de proponer o ejecutar cualqui
 3. **Clarificación** — Revisar ambigüedades, casos límite y contradicciones; registrar dudas y esperar aprobación (`references/phases.md`).
 4. **Plan** — `plan.md`: archivos, lógica, algoritmos, interfaces, decisiones técnicas y estrategia de tests; cada sección indica sus RF-x. Sin requisitos nuevos: si falta uno, volver a Spec.
 5. **Tareas** — `tasks.md` con `assets/tasks-template.md`, derivadas solo del plan aprobado. Esperar aprobación.
-6. **Implementación** — Por tarea: RF → RED o `RED: N/A` → código mínimo → GREEN o verificación proporcional → marcar en `tasks.md`. Esperar aprobación salvo lote autorizado. Para capacidades de módulo, aplica `.agents/skills/feature-implementation/SKILL.md`.
+6. **Implementación** — Por tarea: RF → RED o `RED: N/A` → cambio mínimo → GREEN o verificación proporcional → marcar en `tasks.md`. Esperar aprobación salvo lote autorizado. Para capacidades de módulo, aplica `feature-implementation` si está instalada.
 7. **Documentación final** — Crear o actualizar el documento definido: ruta, fuentes, comportamiento actual,
    límites y dirección futura cuando aplique. Marcar su tarea solo con evidencia proporcional.
 8. **Validación** — RF, casos límite, criterios de finalización, documentación final, tests y trazabilidad
-   spec → plan → tareas → código → docs (`references/phases.md`). Si cambió `resources/js`, ejecuta y registra
-   `make format-frontend-check` como control separado de ESLint/i18n y de los tests. Si cambió PHP, ejecuta y
-   registra `make phpstan` en nivel 8 como control separado de los tests.
+   spec → plan → tareas → código → documentación. Ejecuta los controles definidos por el contexto y el
+   repositorio; registra cada control por separado de las pruebas cuando corresponda.
 9. **Cambio de requisitos** — Spec → clarificación → plan → tareas → implementación. Nunca adaptar primero el código.
 
 ## Output Contract

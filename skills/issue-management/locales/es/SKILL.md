@@ -1,47 +1,52 @@
 ---
 name: issue-management
-description: "Crear o modificar issues del repositorio usando la herramienta oficial configurada por el proyecto."
+description: "Crear o modificar elementos de seguimiento usando la herramienta oficial configurada por el proyecto."
 metadata:
   author: "Felipe Viñoles"
 ---
 
-Antes de empezar, lee `.agents/skills-context.md` si existe. Usa el proveedor, CLI, tablero, etiquetas y formato definidos allí; no asumas GitHub ni un tablero concreto.
+## Contrato de activación
+
+Lee `.agents/skills-context.md` y la configuración del repositorio antes de gestionar trabajo. El
+contexto define el proveedor, CLI o API, proyecto, estados, etiquetas, plantillas, idioma y permisos.
+No asumas un proveedor concreto.
 
 ## Objetivo
 
-- Crear o modificar issues del proyecto en githu
-
-## Permisos
-
-- Gestionar las issues con la CLI o API oficial documentada por el proyecto.
-- La publicación debe completarse directamente mediante esa herramienta; no se debe dejar una acción manual pendiente.
+Crear o modificar un elemento de seguimiento de forma trazable, sin publicar trabajo en el destino
+equivocado ni inventar metadatos.
 
 ## Entradas
 
-- Peticion de crear o modificar una issue.
-- Recibe un prompt explicando el alcance de la issue.
-- Respeta el idioma y plantilla de issues definidos por el proyecto.
+- Solicitud de crear o modificar un elemento.
+- Alcance, comportamiento esperado y contexto disponible.
+- Plantilla, idioma, estado y etiquetas definidos por el proyecto.
+
+Si falta el alcance o el destino, pregunta antes de operar.
 
 ## Procedimiento
 
-1. Analiza el prompt recibido.
-2. Para la petición de crear una nueva issue, revisar si ya existe una definida que sea igual, o que se parezca y avisarle al usuario de su existencia.
-3. Revisar si la issue tiene relación con otra definida y ver si la asignamos como hija o con dependencia.
-4. Preguntar qué etiqueta o estado se debe aplicar si el proyecto no lo define.
-5. Termina con un resumen informando lo que se va hacer, y preguntale al usuario si esta conforme, Opciones (Si/No) por Defecto Si.
-6. Asignar la issue al proyecto solo si el repositorio lo configura y la herramienta lo permite.
+1. Lee el contexto y verifica el destino configurado.
+2. Analiza la solicitud y separa objetivo, alcance, criterios y dudas.
+3. Busca elementos existentes equivalentes o relacionados.
+4. Determina relaciones, dependencias, prioridad, estado y etiquetas según las reglas del proyecto.
+5. Presenta un resumen de lo que se va a crear o modificar y espera aprobación.
+6. Ejecuta la operación mediante la herramienta oficial.
+7. Comprueba el resultado y conserva el identificador o enlace devuelto.
 
 ## Límites
 
-- Si no recibes un prompt con el alcance de la issue pideselo al usuario
-- Verificar que el repositorio y proyecto destino coincidan con el contexto local; si no están definidos, preguntar.
+- No publiques en otro proveedor, proyecto o repositorio por defecto.
+- No inventes estados, etiquetas, relaciones ni responsables.
+- No cierres, reasignes o modifiques elementos no incluidos en la solicitud aprobada.
+- Si la herramienta no puede ejecutar una operación, regístrala como bloqueada.
 
-## Formato de salida
+## Contrato de salida
 
-### Resumir lo que se ha subido y sus implicaciones
+Resume:
 
-### Un detalle a vigilar
-
-## Comprobación final
-
-Confirma que has usado el código real, ajustado el vocabulario al nivel y terminado con una sola pregunta.
+- elemento creado o modificado;
+- destino y herramienta utilizados;
+- alcance y metadatos aplicados;
+- enlaces o identificadores;
+- dudas, bloqueos y trabajo pendiente.

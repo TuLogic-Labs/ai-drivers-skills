@@ -1,47 +1,52 @@
 ---
 name: issue-management
-description: "Create or modify repository issues using the official tool configured by the project."
+description: "Crear o modificar elementos de seguimiento usando la herramienta oficial configurada por el proyecto."
 metadata:
   author: "Felipe Viñoles"
 ---
 
-Before starting, read `.agents/skills-context.md` if it exists. Use the provider, CLI, board, labels, and format defined there; do not assume GitHub or any specific board.
+## Activation contract
 
-## Goal
+Read `.agents/skills-context.md` and the repository settings before managing work. The
+context defines the provider, CLI or API, project, states, tags, templates, language and permissions.
+Don't take a specific supplier.
 
-- Create or modify project issues in GitHub.
+Goal
 
-## Permissions
+Create or modify a traceable tracking element, without posting work at the destination
+Wrong or invent metadata.
 
-- Manage issues with the official CLI or API documented by the project.
-- Publication must be completed directly through that tool; do not leave a manual action pending.
+## Tickets
 
-## Inputs
+- Request to create or modify an element.
+- Scope, expected behavior and context available.
+- Template, language, status and labels defined by the project.
 
-- A request to create or modify an issue.
-- A prompt explaining the issue's scope.
-- The language and issue template defined by the project.
+If the scope or destination is missing, ask before operating.
 
-## Procedure
+Procedure
 
-1. Analyze the received prompt.
-2. For a new issue request, check whether an identical or similar issue already exists and inform the user.
-3. Check whether the issue relates to another existing issue and determine whether it should be assigned as a child or dependency.
-4. Ask which label or status to apply if the project does not define it.
-5. End with a summary of what will be done and ask whether the user agrees. Options: Yes/No, default Yes.
-6. Assign the issue to the project only if the repository configures one and the tool supports it.
+1. Read the context and verify the configured destination.
+2. Analyze the application and separate objective, scope, criteria and doubts.
+3. Find equivalent or related existing elements.
+4. It determines relationships, dependencies, priority, status and labels according to the project rules.
+5. It presents a summary of what will be created or modified and expects approval.
+6. Run the operation through the official tool.
+7. Check the result and retain the returned identifier or link.
 
 ## Limits
 
-- If no prompt describing the issue's scope is provided, request it from the user.
-- Verify that the target repository and project match the local context; if they are undefined, ask.
+- Do not post on another provider, project or default repository.
+- Don't invent states, labels, relationships or responsible.
+- Do not close, reassign or modify elements not included in the approved request.
+- If the tool cannot execute an operation, register it as blocked.
 
-## Output format
+## Output contract
 
-### Summarize what was submitted and its implications
+Summaries:
 
-### One detail to watch
-
-## Final check
-
-Confirm that you used the real code, adjusted the vocabulary to the level, and ended with one question.
+- element created or modified;
+- destination and tool used;
+- scope and metadata applied;
+- links or identifiers;
+- doubts, locks and work pending.

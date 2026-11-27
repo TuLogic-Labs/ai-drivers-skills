@@ -1,6 +1,6 @@
 # Détails de la phase
 
-`SKILL.md`. Ici vit le détail opérationnel de chaque phase du flux:
+`SKILL.md` Complément. Ici vit le détail opérationnel de chaque phase du flux:
 
 **Constitution → Spec → Classification → Plan → Tâches → Mise en oeuvre → Validation → Changement**
 
@@ -8,7 +8,7 @@
 
 Constitution facultative
 
-S'il n'y a pas de `docs/constitution.md`, le démarrage du flux ne doit pas être automatiquement bloqué. Question si l'utilisateur veut préparer une ébauche:
+S'il n'y a pas de `docs/constitution.md`, le démarrage du flux ne devrait pas être automatiquement bloqué. Question si l'utilisateur veut préparer une ébauche:
 
 - Avec une réponse positive, il inspecte le dépôt, présente le projet et attend son approbation avant de créer la Constitution.
 - Avec une réponse négative, il enregistre la Constitution comme `omitida` et continue avec la Spec.
@@ -30,7 +30,7 @@ Avant de créer le plan, vérifiez les spécifications à la recherche:
 - Termes qui peuvent être interprétés de différentes manières.
 - Décisions qui ne sont pas documentées.
 
-Les doutes doivent être consignés dans `spec.md`:
+Les doutes doivent être enregistrés dans `spec.md`:
 
 ```md
 ## Dudas abiertas
@@ -43,7 +43,7 @@ N'inventez pas de réponse pour débloquer l'implémentation. Si une décision a
 Une fois le doute résolu :
 
 1. Mettre à jour les spécifications.
-2. Retirez la marque `[NECESITA ACLARACIÓN]`.
+2. Supprimer la marque `[NECESITA ACLARACIÓN]`.
 3. Revérifier la cohérence des spécifications.
 4. S'attend à une approbation explicite avant de créer le plan.
 
@@ -63,7 +63,7 @@ Logique et fonctions
 
 Identifier la logique pertinente et séparer, le cas échéant, les fonctions d'infrastructure pure et les effets secondaires.
 
-Les valeurs variables de l'environnement, telles que la date actuelle (`"hoy"`), doivent être reçues en tant que paramètres lorsqu'elles font partie de la logique qui doit être déterministe ou vérifiable.
+Les valeurs variables de l'environnement, comme la date actuelle (`"hoy"`), doivent être reçues en tant que paramètres lorsqu'elles font partie de la logique qui doit être déterministe ou vérifiable.
 
 - Oui.
 
@@ -93,7 +93,7 @@ Définir :
 - Ce RF couvre chaque test.
 - Quelles commandes devraient être utilisées pour exécuter la vérification.
 
-Chaque partie du plan doit indiquer explicitement les exigences fonctionnelles (`RF-x`) couvertes.
+Chaque partie du plan doit indiquer explicitement les exigences fonctionnelles (`RF-x`).
 
 C'est vrai.
 
@@ -104,13 +104,13 @@ seulement lorsqu'il existe, sans faire double emploi avec les contrats canonique
 
 ---
 
-## Tâches (`tasks.md`)
+Tâches (`tasks.md`)
 
-Les tâches doivent provenir exclusivement du plan approuvé. N'introduisez pas d'exigences, de décisions de produits ou de nouvelles architectures de `tasks.md`.
+Les tâches doivent provenir exclusivement du plan approuvé. N'introduisez pas d'exigences, de décisions de produits ou de nouvelle architecture de `tasks.md`.
 
 Format
 
-Utiliser le format et les règles de `../assets/tasks-template.md`:
+Utilisez le format et les règles `../assets/tasks-template.md` :
 
 ```md
 - [ ] **T1. <Descripción>.** RF-x, RF-y
@@ -126,10 +126,9 @@ Règles
 - Toutes les spécifications comprennent une tâche documentaire qui identifie l'itinéraire, les sources et les preuves de la lecture structurelle.
 - Une tâche représente une unité de travail concrète.
 - Éviter les tâches génériques telles que "mise en œuvre du moteur" ou "faire frontend".
-- Par défaut, si plus de **10 tâches apparaissent**, propose de diviser les spécifications avant de procéder. Exception: une spécification
-qui couvre l'inventaire complet des diagnostics d'un niveau PHPstan unique peut dépasser 10 tâches ; chaque tâche
-doit rester concret, traçable, vérifiable et durer jusqu'à 20-30 minutes. Ne s'applique pas aux autres modifications
-ni permet de combiner des niveaux dans une spécification.
+- Par défaut, si plus de **10 tâches apparaissent**, propose de diviser les spécifications avant de procéder. Une exception
+homogénéité ne peut dépasser cette limite que si chaque tâche reste concrète, traçable et vérifiable.
+Il ne combine pas des niveaux d'analyse ou des domaines non liés dans la même spécification.
 
 Avant le début de la mise en œuvre, attendez-vous à l'approbation explicite de `tasks.md`. L'utilisateur ne peut autoriser un lot de tâches que s'il identifie les tâches ou la plage; enregistre cette autorisation et n'exécute pas de tâches en dehors de celle-ci.
 
@@ -137,15 +136,12 @@ Avant le début de la mise en œuvre, attendez-vous à l'approbation explicite d
 
 Stratégie de mise en œuvre et de vérification
 
-Les tests de vérification et les commandes doivent être exécutés en utilisant l'infrastructure supportée par le projet. Privilégier, selon le cas:
+Les tests de vérification et les commandes doivent être exécutés en utilisant l'infrastructure supportée par la
+projets. Découvrez les commandes dans le contexte, manifestes, scripts, configuration, CI et documentation.
+Prioriser le flux officiel et valider si vous voulez exécuter toute la suite ou seulement la zone touchée.
 
-1. Commandes définies dans le `Makefile`.
-2. Voile à voile.
-3. Exécution dans le conteneur correspondant.
-4. Autres mécanismes explicitement documentés par le projet.
-5. Valable si vous voulez lancer la suite entière ou seulement le module affecté.
-
-Ne remplacez pas le flux soutenu par des exécutions locales arbitraires si le projet définit une manière spécifique d'exécuter leurs commandes.
+Ne remplacez pas le flux soutenu par des exécutions locales arbitraires si le projet définit un formulaire
+spécifique pour exécuter vos commandes.
 
 Si l'infrastructure empêche l'exécution d'une vérification:
 
@@ -162,7 +158,8 @@ Mettre en œuvre **une seule tâche à chaque fois**. N'implémentez pas de trav
 
 Un état transitoire ne peut être introduit que si le plan le déclare, le dépôt conserve une vérification valide et une tâche subséquente contient son élimination explicite.
 
-Lorsque la tâche est une capacité de module complète, appliquer `.agents/skills/feature-implementation/SKILL.md` pour le mode technique du module (tenance, CQRS, événements, emplois, temps réel, i18n, tests); `.agents/skills/feature-implementation/SKILL.md` continue de commander sur le QUOI et le processus.
+Lorsque la tâche est une capacité de module complète, appliquer `feature-implementation` si installé
+pour l'analyse technique; `spec-driven-development` continue d'envoyer sur le QUOI et le processus.
 
 Déroulement par tâche
 
@@ -170,7 +167,7 @@ Déroulement par tâche
 2. Identifier les RF associés.
 3. Vérifiez la partie correspondante de `spec.md` et `plan.md`.
 4. Ecrivez d'abord les tests correspondants quand il y a un comportement observable à tester.
-5. Si la tâche est de types, de documentation ou d'un refacteur mécanique sans comportement observable, enregistrez `RED: N/A`, expliquez pourquoi un test échoué ne correspond pas et sélectionnez une vérification proportionnelle.
+5. Si la tâche est de types, documentation ou un facteur mécanique sans comportement observable, enregistrez `RED: N/A`, expliquez pourquoi un test échoué ne correspond pas et sélectionnez une vérification proportionnelle.
 6. Exécuter les essais ou la vérification proportionnelle à travers le débit supporté par le projet.
 7. Confirmez l'échec attendu (**RED**) lorsque vous postulez; n'inventez jamais un test raté.
 8. N ' appliquer que le code nécessaire pour mener à bien la tâche.
@@ -206,7 +203,7 @@ Lorsque toutes les tâches sont terminées, effectuer une validation complète a
 
 ## Valider les exigences
 
-Vérifie chaque exigence fonctionnelle (`RF-x`) individuellement contre la mise en œuvre. Pour chaque RF détermine :
+Vérifier chaque exigence fonctionnelle (`RF-x`) individuellement contre la mise en œuvre. Pour chaque RF détermine :
 
 ```text
 RF-x → cubierto | no cubierto | bloqueado
@@ -224,13 +221,12 @@ Vérifiez un par un les critères d'achèvement définis dans la spécification.
 
 ## Valider les tests
 
-Exécutez la stratégie d'essai définie dans `plan.md` à travers l'infrastructure soutenue par le projet.
+Exécutez la stratégie de test définie dans `plan.md` à travers l'infrastructure supportée par le projet.
 
 ## Valider la documentation finale
 
-Vérifie que le document existe sur l'itinéraire approuvé, décrit la réalité donnée, identifie les limites et
-conserver des références vérifiables. Pour les modules d'affaires, l'itinéraire est `docs/modules/`; pour le travail
-section transversale, plate-forme ou processus, est `docs/architecture/platform/`.
+Vérifie que le document existe sur le chemin approuvé par le plan, décrit la réalité donnée,
+identifier les limites et conserver les références vérifiables.
 
 Valider la cohérence
 
@@ -243,7 +239,7 @@ plan.md
    ↓
 tasks.md
    ↓
-implémentation
+implementación
    ↓
 tests
 ```
@@ -275,7 +271,7 @@ Ne déclarez pas la spécification telle qu'elle a été mise en œuvre :
 
 Lorsque toutes les validations sont satisfaisantes:
 
-1. Mettre à jour le statut de `spec.md` à `implementada`.
+1. Mettre à jour l'état de `spec.md` vers `implementada`.
 2. Veuillez informer l'utilisateur du résultat de la validation.
 
 ---
@@ -297,7 +293,7 @@ Cambio solicitado
         ↓
     tasks.md
         ↓
- implémentation
+ implementación
         ↓
    validación
 ```

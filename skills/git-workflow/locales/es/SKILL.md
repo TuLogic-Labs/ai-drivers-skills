@@ -1,71 +1,58 @@
 ---
 name: git-workflow
-description: "Crear commits y pull requests de forma segura y trazable según las convenciones del proyecto."
+description: "Crear cambios versionados y colaboraciones remotas de forma segura y trazable según las reglas del proyecto."
 metadata:
   author: "Felipe Viñoles"
 ---
 
-# Sincronizar el repositorio y ramas con los cambios locales
+# Flujo de cambios y colaboración
 
-Antes de empezar, lee `.agents/skills-context.md` si existe. Sus comandos y reglas tienen prioridad sobre los ejemplos de esta skill. Sustituye `make`, Sail, linters o herramientas específicas por los equivalentes definidos por el proyecto.
+## Contrato de activación
 
-## Objetivo
-
-- Hacer commits del trabajo realizado que está en el stash.
+Lee `.agents/skills-context.md` y la configuración del repositorio antes de operar. El proyecto define
+las ramas, comandos, convenciones de commits, revisiones, permisos, remotos y estrategia de integración.
 
 ## Permisos
 
-- El agente puede ejecutar las operaciones de Git necesarias para el commit aprobado. Para push, pull, cambios de rama, reset, operaciones sobre el stash o pull request necesita una solicitud explícita del usuario.
-
-## Entradas
-
-- Peticion de hacer commit
+- Puedes inspeccionar el estado, diff, historial y configuración local.
+- Crear commits, cambiar ramas, modificar el stash, hacer push, abrir revisiones o integrar cambios
+  requiere la autorización explícita correspondiente del usuario.
+- No hagas push ni abras una revisión como consecuencia implícita de crear un commit.
 
 ## Procedimiento
 
-1. Lee los archivos a commitear.
-2. Si el trabajo está regido por una `specs/NNN-*/tasks.md` activa, revisa esa lista antes de proponer o
-   crear el commit. Si no hay una spec aplicable, continúa sin esta puerta.
-3. Si todas las tareas aplicables están completas, continúa normalmente. Si hay tareas pendientes, muéstralas
-   y detente. Solo continúa tras la confirmación explícita del usuario de crear un commit WIP.
-4. Para un WIP confirmado, usa obligatoriamente el asunto convencional `wip(<scope>): ...`. Declara que no
-   representa finalización y conserva en el resumen las tareas pendientes y sus motivos.
-5. Resume los commits por bloques si es necesario y solicita una única confirmación explícita antes de crear
-   el commit; no asumas aprobación por defecto.
-6. Si los cambios preparados incluyen código bajo `resources/js`, ejecuta `make format-frontend-check` antes
-   de crear el commit. Si falla, detente: no crees el commit hasta corregir el formato dentro del alcance
-   autorizado y repetir la comprobación. No reformatees masivamente archivos frontend no relacionados; el hook
-   local, cuando está activado, aplica Prettier a los archivos frontend preparados.
-7. Corre los linters del Makefile (`linters`, `duster-fix`, `lint-i18n`) cuando los cambios puedan afectarlos.
-8. No hagas push después del commit salvo que el usuario lo haya solicitado explícitamente.
-9. Termina con un resumen informando si hay un problema o si todo fue bien.
+1. Lee el contexto, la configuración y las instrucciones aplicables.
+2. Comprueba la rama actual, el estado, el diff y el historial relevante.
+3. Verifica que el cambio está en la rama y el estado permitidos por el proyecto.
+4. Revisa los archivos que se incluirán y separa cambios no relacionados.
+5. Ejecuta los controles configurados para los archivos afectados.
+6. Propón el alcance y el mensaje antes de crear un commit.
+7. Crea el commit únicamente después de la aprobación explícita.
+8. Para operaciones remotas, confirma destino, rama base, título, descripción y estado deseado.
+9. Informa del resultado y de cualquier trabajo pendiente.
 
-## Límites
+## Commits de trabajo incompleto
 
-- Si no hay código para hacer commit, avisar al usuario, si hay mucho codigo verificar si se deben hacer el bloques y hacer la propuesta de los bloques.
-- Si no hay cambios no se hace commits
-- Solo verifica los cambios en la rama donde estes parado
-- Correr los linters del make file (linters, duster-fix, lint-i18n) si los cambios hechos pueden llegar afectarlos, si no, no los corras.
-- Si se commitea frontend, `make format-frontend-check` es obligatorio aunque el hook local haya aplicado formato a los archivos staged.
-- Si los linters falla corregir lo que sea necesario.
-- No hacer push una vez hecho los commits al menos que el usuario te lo pida explicitamente
-- No ejecutes toda la suits de test en local que puede ser muy pesada
+Si el proyecto permite commits WIP, usa su convención y declara claramente que no representa una
+finalización. Si no existe una convención, pregunta antes de inventar una.
 
-## Formato de salida
+## Reglas de seguridad
 
-### Resumir lo que se ha subido y sus implicaciones
+- No uses reset, checkout destructivo, limpieza amplia ni sobrescrituras para descartar trabajo sin
+  autorización explícita.
+- No incluyas secretos, artefactos generados ni archivos fuera del alcance.
+- No integres ni cierres una revisión sin autorización.
+- Si una regla de ramas, merge o revisión no está documentada, detente y pregunta.
+- Si existen conflictos o cambios de otros usuarios, no los descartes.
 
-### Un detalle a vigilar
+## Contrato de salida
 
-## Comprobación final
+Resume:
 
-Confirma que has usado el código real, ajustado el vocabulario al nivel, incluido un ejemplo y terminado con una sola pregunta.
+- rama y remoto afectados;
+- archivos incluidos;
+- controles ejecutados y resultados;
+- commit o revisión creada, si fue autorizada;
+- riesgos, conflictos y trabajo pendiente.
 
-## Pull Requests
-
-- Cuendo se crea una pull request de una issue siempre va como base de develop
-- El estado inicial debe ser en draft
-- Las pull requests con base de develop se mergean con squash and merge
-- Las pull requests desde develop siempre van con base a main
-- Las pull requests con base de main se hacen con merge commit
-- Aunque el trabajo realizado aun no conteple toda la implementación la pr se debe crear igualmente en draft
+No declares una operación como completada si fue bloqueada o no llegó a ejecutarse.

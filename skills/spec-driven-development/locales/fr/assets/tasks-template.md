@@ -12,12 +12,9 @@ Règles
 - Indiquer les exigences fonctionnelles qu'il couvre.
 - État d'achèvement vérifiable.
 - Une unité de travail en béton; pas de "montage" ou de "montage".
-- Par défaut, si plus de 10 tâches apparaissent, propose de diviser les spécifications. Exception : inventaire complet
-Le diagnostic d'un seul niveau PHPStan peut nécessiter plus de 10 tâches ; chacune devrait rester concrète,
-Traçable, vérifiable et dure 20 à 30 minutes au plus. L'exception ne s'applique pas aux autres modifications ou permis
-combiner les niveaux dans une spécification.
+- Si trop de tâches apparaissent ou si la portée n'est plus revitalisée, proposez de diviser les spécifications. Une exception
+homogène n'est valable que si chaque tâche reste concrète, traçable et vérifiable.
 - Les tâches découlent exclusivement du plan approuvé : sans nouvelles exigences ni nouvelles décisions.
-- S'attendre à une approbation explicite de `tasks.md` avant le début de la mise en œuvre.
+- S'attendre à l'approbation explicite de `tasks.md` avant le début de la mise en œuvre.
 - Inclure une tâche documentaire avant validation, avec itinéraire, sources et lecture structurelle vérifiable.
-- Pour les modules d'affaires, utiliser `docs/modules/`; pour les travaux de section, de plate-forme ou de procédé, utiliser
-`docs/architecture/platform/`.
+- Pour la documentation finale, utilisez l'itinéraire défini par le plan et les conventions de dépôt.

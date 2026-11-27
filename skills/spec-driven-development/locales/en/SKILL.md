@@ -1,6 +1,6 @@
 ---
 name: spec-driven-development
-description: "SDD workflow for specifications, clarification, plans, tasks, implementation, and validation."
+description: "Trigger: SDD, spec-driven, specs/, constitution, spec, plan o tareas en este proyecto. Flujo SDD: spec, clarificación, plan, tareas, implementación y validación."
 license: MIT
 metadata:
   author: "Felipe Viñoles"
@@ -9,7 +9,7 @@ metadata:
 
 # spec-driven-development — Flujo SDD from this project
 
-Before you begin, read `.agents/skills-context.md` if it exists. The flow is agnostic to the stack; the commands, canon routes and validation tools must leave the context and the current repository.
+Before you start, read `.agents/skills-context.md` if it exists. The flow is agnostic to the stack; the commands, canon routes and validation tools must leave the context and the current repository.
 
 ## Activation Contract
 
@@ -21,7 +21,7 @@ If `docs/constitution.md` does not exist:
 
 1. It explains that the Constitution is optional and explicitly asks if the user wants you to prepare a draft.
 2. If he answers **no**, he registers in the phase response that remains unconstitutional and passes to Spec. Do not block the flow or believe `docs/constitution.md`.
-3. If you respond **yes**, read `.agents/skills-context.md` if you exist and then inspect the most valuable sources of the repository: README, manifests, build/test/lint/typecheck configuration, CI and existing documentation.
+3. If you respond **yes**, read `.agents/skills-context.md` if it exists and then inspects the most valuable sources of the repository: README, manifests, build/test/lint/typecheck configuration, CI and existing documentation.
 4. He proposed a draft based solely on evidence of the repository. It includes verifiable principles on scope, architecture, quality, testing, official commands, documentation and limits; do not invent rules or assume a stack.
 5. It shows the draft and the doubts open to the user. You do not believe `docs/constitution.md` until you receive explicit approval of the draft.
 6. After approval, create `docs/constitution.md` and verify that defined commands and controls actually exist.
@@ -30,23 +30,19 @@ If `docs/constitution.md` already exists, read it before proposing or executing 
 
 ## Hard Rules
 
-1. Never phase passes without explicit approval. A lot is only valid after `tasks.md` and identify your tasks or range.
+1. Never phase passes without explicit approval. A lot is only valid after `tasks.md` is approved and identify your tasks or range.
 2. The spec sends: if something is not in the spec, it is not implemented.
 3. If a decision is missing to continue, stop and ask; do not invent answers.
-4. Before modifying any artifact from an issue, verify that the work is in a dedicated branch
-created from `develop`; never implement a issue directly about `develop`. Use a trace name
-like `<tipo>/<numero>-<slug>` (for example, `refactor/218-money-minor-units`).
+4. Before modifying any artifact from an issue, check the branch policy defined by the
+context and repository. Do not work directly on a protected or unauthorized branch.
 5. A change of requirements first enters the spec, then in plan and tasks, and in the end in the code.
 6. Each spec lives in `specs/NNN-nombre/` with `spec.md`, `plan.md` and `tasks.md`.
-7. Each spec defines final documentation versioned under `docs/`: business modules in `docs/modules/`;
-cross-sectional, platform or process work in `docs/architecture/platform/`. The road plan,
-verifiable sources and scope; tasks include a documentary unit with evidence.
+7. Each spec defines the final documentation and its route according to the project conventions. The fixed plan
+route, verifiable sources and scope; tasks include a documentary unit with evidence.
 8. The spec describes WHAT and WHY: without stack, architecture, file names or classes.
 9. RFs use EARS (`references/ears.md`) and must be verifiable; without objective criterion it is not approved.
-10. Each task lasts 20–30 minutes maximum, indicates its RF and a verifiable "fact when". By default, one
-spec does not exceed 10 tasks. Exception: a spec that covers the complete inventory of single diagnostics
-static analysis level can exceed 10 tasks if it maintains concrete, traceable and verifiable tasks of 20–30 minutes;
-does not apply to other changes or allows to combine levels.
+10. Each task must be tackled, indicates its RF and a verifiable "fact when". If the set is too much
+large to review it clearly, tip divide spec; do not mix unrelated areas.
 11. Implement a task every time. Apply TDD (RED → GREEN) to observable behavior; for types,
 documentation or mechanical refactors, records justified `RED: N/A` and proportional verification.
 You never invent a failed test.
@@ -61,43 +57,41 @@ registers its result; if there are no frontend changes, the control is `N/A`.
 or contracts entered must be corrected; they are not resolved by ignores, arbitrary casts or new
 baselines. If there is no static analysis, register control like `N/A`.
 
-Decision Gates
+## Decision gates
 
-日本語 Русский
+| Situation | Action |
 |---|---|
-ALES Doubt that affects the behavior of the product 日本語 Stop, register in «Open doubts», ask
-Δ RF ambiguous, contradictory or unverifiable
-Δ New or changing requirements during plan, implementation or validation IOS Back to Spec → Clarification → Plan → Tasks → implementation
-UD Over 10 tasks By default, propose to divide the spec. For full inventory of a single PHPStan level, allow more than 10 tasks according to the exception, maintaining duration, traceability and verifiability .
-日本語 User approves a batch Δ Register and execute only the authorized range
-日本語 Unbearable Task Δ`RED: N/A` justified + proportional verification
-日本語 简体字 繁體字 Français Español العربية Русский
-日本語 Infrastructure failure or blockage Report separately; do not approve or mark RF as covered.
-Δ Contradiction between code, plan and spec Δ Prevalece la spec Δ
+| A doubt affects product behavior | Stop, record it as an open question, and ask. |
+| A requirement is ambiguous, contradictory, or unverifiable | Clarify it before approving the spec. |
+| A requirement changes during planning, implementation, or validation | Return to Spec → Clarification → Plan → Tasks → implementation. |
+| The scope is too large or diffuse | Propose splitting or reducing it before continuing. |
+| The user approves a batch | Record and execute only the authorized range. |
+| A task has no observable behavior | Justify `RED: N/A` and use proportional verification. |
+| Infrastructure fails or blocks a check | Report it separately; do not mark the requirement covered. |
+| Code, plan, and spec contradict each other | The spec takes precedence. |
 
 ## Execution Steps
 
 1. **Constitution** — If `docs/constitution.md` is missing, offer `Constitution Bootstrap`; with explicit rejection, continue Spec without constitution. With acceptance, prepare the draft and wait for its approval before creating it.
 2. **Spec** — Draft `spec.md` with `assets/spec-template.md`; RF in EARS.
-3. **Clarification** — Review ambiguities, boundary cases and contradictions; record doubts and wait for approval (`references/phases.md`).
+3. **Clarification** — Review ambiguities, boundary cases and contradictions; record doubts and expect approval (`references/phases.md`).
 4. **Plan** — `plan.md`: files, logic, algorithms, interfaces, technical decisions and test strategy; each section indicates its RF-x. No new requirements: if one is missing, return to Spec.
 5. **Treas** — `tasks.md` with `assets/tasks-template.md`, derived only from the approved plan. Expect approval.
-6. **Implementation** — By task: RF → RED or `RED: N/A` → Minimum code → GREEN or proportional verification → mark in `tasks.md`. Expect approval except authorized batch. For module capabilities, apply `.agents/skills/feature-implementation/SKILL.md`.
+6. **Implementation** — By task: RF → RED or `RED: N/A` → Minimal change → GREEN or proportional verification → mark on `tasks.md`. Expect approval except authorized batch. For module capabilities, apply `feature-implementation` if installed.
 7. ** Final document** — Create or update the defined document: route, sources, current behaviour,
 limits and future direction when applying. Mark your task only with proportional evidence.
 8. **Validation** — RF, limit cases, completion criteria, final documentation, tests and traceability
-spec → plan → tasks → code → docs (Z`references/phases.md`). If you changed `resources/js`, run and register
-`make format-frontend-check` as separate control of ESLint/i18n and tests. If you changed PHP, run and
-register `make phpstan` in level 8 as separate test control.
+spec → plan → tasks → code → documentation. Execute context and context-defined controls
+repository; records each control separately from the evidence where appropriate.
 9. **Change of requirements** — Spec → clarification → plan → tasks → implementation. Never adapt the code first.
 
 Output Contract
 
-- **Stage closing:** state of spec (`borrador | aprobada | implementada`), state of constitution (`existente | aprobada | omitida`), pending open doubts and the question of approval.
-- **Crowse of task:** Covered RF, RED/GREEN or `RED: N/A`, commands and results, pending transitional state and updated marker.
-- ** Final validation:** `RF-x → cubierto | no cubierto | bloqueado`, final documentation with route and
+- **Stage closing:** state of spec (`borrador | aprobada | implementada`), state of constitution (`existente | aprobada | omitida`), outstanding open doubts and the question of approval.
+- **Crowse of task:** Covered RF, RED/GREEN or `RED: N/A`, commands and results, pending transitory state and updated marker.
+- ** Final value:** `RF-x → cubierto | no cubierto | bloqueado` table, final documentation with route and
 evidence, completion criteria and problem classification (`references/phases.md`). Just then,
-status `implementada` and summarize the user.
+`implementada` status and summarize the user.
 
 ## References
 

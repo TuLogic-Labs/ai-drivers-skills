@@ -126,10 +126,9 @@ Usa el formato y las reglas de `../assets/tasks-template.md`:
 - Toda spec incluye una tarea documental que identifica ruta, fuentes y evidencia de lectura estructural.
 - Una tarea representa una unidad de trabajo concreta.
 - Evita tareas genéricas como «implementar backend» o «hacer frontend».
-- Por defecto, si aparecen más de **10 tareas**, propón dividir la spec antes de continuar. Excepción: una spec
-  que cubra el inventario completo de diagnósticos de un único nivel PHPStan puede superar 10 tareas; cada tarea
-  debe seguir siendo concreta, trazable, verificable y durar como máximo 20–30 minutos. No aplica a otros cambios
-  ni permite combinar niveles en una spec.
+- Por defecto, si aparecen más de **10 tareas**, propón dividir la spec antes de continuar. Una excepción
+  homogénea puede superar ese límite solo si cada tarea sigue siendo concreta, trazable y verificable.
+  No combines niveles de análisis ni áreas no relacionadas en una misma spec.
 
 Antes de comenzar la implementación, espera la aprobación explícita de `tasks.md`. El usuario puede autorizar un lote de tareas solo si identifica las tareas o el rango; registra esa autorización y no ejecutes tareas fuera de él.
 
@@ -137,15 +136,12 @@ Antes de comenzar la implementación, espera la aprobación explícita de `tasks
 
 ## Estrategia de ejecución y verificación
 
-Los tests y comandos de verificación deben ejecutarse utilizando la infraestructura soportada por el proyecto. Prioriza, según corresponda:
+Los tests y comandos de verificación deben ejecutarse utilizando la infraestructura soportada por el
+proyecto. Descubre los comandos en el contexto, manifiestos, scripts, configuración, CI y documentación.
+Prioriza el flujo oficial y valida si conviene ejecutar toda la suite o solo el área afectada.
 
-1. Comandos definidos en el `Makefile`.
-2. Laravel Sail.
-3. Ejecución dentro del contenedor correspondiente.
-4. Otros mecanismos explícitamente documentados por el proyecto.
-5. Valida si conviene lanzar toda la suite o solo el módulo afectado.
-
-No sustituyas el flujo soportado por ejecuciones locales arbitrarias si el proyecto define una forma específica de ejecutar sus comandos.
+No sustituyas el flujo soportado por ejecuciones locales arbitrarias si el proyecto define una forma
+específica de ejecutar sus comandos.
 
 Si la infraestructura impide ejecutar una verificación:
 
@@ -162,7 +158,8 @@ Implementa **una sola tarea cada vez**. No implementes trabajo correspondiente a
 
 Un estado transitorio solo puede introducirse si el plan lo declara, el repositorio conserva una verificación válida y una tarea posterior contiene su eliminación explícita.
 
-Cuando la tarea sea una capacidad completa de módulo, aplica `.agents/skills/feature-implementation/SKILL.md` para el CÓMO técnico del módulo (tenancy, CQRS, eventos, jobs, realtime, i18n, pruebas); `spec-driven-development` sigue mandando sobre el QUÉ y el proceso.
+Cuando la tarea sea una capacidad completa de módulo, aplica `feature-implementation` si está instalada
+para el análisis técnico; `spec-driven-development` sigue mandando sobre el QUÉ y el proceso.
 
 ### Flujo por tarea
 
@@ -228,9 +225,8 @@ Ejecuta la estrategia de tests definida en `plan.md` mediante la infraestructura
 
 ### Validar documentación final
 
-Comprueba que el documento exista en la ruta aprobada, describa la realidad entregada, identifique límites y
-conserve referencias verificables. Para módulos de negocio, la ruta es `docs/modules/`; para trabajo
-transversal, de plataforma o proceso, es `docs/architecture/platform/`.
+Comprueba que el documento exista en la ruta aprobada por el plan, describa la realidad entregada,
+identifique límites y conserve referencias verificables.
 
 ### Validar coherencia
 

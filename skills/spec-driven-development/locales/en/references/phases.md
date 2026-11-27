@@ -1,6 +1,6 @@
 # Phase detail
 
-`SKILL.md`. Here lives the operational detail of each phase of the flow:
+`SKILL.md` Complement. Here lives the operational detail of each phase of the flow:
 
 **Constitution → Spec → Classification → Plan → Tasks → Implementation → Validation → Change**
 
@@ -93,7 +93,7 @@ Define:
 - What RF covers every test.
 - What commands should be used to execute the verification.
 
-Each part of the plan should explicitly indicate which functional requirements (`RF-x`) cover.
+Each part of the plan should explicitly indicate what functional requirements (`RF-x`) cover.
 
 ####
 
@@ -110,7 +110,7 @@ The tasks must be derived exclusively from the approved plan. Do not introduce r
 
 ## Format
 
-Use the format and rules of `../assets/tasks-template.md`:
+Use the `../assets/tasks-template.md` format and rules:
 
 ```md
 - [ ] **T1. <Descripción>.** RF-x, RF-y
@@ -126,10 +126,9 @@ Use the format and rules of `../assets/tasks-template.md`:
 - All spec includes a documentary task that identifies route, sources and evidence of structural reading.
 - A task represents a concrete unit of work.
 - Avoid generic tasks such as "implementing backend" or "doing frontend".
-- By default, if more than **10 tasks appear**, propose to divide the spec before proceeding. Exception: a spec
-that covers the complete inventory of diagnostics of a single PHPStan level can exceed 10 tasks; each task
-must remain concrete, traceable, verifiable and last for up to 20–30 minutes. Does not apply to other changes
-neither allows to combine levels in a spec.
+- By default, if more than **10 tasks appear**, propose to divide the spec before proceeding. An exception
+homogeneous can exceed that limit only if each task remains concrete, traceable and verifiable.
+It does not combine levels of analysis or unrelated areas in the same spec.
 
 Before the implementation begins, expect explicit approval of `tasks.md`. The user can authorize a task lot only if he identifies the tasks or the range; registers that authorization and does not perform tasks outside it.
 
@@ -137,15 +136,12 @@ Before the implementation begins, expect explicit approval of `tasks.md`. The us
 
 Implementation and verification strategy
 
-Verification tests and commands must be executed using the infrastructure supported by the project. Prioritize, as appropriate:
+Verification tests and commands must be executed using the infrastructure supported by the
+project. Discover the commands in the context, manifests, scripts, configuration, CI and documentation.
+Prioritize the official flow and validate if you want to run the entire suite or only the affected area.
 
-1. Commands defined in the `Makefile`.
-2. Laravel Sail.
-3. Execution within the corresponding container.
-4. Other mechanisms explicitly documented by the project.
-5. Valid if you want to launch the entire suite or only the affected module.
-
-Do not replace the flow supported by arbitrary local executions if the project defines a specific way to execute their commands.
+Do not replace the flow supported by arbitrary local executions if the project defines a form
+specific to run your commands.
 
 If infrastructure prevents the execution of a verification:
 
@@ -162,7 +158,8 @@ Implement **one single task each time**. Do not implement work corresponding to 
 
 A transitional state can only be introduced if the plan declares it, the repository retains valid verification and a subsequent task contains its explicit elimination.
 
-When the task is a complete module capacity, apply `.agents/skills/feature-implementation/SKILL.md` for the module's technical mode (tenancy, CQRS, events, jobs, realtime, i18n, tests); `spec-driven-development` continues to command about the WHAT and the process.
+When the task is a complete module capacity, apply `feature-implementation` if installed
+for technical analysis; `spec-driven-development` continues to send about the WHAT and the process.
 
 ## Flow by task
 
@@ -206,7 +203,7 @@ When all tasks are complete, perform a full validation before considering the sp
 
 ## Validate requirements
 
-Verifies each functional requirement (`RF-x`) individually against implementation. For each RF determines:
+Verify each functional requirement (`RF-x`) individually against implementation. For each RF determines:
 
 ```text
 RF-x → cubierto | no cubierto | bloqueado
@@ -228,9 +225,8 @@ Run the test strategy defined in `plan.md` through the infrastructure supported 
 
 ## Validate final documentation
 
-Checks that the document exists on the approved route, describes the reality given, identify limits and
-retain verifiable references. For business modules, the route is `docs/modules/`; for work
-cross-section, platform or process, is `docs/architecture/platform/`.
+Checks that the document exists on the path approved by the plan, describes the reality given,
+identify limits and retain verifiable references.
 
 ## Validate coherence
 
@@ -243,7 +239,7 @@ plan.md
    ↓
 tasks.md
    ↓
-implementation
+implementación
    ↓
 tests
 ```
@@ -275,7 +271,7 @@ Do not declare the spec as implemented while:
 
 When all validation is satisfactory:
 
-1. Update the status of `spec.md` to `implementada`.
+1. Updates the status of `spec.md` to `implementada`.
 2. Please inform the user of the validation result.
 
 ---
@@ -297,7 +293,7 @@ Cambio solicitado
         ↓
     tasks.md
         ↓
- implementation
+ implementación
         ↓
    validación
 ```

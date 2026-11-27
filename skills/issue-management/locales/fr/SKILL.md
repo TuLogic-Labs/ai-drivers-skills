@@ -1,47 +1,52 @@
 ---
 name: issue-management
-description: "Créer ou modifier les issues du dépôt avec l'outil officiel configuré par le projet."
+description: "Crear o modificar elementos de seguimiento usando la herramienta oficial configurada por el proyecto."
 metadata:
   author: "Felipe Viñoles"
 ---
 
-Avant de commencer, lis `.agents/skills-context.md` s'il existe. Utilise le fournisseur, la CLI, le tableau, les labels et le format qui y sont définis ; ne suppose pas GitHub ni un tableau particulier.
+Contrat d'activation
 
-## Objectif
+Lire `.agents/skills-context.md` et les paramètres du dépôt avant de gérer le travail. Les
+contexte définit le fournisseur, CLI ou API, projet, états, balises, modèles, langue et permissions.
+Ne prenez pas un fournisseur spécifique.
 
-- Créer ou modifier les issues du projet sur GitHub.
+Objectif
 
-## Autorisations
+Créer ou modifier un élément de suivi traçable, sans afficher de travail à la destination
+Métadonnées erronées ou inventées.
 
-- Gérer les issues avec la CLI ou l'API officielle documentée par le projet.
-- La publication doit être effectuée directement avec cet outil ; ne laisse aucune action manuelle en attente.
+Billets
 
-## Entrées
+- Demande pour créer ou modifier un élément.
+- Portée, comportement attendu et contexte disponibles.
+- Modèle, langue, statut et étiquettes définis par le projet.
 
-- Une demande de créer ou de modifier une issue.
-- Un prompt expliquant le périmètre de l'issue.
-- La langue et le modèle d'issue définis par le projet.
+Si la portée ou la destination est manquante, demandez avant d'opérer.
 
-## Procédure
+Procédure
 
-1. Analyse le prompt reçu.
-2. Pour une nouvelle issue, vérifie qu'il n'existe pas déjà une issue identique ou similaire et informe l'utilisateur.
-3. Vérifie les relations avec les autres issues et détermine s'il faut l'associer comme enfant ou dépendance.
-4. Demande quel label ou état appliquer si le projet ne le définit pas.
-5. Termine par un résumé de l'action prévue et demande à l'utilisateur s'il est d'accord. Options : Oui/Non, Oui par défaut.
-6. Assigne l'issue au projet uniquement si le dépôt le configure et que l'outil le permet.
+1. Lisez le contexte et vérifiez la destination configurée.
+2. Analyser la demande et les objectifs, la portée, les critères et les doutes distincts.
+3. Trouver des éléments équivalents ou connexes existants.
+4. Il détermine les relations, les dépendances, la priorité, le statut et les étiquettes selon les règles du projet.
+5. Il présente un résumé de ce qui sera créé ou modifié et prévoit une approbation.
+6. Exécutez l'opération à travers l'outil officiel.
+7. Vérifiez le résultat et conservez l'identifiant ou le lien retourné.
 
-## Limites
+Limites
 
-- Si aucun prompt ne décrit le périmètre de l'issue, demande-le à l'utilisateur.
-- Vérifie que le dépôt et le projet cible correspondent au contexte local ; s'ils ne sont pas définis, pose la question.
+- Ne postez pas sur un autre fournisseur, un projet ou un dépôt par défaut.
+- N'inventez pas les états, les étiquettes, les relations ou les responsabilités.
+- Ne pas fermer, réaffecter ou modifier des éléments non inclus dans la demande approuvée.
+- Si l'outil ne peut pas exécuter une opération, l'enregistrer comme bloqué.
 
-## Format de sortie
+Contrat de sortie
 
-### Résumer ce qui a été envoyé et ses implications
+Résumés:
 
-### Un détail à surveiller
-
-## Vérification finale
-
-Confirme que tu as utilisé le code réel, adapté le vocabulaire au niveau et terminé par une question.
+- élément créé ou modifié;
+- destination et outil utilisé;
+- portée et métadonnées appliquées;
+- des liens ou des identifiants;
+- doutes, serrures et travaux en cours.
