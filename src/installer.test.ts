@@ -25,13 +25,17 @@ try {
       cwd: languageRoot,
       skills: ['code-explanation'],
       all: false,
-      language: 'pt-br',
+      language: 'en-US',
       force: false,
     });
 
     assert.match(
       await readFile(join(languageRoot, '.agents/skills-context.md'), 'utf8'),
-      /Usa pt-BR como idioma preferido/,
+      /Respond in English unless the user requests another language/,
+    );
+    assert.match(
+      await readFile(join(languageRoot, '.agents/skills/code-explanation/SKILL.md'), 'utf8'),
+      /description: "Explain code, functions, flows/,
     );
   } finally {
     await rm(languageRoot, { recursive: true, force: true });

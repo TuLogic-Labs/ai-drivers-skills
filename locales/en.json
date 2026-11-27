@@ -1,0 +1,13 @@
+{
+  "code": "en",
+  "name": "English",
+  "responseInstruction": "Respond in English unless the user requests another language.",
+  "skillDescriptions": {
+    "git-workflow": "Create commits and pull requests safely and traceably according to the project's conventions.",
+    "issue-management": "Create or modify repository issues using the official tool configured by the project.",
+    "code-explanation": "Explain code, functions, flows, and modules based on evidence from the current project.",
+    "feature-implementation": "Implement or refactor complete module capabilities following the project's existing contracts and stack.",
+    "spec-driven-development": "SDD workflow for specifications, clarification, plans, tasks, implementation, and validation.",
+    "quality-verification": "Select and run focused checks using project-supported commands and distinguish regressions from infrastructure failures."
+  }
+}

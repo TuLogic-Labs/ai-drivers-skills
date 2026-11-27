@@ -1,0 +1,13 @@
+{
+  "code": "fr",
+  "name": "Français",
+  "responseInstruction": "Réponds en français sauf si l'utilisateur demande une autre langue.",
+  "skillDescriptions": {
+    "git-workflow": "Créer des commits et des pull requests de manière sûre et traçable selon les conventions du projet.",
+    "issue-management": "Créer ou modifier les issues du dépôt avec l'outil officiel configuré par le projet.",
+    "code-explanation": "Expliquer le code, les fonctions, les parcours et les modules à partir des éléments du projet actuel.",
+    "feature-implementation": "Implémenter ou refactoriser les capacités complètes d'un module en suivant les contrats et la stack existants du projet.",
+    "spec-driven-development": "Flux SDD pour les spécifications, la clarification, les plans, les tâches, l'implémentation et la validation.",
+    "quality-verification": "Sélectionner et exécuter des vérifications ciblées avec les commandes prises en charge par le projet et distinguer les régressions des problèmes d'infrastructure."
+  }
+}

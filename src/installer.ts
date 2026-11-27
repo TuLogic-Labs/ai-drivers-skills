@@ -6,6 +6,13 @@ import { isSkillName, skillNames, type SkillName } from './catalog.js';
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const contextFile = '.agents/skills-context.md';
 
+interface LocaleCatalog {
+  code: string;
+  name: string;
+  responseInstruction: string;
+  skillDescriptions: Partial<Record<SkillName, string>>;
+}
+
 export interface InstallOptions {
   cwd: string;
   skills: string[];
@@ -18,6 +25,7 @@ export interface InstallOptions {
 
 export async function install(options: InstallOptions): Promise<SkillName[]> {
   const language = options.language ? normalizeLanguage(options.language) : undefined;
+  const locale = language ? await loadLocale(language) : undefined;
   const selected = options.all
     ? [...skillNames]
     : options.skills.filter(isSkillName);
@@ -33,9 +41,12 @@ export async function install(options: InstallOptions): Promise<SkillName[]> {
     const source = join(packageRoot, 'skills', name);
     const destination = join(targetRoot, name);
     await cp(source, destination, { recursive: true, force: options.force });
+    if (locale?.skillDescriptions[name]) {
+      await localizeSkillDescription(destination, locale.skillDescriptions[name]!);
+    }
   }
 
-  const context = addLanguage(await loadContext(options), language);
+  const context = addLanguage(await loadContext(options), language, locale);
   if (context) {
     const destination = resolve(options.cwd, contextFile);
     await mkdir(dirname(destination), { recursive: true });
@@ -61,17 +72,46 @@ function normalizeLanguage(value: string): string {
     .join('-');
 }
 
-function addLanguage(context: string | undefined, language: string | undefined): string | undefined {
+function addLanguage(
+  context: string | undefined,
+  language: string | undefined,
+  locale: LocaleCatalog | undefined,
+): string | undefined {
   if (!language) return context;
 
   const languageContext = [
     '## Idioma de trabajo',
     '',
-    `- Usa ${language} como idioma preferido para las respuestas, especificaciones y documentación generadas.`,
+    `- ${locale?.responseInstruction ?? `Usa ${language} como idioma preferido para las respuestas, especificaciones y documentación generadas.`}`,
     '- Conserva nombres de archivos, comandos, identificadores y código tal como exige el repositorio.',
   ].join('\n');
 
   return context ? `${context.trimEnd()}\n\n${languageContext}` : languageContext;
+}
+
+async function loadLocale(language: string): Promise<LocaleCatalog | undefined> {
+  const baseLanguage = language.split('-')[0];
+  try {
+    const content = await readFile(join(packageRoot, 'locales', `${baseLanguage}.json`), 'utf8');
+    return JSON.parse(content) as LocaleCatalog;
+  } catch (error: unknown) {
+    if (isFileNotFound(error)) return undefined;
+    throw error;
+  }
+}
+
+async function localizeSkillDescription(destination: string, description: string): Promise<void> {
+  const skillFile = join(destination, 'SKILL.md');
+  const content = await readFile(skillFile, 'utf8');
+  const localized = content.replace(
+    /^(description:\s*)"(?:[^"\\]|\\.)*"$/m,
+    (_match, prefix: string) => `${prefix}"${description.replaceAll('"', '\\"')}"`,
+  );
+  await writeFile(skillFile, localized, 'utf8');
+}
+
+function isFileNotFound(error: unknown): boolean {
+  return error instanceof Error && 'code' in error && error.code === 'ENOENT';
 }
 
 async function loadContext(options: InstallOptions): Promise<string | undefined> {
