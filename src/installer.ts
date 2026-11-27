@@ -23,7 +23,7 @@ export async function install(options: InstallOptions): Promise<SkillName[]> {
     : options.skills.filter(isSkillName);
 
   if (selected.length === 0) {
-    throw new Error('No se seleccionaron skills válidas. Usa --all o indica nombres del catálogo.');
+    throw new Error('No valid skills selected. Use --all or provide catalog skill names.');
   }
 
   const targetRoot = resolve(options.cwd, '.agents', 'skills');
@@ -49,7 +49,7 @@ export async function install(options: InstallOptions): Promise<SkillName[]> {
 function normalizeLanguage(value: string): string {
   const language = value.trim();
   if (!/^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(language)) {
-    throw new Error(`Idioma no válido: "${value}". Usa un código BCP 47 como en, es, fr o pt-BR.`);
+    throw new Error(`Invalid language: "${value}". Use a BCP 47 code such as en, es, fr, or pt-BR.`);
   }
 
   return language
@@ -69,15 +69,20 @@ function addLanguage(context: string | undefined, language: string | undefined):
     en: 'Respond in English unless the user requests another language.',
     es: 'Responde en español salvo que el usuario solicite otro idioma.',
     fr: "Réponds en français sauf si l'utilisateur demande une autre langue.",
-  }[language.split('-')[0]] ?? `Usa ${language} como idioma preferido para las respuestas, especificaciones y documentación generadas.`;
+  }[language.split('-')[0]] ?? `Use ${language} as the preferred language for generated responses, specifications, and documentation.`;
   const languageContext = [
-    '## Idioma de trabajo',
+    '## Working language',
     '',
     `- ${instruction}`,
-    '- Conserva nombres de archivos, comandos, identificadores y código tal como exige el repositorio.',
+    '- Keep file names, commands, identifiers, and code as required by the repository.',
   ].join('\n');
 
-  return context ? `${context.trimEnd()}\n\n${languageContext}` : languageContext;
+  if (!context) return languageContext;
+
+  const withoutLanguage = context
+    .replace(/\n## (?:Working language|Idioma de trabajo)\n[\s\S]*$/m, '')
+    .trimEnd();
+  return `${withoutLanguage}\n\n${languageContext}`;
 }
 
 async function resolveSkillSource(skill: SkillName, language: string | undefined): Promise<string> {
@@ -102,6 +107,15 @@ async function isDirectory(path: string): Promise<boolean> {
 
 async function loadContext(options: InstallOptions): Promise<string | undefined> {
   if (options.context) return options.context;
-  if (!options.contextFile) return undefined;
-  return readFile(resolve(options.cwd, options.contextFile), 'utf8');
+  if (!options.contextFile && !options.language) return undefined;
+  try {
+    return await readFile(resolve(options.cwd, options.contextFile ?? contextFile), 'utf8');
+  } catch (error: unknown) {
+    if (isFileNotFound(error)) return undefined;
+    throw error;
+  }
+}
+
+function isFileNotFound(error: unknown): boolean {
+  return error instanceof Error && 'code' in error && error.code === 'ENOENT';
 }

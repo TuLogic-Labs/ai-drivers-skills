@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { install } from './installer.js';
@@ -21,6 +21,8 @@ try {
 
   const languageRoot = await mkdtemp(join(tmpdir(), 'dev-skills-language-'));
   try {
+    await mkdir(join(languageRoot, '.agents'), { recursive: true });
+    await writeFile(join(languageRoot, '.agents/skills-context.md'), 'Existing project context\n', 'utf8');
     await install({
       cwd: languageRoot,
       skills: ['code-explanation'],
@@ -29,6 +31,10 @@ try {
       force: false,
     });
 
+    assert.match(
+      await readFile(join(languageRoot, '.agents/skills-context.md'), 'utf8'),
+      /Existing project context/,
+    );
     assert.match(
       await readFile(join(languageRoot, '.agents/skills-context.md'), 'utf8'),
       /Respond in English unless the user requests another language/,
