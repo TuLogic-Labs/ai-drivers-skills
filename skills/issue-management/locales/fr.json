@@ -1,0 +1,11 @@
+{
+  "skill": "issue-management",
+  "locale": "fr",
+  "sourceLocale": "es",
+  "translationStatus": "pending",
+  "files": {
+    "SKILL.md": "---\nname: issue-management\ndescription: \"Crear o modificar issues del repositorio usando la herramienta oficial configurada por el proyecto.\"\nmetadata:\n  author: \"Felipe Viñoles\"\n---\n\nAntes de empezar, lee `.agents/skills-context.md` si existe. Usa el proveedor, CLI, tablero, etiquetas y formato definidos allí; no asumas GitHub ni un tablero concreto.\n\n## Objetivo\n\n- Crear o modificar issues del proyecto en githu\n\n## Permisos\n\n- Gestionar las issues con la CLI o API oficial documentada por el proyecto.\n- La publicación debe completarse directamente mediante esa herramienta; no se debe dejar una acción manual pendiente.\n\n## Entradas\n\n- Peticion de crear o modificar una issue.\n- Recibe un prompt explicando el alcance de la issue.\n- Respeta el idioma y plantilla de issues definidos por el proyecto.\n\n## Procedimiento\n\n1. Analiza el prompt recibido.\n2. Para la petición de crear una nueva issue, revisar si ya existe una definida que sea igual, o que se parezca y avisarle al usuario de su existencia.\n3. Revisar si la issue tiene relación con otra definida y ver si la asignamos como hija o con dependencia.\n4. Preguntar qué etiqueta o estado se debe aplicar si el proyecto no lo define.\n5. Termina con un resumen informando lo que se va hacer, y preguntale al usuario si esta conforme, Opciones (Si/No) por Defecto Si.\n6. Asignar la issue al proyecto solo si el repositorio lo configura y la herramienta lo permite.\n\n## Límites\n\n- Si no recibes un prompt con el alcance de la issue pideselo al usuario\n- Verificar que el repositorio y proyecto destino coincidan con el contexto local; si no están definidos, preguntar.\n\n## Formato de salida\n\n### Resumir lo que se ha subido y sus implicaciones\n\n### Un detalle a vigilar\n\n## Comprobación final\n\nConfirma que has usado el código real, ajustado el vocabulario al nivel y terminado con una sola pregunta.\n"
+  },
+  "responseInstruction": "Réponds en français sauf si l'utilisateur demande une autre langue.",
+  "description": "Créer ou modifier les issues du dépôt avec l'outil officiel configuré par le projet."
+}

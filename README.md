@@ -19,7 +19,7 @@ npx ai-drivers install feature-implementation spec-driven-development --context-
 
 El comando crea `.agents/skills/<skill>/` y `.agents/skills-context.md` cuando se proporciona contexto o idioma. Las skills deben leer ese archivo antes de actuar: ahí se define el stack, comandos, arquitectura, convenciones, herramientas, idioma y límites del proyecto destino.
 
-`--language` (o `--lang`) añade el idioma preferido para las respuestas, especificaciones y documentación generadas al contexto del proyecto. Acepta códigos BCP 47 como `en`, `es`, `fr` o `pt-BR`. Las traducciones disponibles en `locales/` localizan también las descripciones de las skills instaladas; los cuerpos Markdown mantienen una única fuente de verdad para evitar divergencias.
+`--language` (o `--lang`) añade el idioma preferido para las respuestas, especificaciones y documentación generadas al contexto del proyecto. Acepta códigos BCP 47 como `en`, `es`, `fr` o `pt-BR`. Cada skill contiene sus catálogos en `skills/<skill>/locales/{es,en,fr}.json`, incluyendo sus archivos `references/` y `assets/`. Por ahora los JSON son la fuente preparada para las traducciones; los Markdown originales no se modifican.
 
 ## Catálogo inicial
 

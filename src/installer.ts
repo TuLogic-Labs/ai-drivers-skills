@@ -10,7 +10,8 @@ interface LocaleCatalog {
   code: string;
   name: string;
   responseInstruction: string;
-  skillDescriptions: Partial<Record<SkillName, string>>;
+  description: string;
+  files: Record<string, string>;
 }
 
 export interface InstallOptions {
@@ -25,7 +26,6 @@ export interface InstallOptions {
 
 export async function install(options: InstallOptions): Promise<SkillName[]> {
   const language = options.language ? normalizeLanguage(options.language) : undefined;
-  const locale = language ? await loadLocale(language) : undefined;
   const selected = options.all
     ? [...skillNames]
     : options.skills.filter(isSkillName);
@@ -36,17 +36,21 @@ export async function install(options: InstallOptions): Promise<SkillName[]> {
 
   const targetRoot = resolve(options.cwd, '.agents', 'skills');
   await mkdir(targetRoot, { recursive: true });
+  let localeForContext: LocaleCatalog | undefined;
 
   for (const name of selected) {
+    const locale = language ? await loadLocale(name, language) : undefined;
     const source = join(packageRoot, 'skills', name);
     const destination = join(targetRoot, name);
     await cp(source, destination, { recursive: true, force: options.force });
-    if (locale?.skillDescriptions[name]) {
-      await localizeSkillDescription(destination, locale.skillDescriptions[name]!);
+    if (locale?.description) {
+      await localizeSkillDescription(destination, locale.description);
     }
+
+    localeForContext ??= locale;
   }
 
-  const context = addLanguage(await loadContext(options), language, locale);
+  const context = addLanguage(await loadContext(options), language, localeForContext);
   if (context) {
     const destination = resolve(options.cwd, contextFile);
     await mkdir(dirname(destination), { recursive: true });
@@ -89,10 +93,10 @@ function addLanguage(
   return context ? `${context.trimEnd()}\n\n${languageContext}` : languageContext;
 }
 
-async function loadLocale(language: string): Promise<LocaleCatalog | undefined> {
+async function loadLocale(skill: SkillName, language: string): Promise<LocaleCatalog | undefined> {
   const baseLanguage = language.split('-')[0];
   try {
-    const content = await readFile(join(packageRoot, 'locales', `${baseLanguage}.json`), 'utf8');
+    const content = await readFile(join(packageRoot, 'skills', skill, 'locales', `${baseLanguage}.json`), 'utf8');
     return JSON.parse(content) as LocaleCatalog;
   } catch (error: unknown) {
     if (isFileNotFound(error)) return undefined;
