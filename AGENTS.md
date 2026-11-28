@@ -7,7 +7,7 @@
 - `dist/` is generated and gitignored; edit `src/` rather than compiled files, and rebuild before exercising `node dist/cli.js`.
 - The CLI entrypoint is `src/cli.ts`; `node dist/cli.js list` must match the skill names exported by `src/catalog.ts` and the directories under `skill-definitions/`.
 - Installer behavior is implemented in `src/installer.ts`: it copies selected skill directories into a target project's `.agents/skills/` and writes optional context to `.agents/skills-context.md`.
-- `.agents/skills/` is intentionally the cross-tool installation target; this repository's `opencode.json` also loads the local `skill-definitions/` directory so the package can dogfood its own skills without generating a local `.agents/` copy.
+- `.agents/skills/` is intentionally the cross-tool installation target; local dogfooding should use the installer and the same destination that consumer projects use.
 - The current catalog is installable individually or with `--all`: `git-workflow`, `issue-management`, `code-explanation`, `feature-implementation`, `spec-driven-development`, and `quality-verification`.
 - Keep the catalog, README examples, CLI help text, and installer test synchronized when renaming or adding skills.
 - There is no configured lint or formatter script; use the package scripts above as the repository's executable checks.
