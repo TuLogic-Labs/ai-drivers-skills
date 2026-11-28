@@ -86,7 +86,7 @@ function addLanguage(context: string | undefined, language: string | undefined):
 }
 
 async function resolveSkillSource(skill: SkillName, language: string | undefined): Promise<string> {
-  const skillRoot = join(packageRoot, 'skills', skill);
+  const skillRoot = join(packageRoot, 'skill-definitions', skill);
   const requested = language?.split('-')[0] ?? 'en';
   const localized = join(skillRoot, 'locales', requested);
   if (await isDirectory(localized)) return localized;
