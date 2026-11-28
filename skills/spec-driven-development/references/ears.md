@@ -1,37 +1,37 @@
-# Requisitos en EARS
+# Requirements in EARS
 
-Los requisitos funcionales deben expresarse, cuando corresponda, utilizando EARS en español.
+Functional requirements should be expressed, where appropriate, using EARS in Spanish.
 
-## Patrones
+# Patterns
 
-### Evento
+## Event
 
 ```text
 RF-x: CUANDO <evento>, EL SISTEMA <respuesta>.
 ```
 
-### Condición no deseada
+### Undesired condition
 
 ```text
 RF-x: SI <condición no deseada>, ENTONCES EL SISTEMA <respuesta>.
 ```
 
-### Estado
+State
 
 ```text
 RF-x: MIENTRAS <estado>, EL SISTEMA <respuesta>.
 ```
 
-### Comportamiento permanente
+##Permanent behaviour
 
 ```text
 RF-x: EL SISTEMA <comportamiento permanente>.
 ```
 
-## Reglas
+## Rules
 
-- Cada requisito funcional tiene un identificador único (`RF-1`, `RF-2`, etc.).
-- Cada RF debe ser verificable.
-- Un RF describe comportamiento observable, no detalles internos de implementación.
-- Evita términos ambiguos como «rápido», «intuitivo», «intenso», «bonito» o «eficiente» sin un criterio objetivo y medible.
-- Si un requisito no puede verificarse objetivamente, debe aclararse antes de aprobar la spec.
+- Each functional requirement has a unique identifier (`RF-1`, `RF-2`, etc.).
+- Every RF must be verified.
+- An RF describes observable behavior, not internal implementation details.
+- Avoid ambiguous terms as "fast", "intuitive", "intensive", "bonite" or "efficient" without an objective and measurable criterion.
+- If a requirement cannot be verified objectively, it must be clarified before the spec is approved.

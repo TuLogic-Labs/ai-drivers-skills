@@ -1,38 +1,38 @@
-# Spec NNN — <Nombre>
+# Spec NNN — ≤3
 
-Estado: borrador | aprobada | implementada
+Status: LIC-approved INF-approved draft implemented
 
-## Contexto y objetivo
+## Context and objective
 
-## Usuarios
+Users
 
-## Historias de usuario
+## User stories
 
-- HU-1. Como <rol>, quiero <acción> para <beneficio>.
+- HU-1. As ≥rol voluntary, I want ≤35% taxpayers.
 
-## Definiciones
+## Definitions
 
-Solo incluir si existen términos que puedan interpretarse de varias formas.
+Just include if there are terms that can be interpreted in various ways.
 
-## Requisitos funcionales
+Functional requirements
 
-## Requisitos no funcionales
+## Non-functional requirements
 
-## Casos límite
+## Cases limit
 
-## Fuera de alcance
+Out of reach
 
-## Documentación final
+♪ Final documentation
 
-- Tipo: módulo de negocio | transversal/plataforma/proceso
-- Ruta: `docs/modules/<modulo>.md` | `docs/architecture/platform/<capacidad>.md`
-- Fuentes verificables: <archivos, contratos o pruebas que respaldan el documento>.
-- Alcance: <comportamiento actual, límites y dirección futura si existe>.
+- Type: cross-sectional business module/platform/process
+- Route: `docs/modules/<modulo>.md`
+- Verifiable sources: γarchivos, contracts or tests that support the document.
+- Scope: current tax-behavior, limits and future direction if it exists.
 
-## Criterios de finalización
+## Criteria of completion
 
-- [ ] La documentación final existe en la ruta definida, refleja el comportamiento entregado y fue validada.
+- [ ] The final documentation exists on the defined route, reflects the delivered behavior and was validated.
 
-## Dudas abiertas
+## Open doubts
 
-- [NECESITA ACLARACIÓN] <duda>
+- [NECESITA ACLARATION]

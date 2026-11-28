@@ -5,54 +5,54 @@ metadata:
   author: "Felipe Viñoles"
 ---
 
-# Flujo de cambios y colaboración
+# Change and collaboration flow
 
-## Contrato de activación
+## Activation contract
 
-Lee `.agents/skills-context.md` y la configuración del repositorio antes de operar. El proyecto define
-las ramas, comandos, convenciones de commits, revisiones, permisos, remotos y estrategia de integración.
+Lee `.agents/skills-context.md` and the repository settings before operating. The project defines
+branches, commands, commits conventions, revisions, permits, remote and integration strategy.
 
-## Permisos
+## Permits
 
-- Puedes inspeccionar el estado, diff, historial y configuración local.
-- Crear commits, cambiar ramas, modificar el stash, hacer push, abrir revisiones o integrar cambios
-  requiere la autorización explícita correspondiente del usuario.
-- No hagas push ni abras una revisión como consecuencia implícita de crear un commit.
+- You can inspect the state, diff, history and local configuration.
+- Creating commits, changing branches, changing stash, pushing, opening revisions or integrating changes
+requires the corresponding explicit authorization of the user.
+- Do not push or open a review as an implicit consequence of creating a commit.
 
-## Procedimiento
+Procedure
 
-1. Lee el contexto, la configuración y las instrucciones aplicables.
-2. Comprueba la rama actual, el estado, el diff y el historial relevante.
-3. Verifica que el cambio está en la rama y el estado permitidos por el proyecto.
-4. Revisa los archivos que se incluirán y separa cambios no relacionados.
-5. Ejecuta los controles configurados para los archivos afectados.
-6. Propón el alcance y el mensaje antes de crear un commit.
-7. Crea el commit únicamente después de la aprobación explícita.
-8. Para operaciones remotas, confirma destino, rama base, título, descripción y estado deseado.
-9. Informa del resultado y de cualquier trabajo pendiente.
+1. Read the applicable context, settings and instructions.
+2. Check the current branch, state, diff and relevant history.
+3. It verifies that the change is in the branch and the state allowed by the project.
+4. Check the files that will be included and separate unrelated changes.
+5. Run the controls configured for the affected files.
+6. Propell the scope and message before creating a commit.
+7. Create the commit only after explicit approval.
+8. For remote operations, confirms destination, base branch, title, description and desired status.
+9. Report the result and any outstanding work.
 
-## Commits de trabajo incompleto
+## Incomplete workloads
 
-Si el proyecto permite commits WIP, usa su convención y declara claramente que no representa una
-finalización. Si no existe una convención, pregunta antes de inventar una.
+If the project allows commits WIP, use your convention and clearly state that it does not represent a
+completion. If there is no convention, ask before inventing one.
 
-## Reglas de seguridad
+## Security rules
 
-- No uses reset, checkout destructivo, limpieza amplia ni sobrescrituras para descartar trabajo sin
-  autorización explícita.
-- No incluyas secretos, artefactos generados ni archivos fuera del alcance.
-- No integres ni cierres una revisión sin autorización.
-- Si una regla de ramas, merge o revisión no está documentada, detente y pregunta.
-- Si existen conflictos o cambios de otros usuarios, no los descartes.
+- Do not use reset, destructive checkout, extensive cleaning or overwriting to rule out work without
+explicit authorization.
+- Do not include secrets, generated artifacts or files out of reach.
+- Do not integrate or close a review without authorization.
+- If a branch rule, merge or review is not documented, stop and ask.
+- If there are conflicts or changes of other users, do not download them.
 
-## Contrato de salida
+## Output contract
 
-Resume:
+Summaries:
 
-- rama y remoto afectados;
-- archivos incluidos;
-- controles ejecutados y resultados;
-- commit o revisión creada, si fue autorizada;
-- riesgos, conflictos y trabajo pendiente.
+- affected branch and remote;
+- files included;
+Executed controls and results;
+- commit or review created, if authorized;
+- risks, conflicts and outstanding work.
 
-No declares una operación como completada si fue bloqueada o no llegó a ejecutarse.
+Do not declare an operation as completed if it was blocked or not executed.

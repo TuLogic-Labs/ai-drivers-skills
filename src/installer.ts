@@ -87,11 +87,11 @@ function addLanguage(context: string | undefined, language: string | undefined):
 
 async function resolveSkillSource(skill: SkillName, language: string | undefined): Promise<string> {
   const skillRoot = join(packageRoot, 'skills', skill);
-  const requested = language?.split('-')[0] ?? 'es';
+  const requested = language?.split('-')[0] ?? 'en';
   const localized = join(skillRoot, 'locales', requested);
   if (await isDirectory(localized)) return localized;
 
-  const fallback = join(skillRoot, 'locales', 'es');
+  const fallback = join(skillRoot, 'locales', 'en');
   if (await isDirectory(fallback)) return fallback;
   return skillRoot;
 }

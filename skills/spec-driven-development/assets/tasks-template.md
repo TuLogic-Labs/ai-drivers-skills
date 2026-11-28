@@ -1,20 +1,20 @@
-# Formato de tareas (`tasks.md`)
+# Task format (`tasks.md`)
 
 ```md
 - [ ] **T1. <Descripción>.** RF-x, RF-y
     - Hecho cuando: <comprobación verificable>.
 ```
 
-## Reglas
+## Rules
 
-- Duración aproximada de 20–30 minutos como máximo.
-- Orden según dependencias.
-- Indicar los requisitos funcionales que cubre.
-- Condición de finalización verificable.
-- Una unidad de trabajo concreta; nada de «implementar backend» o «hacer frontend».
-- Si aparecen demasiadas tareas o el alcance deja de ser revisable, proponer dividir la spec. Una excepción
-  homogénea solo es válida si cada tarea sigue siendo concreta, trazable y verificable.
-- Las tareas se derivan exclusivamente del plan aprobado: sin requisitos ni decisiones nuevas.
-- Esperar aprobación explícita de `tasks.md` antes de empezar la implementación.
-- Incluir una tarea documental antes de validación, con ruta, fuentes y lectura estructural verificable.
-- Para la documentación final, usar la ruta definida por el plan y las convenciones del repositorio.
+- Approximate duration of 20–30 minutes maximum.
+- Order according to units.
+- Indicate the functional requirements it covers.
+- Verifiable completion condition.
+- A concrete work unit; no "implementing backend" or "doing frontend".
+- If too many tasks appear or the scope is no longer revitalized, propose dividing the spec. An exception
+homogeneous is only valid if each task remains concrete, traceable and verifiable.
+- The tasks are derived exclusively from the approved plan: without new requirements or decisions.
+- Expect explicit approval of `tasks.md` before the implementation begins.
+- Include a documentary task before validation, with route, sources and verifiable structural reading.
+- For final documentation, use the route defined by the plan and the repository conventions.

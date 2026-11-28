@@ -1,101 +1,101 @@
 ---
 name: quality-verification
-description: "Seleccionar y ejecutar verificaciones proporcionales usando únicamente los controles soportados por el proyecto."
+description: "Select and run proportional checks using only the controls supported by the project."
 metadata:
   author: "Felipe Viñoles"
 ---
 
-## Contrato de activación
+## Activation contract
 
-Lee `.agents/skills-context.md` antes de ejecutar comandos. El contexto y el repositorio definen las
-herramientas, versiones, servicios, comandos y controles oficiales. Nunca inventes comandos ni cambies
-el entorno para forzar un resultado.
+Read `.agents/skills-context.md` before running commands. Context and repository define
+tools, versions, services, commands and official controls. Never invent commands or change
+the environment to force a result.
 
-Usa esta skill para verificar una implementación, corrección, refactorización, flujo o cambio de
-comportamiento mediante pruebas y controles de calidad.
+Use this skill to verify implementation, correction, refactoring, flow or change
+behaviour through quality tests and controls.
 
-No la uses para implementar funcionalidades ni para refactorizar código sin relación con la verificación.
+Do not use it to implement functionalities or to refactor code without verification.
 
-## Reglas obligatorias
+## Mandatory rules
 
-- Inspecciona primero el diff, la solicitud, los contratos y las pruebas existentes.
-- Determina el comportamiento que debe verificarse y el riesgo concreto del cambio.
-- Localiza los comandos oficiales en el contexto, manifiestos, configuración, scripts y documentación.
-- Prioriza verificaciones enfocadas y amplíalas progresivamente solo si el riesgo lo justifica.
-- No sustituyas el entorno, herramientas o servicios oficiales por alternativas no documentadas.
-- No modifiques el producto para satisfacer una expectativa que contradiga el contrato; determina si falla
-  el producto, la prueba o el entorno.
-- No elimines, ignores, marques como omitidas ni debilites aserciones para conseguir un resultado verde.
-- Si una verificación depende de servicios, permisos, red o infraestructura no disponible, regístrala como
-  bloqueada y no como superada.
-- Ejecuta el formatter, linter y análisis estático configurados cuando el cambio los requiera. Si no
-  existen, registra `N/A`.
-- Conserva los comandos ejecutados, resultados relevantes y evidencia suficiente para reproducirlos.
+- First inspect the diff, application, contracts and existing evidence.
+- Determine the behavior to be verified and the specific risk of change.
+- Locate official commands in the context, manifests, configuration, scripts and documentation.
+- Prioritizes focused checks and progressively expand them only if the risk justifies it.
+- Do not substitute the official environment, tools or services for undocumented alternatives.
+- Do not modify the product to satisfy an expectation that contracts the contract; determine if it fails
+product, test or environment.
+- Do not eliminate, ignore, marques as omitted or debilite assertions to achieve a green result.
+- If a verification depends on services, permits, network or infrastructure not available, register it as
+blocked and not overwhelmed.
+- Run the formtter, flashlight and static analysis set when the change requires them. If not
+exist, register `N/A`.
+- Keeps executed commands, relevant results and enough evidence to play them.
 
-## Clasificación de resultados
+## Classification of results
 
-Clasifica cada problema como exactamente una de estas categorías:
+Classify each problem as exactly one of these categories:
 
-- `PRODUCT FAILURE`: el comportamiento o contrato del producto no cumple lo esperado.
-- `TEST FAILURE`: la prueba, fixture o expectativa es incorrecta o incompatible con el contrato.
-- `INFRASTRUCTURE BLOCKED`: el control no pudo ejecutarse por el entorno o una dependencia externa.
+- `PRODUCT FAILURE`: the behavior or contract of the product does not meet what is expected.
+- `TEST FAILURE`: the test, fixture or expectation is incorrect or incompatible with the contract.
+- `INFRASTRUCTURE BLOCKED`: control could not be executed by the environment or an external unit.
 
-Un bloqueo de infraestructura no demuestra que el producto esté roto ni que el comportamiento esté validado.
+An infrastructure block does not demonstrate that the product is broken or that the behavior is validated.
 
-## Criterios de decisión
+## Decision criteria
 
-| Situación | Acción |
+| Situation | Action |
 |---|---|
-| Existe una prueba directamente relacionada | Ejecútala primero. |
-| No existe una prueba exacta | Busca la cobertura más cercana por módulo, interfaz o comportamiento. |
-| El cambio cruza varias capas | Verifica primero el flujo enfocado y luego cada contrato afectado. |
-| El cambio afecta solo lógica aislada | Ejecuta los controles unitarios disponibles. |
-| El cambio afecta una interfaz o integración | Ejecuta el nivel de prueba que el proyecto configure para esa superficie. |
-| El control falla durante una aserción | Investiga producto, contrato y expectativa antes de clasificarlo. |
-| El control falla antes de ejecutar el comportamiento | Investiga configuración e infraestructura. |
-| El proyecto define un comando oficial | Utilízalo en lugar de construir una variante manual. |
-| No existe un comando documentado | Inspecciona y pregunta; no lo inventes. |
-| Los controles enfocados pasan | Amplía solo cuando el riesgo lo requiera. |
+| A directly related test exists | Run it first. |
+| No exact test exists | Find the closest coverage by module, interface, or behavior. |
+| The change crosses several layers | Verify the focused flow first, then each affected contract. |
+| The change affects isolated logic | Run the available unit checks. |
+| The change affects an interface or integration | Run the test level configured for that surface. |
+| A control fails during an assertion | Investigate product, contract, and expectation before classifying it. |
+| A control fails before behavior runs | Investigate configuration and infrastructure. |
+| The project defines an official command | Use it instead of constructing a manual variant. |
+| No documented command exists | Inspect and ask; do not invent one. |
+| Focused controls pass | Expand only when the risk requires it. |
 
-## Pasos de ejecución
+## Execution steps
 
-1. Lee el contexto y define el objetivo de verificación.
-2. Inspecciona el diff, los contratos y las pruebas relacionadas.
-3. Descubre los controles oficiales y sus requisitos de ejecución.
-4. Ejecuta el conjunto mínimo relevante.
-5. Clasifica cada fallo o bloqueo con evidencia.
-6. Amplía la verificación cuando el riesgo lo justifique.
-7. Ejecuta los controles estáticos y de formato configurados.
-8. Resume resultados, limitaciones, controles omitidos y trabajo pendiente.
+1. Read the context and define the verification objective.
+2. It inspects diff, contracts and related evidence.
+3. Discover the official controls and their execution requirements.
+4. Run the relevant minimum set.
+5. It classifies every fault or block with evidence.
+6. It expanded verification when the risk justified it.
+7. Run configured static and format controls.
+8. It summarizes results, limitations, omitted controls and outstanding work.
 
-## Contrato de salida
+## Output contract
 
-Entrega:
+Delivery:
 
-### Alcance verificado
+## Verified scope
 
-- comportamiento esperado;
-- archivos, módulos o superficies afectadas;
-- riesgos cubiertos.
+- expected behaviour;
+- affected files, modules or surfaces;
+- covered risks.
 
-### Controles ejecutados
+### Controls executed
 
-- comando exacto;
-- resultado;
-- evidencia relevante.
+- exact command;
+- outcome;
+- relevant evidence.
 
-### Problemas
+## Problems
 
 - `PRODUCT FAILURE`;
 - `TEST FAILURE`;
 - `INFRASTRUCTURE BLOCKED`;
-- fallos preexistentes no relacionados.
+- non-related pre-existing failures.
 
-### Cobertura pendiente
+##
 
-Indica qué no se verificó, por qué y qué se necesita para desbloquearlo.
+Indicate what was not verified, why and what is needed to unlock it.
 
-### Conclusión
+Conclusion
 
-Declara explícitamente si el comportamiento está cubierto, parcialmente cubierto o bloqueado. No declares
-éxito si algún control obligatorio no pudo ejecutarse.
+It explicitly states whether the behavior is covered, partially covered or blocked. Don't testify
+success if any mandatory control could not be executed.

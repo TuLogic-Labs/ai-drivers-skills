@@ -1,36 +1,36 @@
-# Detalle de fases
+# Phase detail
 
-Complemento de `SKILL.md`. Aquí vive el detalle operativo de cada fase del flujo:
+`SKILL.md` Complement. Here lives the operational detail of each phase of the flow:
 
-**Constitución → Spec → Clarificación → Plan → Tareas → Implementación → Validación → Cambio**
-
----
-
-## Constitución opcional
-
-Si no existe `docs/constitution.md`, el inicio del flujo no debe bloquearse automáticamente. Pregunta si el usuario quiere preparar un borrador:
-
-- Con respuesta afirmativa, inspecciona el repositorio, presenta el borrador y espera aprobación antes de crear la Constitución.
-- Con respuesta negativa, registra la Constitución como `omitida` y continúa con la Spec.
-- Si existe, léela y respétala; si contradice el repositorio o el contexto, detente y pregunta.
-
-La ausencia de Constitución no elimina las aprobaciones obligatorias de la Spec, el plan, las tareas ni las fases posteriores.
+**Constitution → Spec → Classification → Plan → Tasks → Implementation → Validation → Change**
 
 ---
 
-## Clarificación
+Optional constitution
 
-Antes de crear el plan, revisa la spec buscando:
+If there is no `docs/constitution.md`, the flow start should not be automatically blocked. Question if the user wants to prepare a draft:
 
-- Requisitos ambiguos.
-- Comportamientos no definidos.
-- Casos límite sin resolver.
-- Contradicciones.
-- Dependencias entre requisitos.
-- Términos que puedan interpretarse de varias formas.
-- Decisiones necesarias que no estén documentadas.
+- With an affirmative response, it inspects the repository, presents the draft and expects approval before creating the Constitution.
+- With a negative response, it records the Constitution as `omitida` and continues with the Spec.
+- If it exists, read it and respect it; if it contradicts the repository or context, stop and ask.
 
-Las dudas deben registrarse en `spec.md`:
+The absence of the Constitution does not eliminate the mandatory approvals of the Spec, the plan, tasks or subsequent phases.
+
+---
+
+## Clarification
+
+Before creating the plan, check the spec looking for:
+
+- Ambiguous requirements.
+- Undefined behaviors.
+- Unsolved boundary cases.
+- Contradictions.
+- Units between requirements.
+- Terms that can be interpreted in various ways.
+- Decisions that are not documented.
+
+The doubts must be recorded in `spec.md`:
 
 ```md
 ## Dudas abiertas
@@ -38,199 +38,199 @@ Las dudas deben registrarse en `spec.md`:
 - [NECESITA ACLARACIÓN] <duda>
 ```
 
-No inventes una respuesta para desbloquear la implementación. Si una decisión afecta al comportamiento esperado del producto, detente y pregunta al usuario.
+Don't invent an answer to unlock implementation. If a decision affects the expected behavior of the product, stop and ask the user.
 
-Una vez resuelta una duda:
+Once a doubt has been resolved:
 
-1. Actualiza la spec.
-2. Elimina la marca `[NECESITA ACLARACIÓN]`.
-3. Verifica nuevamente la coherencia de la spec.
-4. Espera aprobación explícita antes de crear el plan.
+1. Update the spec.
+2. Remove the `[NECESITA ACLARACIÓN]` brand.
+3. Recheck the consistency of the spec.
+4. Expects explicit approval before creating the plan.
 
 ---
 
 ## Plan (`plan.md`)
 
-El plan describe **CÓMO** se implementará la spec aprobada. No agregues requisitos nuevos durante la planificación. Si descubres que falta un requisito o una decisión de producto, vuelve a la fase de Spec o Clarificación.
+The plan describes **COMO** the approved spec will be implemented. Do not add new requirements during planning. If you find that a product requirement or decision is missing, return to the Spec or Clarification phase.
 
-### El plan debe incluir
+### The plan should include
 
-#### Archivos y responsabilidades
+### Archives and Responsibilities
 
-Identifica los archivos, módulos o componentes que se crearán o modificarán y describe su responsabilidad.
+Identify the files, modules or components that will be created or modified and describe your responsibility.
 
-#### Lógica y funciones
+Logic and functions
 
-Identifica la lógica relevante y separa, cuando corresponda, funciones puras de infraestructura y efectos secundarios.
+Identify the relevant logic and separate, where appropriate, pure infrastructure functions and side effects.
 
-Los valores variables del entorno, como la fecha actual (`"hoy"`), deben recibirse como parámetros cuando formen parte de la lógica que necesita ser determinista o verificable.
+Variable values of the environment, such as the current date (`"hoy"`), should be received as parameters when they are part of the logic that needs to be deterministic or verifiable.
 
-#### Algoritmos
+###
 
-Describe en pseudocódigo los algoritmos o flujos relevantes antes de implementarlos.
+Describe in pseudocode the relevant algorithms or flows before implementing them.
 
-#### Interfaces
+Interfaces
 
-Define las interfaces necesarias entre componentes, módulos o capas.
+Define the necessary interfaces between components, modules or layers.
 
-#### Decisiones técnicas
+### Technical decisions
 
-Para cada decisión técnica relevante documenta:
+For each relevant technical decision it documents:
 
-- Decisión tomada.
-- Motivo.
-- Alternativa considerada.
-- Motivo por el que se descartó.
+- Decision taken.
+- Motive.
+- Alternative considered.
+- Motive he got busted.
 
-No introduzcas arquitectura nueva si el proyecto ya tiene una solución equivalente.
+Do not introduce new architecture if the project already has an equivalent solution.
 
-#### Estrategia de tests
+### Test strategy
 
 Define:
 
-- Qué comportamiento debe probarse.
-- Qué tipo de test corresponde.
-- Qué RF cubre cada test.
-- Qué comandos deben utilizarse para ejecutar la verificación.
+- What behavior should be proved.
+- What kind of test corresponds.
+- What RF covers every test.
+- What commands should be used to execute the verification.
 
-Cada parte del plan debe indicar explícitamente qué requisitos funcionales (`RF-x`) cubre.
+Each part of the plan should explicitly indicate what functional requirements (`RF-x`) cover.
 
-#### Documentación final
+####
 
-El plan define qué documento final se crea o actualiza, su ruta, fuentes verificables y alcance. Las
-capacidades de negocio usan `docs/modules/`; el trabajo transversal, de plataforma o proceso usa
-`docs/architecture/platform/`. El documento describe comportamiento actual, límites y dirección futura
-solo cuando exista, sin duplicar los contratos canónicos.
+The plan defines which final document is created or updated, its route, verifiable sources and scope. The
+business capabilities use `docs/modules/`; cross-sectional, platform or process work uses
+`docs/architecture/platform/`. The document describes current behavior, limits and future direction
+only when it exists, without duplicating canonical contracts.
 
 ---
 
-## Tareas (`tasks.md`)
+## Tasks (`tasks.md`)
 
-Las tareas deben derivarse exclusivamente del plan aprobado. No introduzcas requisitos, decisiones de producto ni arquitectura nueva desde `tasks.md`.
+The tasks must be derived exclusively from the approved plan. Do not introduce requirements, product decisions or new architecture from `tasks.md`.
 
-### Formato
+## Format
 
-Usa el formato y las reglas de `../assets/tasks-template.md`:
+Use the `../assets/tasks-template.md` format and rules:
 
 ```md
 - [ ] **T1. <Descripción>.** RF-x, RF-y
     - Hecho cuando: <comprobación verificable>.
 ```
 
-### Reglas
+## Rules
 
-- Cada tarea debe durar aproximadamente **20–30 minutos como máximo**.
-- Ordena las tareas según sus dependencias.
-- Cada tarea indica los requisitos funcionales que cubre.
-- Cada tarea tiene una condición de finalización verificable.
-- Toda spec incluye una tarea documental que identifica ruta, fuentes y evidencia de lectura estructural.
-- Una tarea representa una unidad de trabajo concreta.
-- Evita tareas genéricas como «implementar backend» o «hacer frontend».
-- Por defecto, si aparecen más de **10 tareas**, propón dividir la spec antes de continuar. Una excepción
-  homogénea puede superar ese límite solo si cada tarea sigue siendo concreta, trazable y verificable.
-  No combines niveles de análisis ni áreas no relacionadas en una misma spec.
+- Each task should last approximately **20–30 minutes maximum**.
+- Order the tasks according to your units.
+- Each task indicates the functional requirements it covers.
+- Each task has a verifiable completion condition.
+- All spec includes a documentary task that identifies route, sources and evidence of structural reading.
+- A task represents a concrete unit of work.
+- Avoid generic tasks such as "implementing backend" or "doing frontend".
+- By default, if more than **10 tasks appear**, propose to divide the spec before proceeding. An exception
+homogeneous can exceed that limit only if each task remains concrete, traceable and verifiable.
+It does not combine levels of analysis or unrelated areas in the same spec.
 
-Antes de comenzar la implementación, espera la aprobación explícita de `tasks.md`. El usuario puede autorizar un lote de tareas solo si identifica las tareas o el rango; registra esa autorización y no ejecutes tareas fuera de él.
-
----
-
-## Estrategia de ejecución y verificación
-
-Los tests y comandos de verificación deben ejecutarse utilizando la infraestructura soportada por el
-proyecto. Descubre los comandos en el contexto, manifiestos, scripts, configuración, CI y documentación.
-Prioriza el flujo oficial y valida si conviene ejecutar toda la suite o solo el área afectada.
-
-No sustituyas el flujo soportado por ejecuciones locales arbitrarias si el proyecto define una forma
-específica de ejecutar sus comandos.
-
-Si la infraestructura impide ejecutar una verificación:
-
-- No marques el test como exitoso.
-- No asumas que el código funciona.
-- Registra el bloqueo de infraestructura por separado.
-- Distingue claramente un bloqueo de infraestructura de un fallo del producto.
+Before the implementation begins, expect explicit approval of `tasks.md`. The user can authorize a task lot only if he identifies the tasks or the range; registers that authorization and does not perform tasks outside it.
 
 ---
 
-## Implementación
+Implementation and verification strategy
 
-Implementa **una sola tarea cada vez**. No implementes trabajo correspondiente a tareas posteriores aunque parezca conveniente hacerlo en el mismo cambio, salvo que el usuario haya aprobado explícitamente un lote que las incluya.
+Verification tests and commands must be executed using the infrastructure supported by the
+project. Discover the commands in the context, manifests, scripts, configuration, CI and documentation.
+Prioritize the official flow and validate if you want to run the entire suite or only the affected area.
 
-Un estado transitorio solo puede introducirse si el plan lo declara, el repositorio conserva una verificación válida y una tarea posterior contiene su eliminación explícita.
+Do not replace the flow supported by arbitrary local executions if the project defines a form
+specific to run your commands.
 
-Cuando la tarea sea una capacidad completa de módulo, aplica `feature-implementation` si está instalada
-para el análisis técnico; `spec-driven-development` sigue mandando sobre el QUÉ y el proceso.
+If infrastructure prevents the execution of a verification:
 
-### Flujo por tarea
-
-1. Selecciona la siguiente tarea pendiente de `tasks.md`.
-2. Identifica los RF asociados.
-3. Revisa la parte correspondiente de `spec.md` y `plan.md`.
-4. Escribe primero los tests correspondientes cuando exista comportamiento observable que probar.
-5. Si la tarea es de tipos, documentación o un refactor mecánico sin comportamiento observable, registra `RED: N/A`, explica por qué no corresponde un test fallido y selecciona una verificación proporcional.
-6. Ejecuta los tests o la verificación proporcional mediante el flujo soportado por el proyecto.
-7. Confirma el fallo esperado (**RED**) cuando aplique; nunca inventes un test fallido.
-8. Implementa únicamente el código necesario para completar la tarea.
-9. Ejecuta nuevamente los tests o la verificación proporcional.
-10. Confirma que los tests pasan (**GREEN**) cuando aplique, o registra el resultado de la verificación proporcional.
-11. Ejecuta cualquier verificación adicional definida en el plan.
-12. Marca la tarea como completada en `tasks.md`.
-13. Detente y espera la aprobación explícita del usuario antes de continuar, salvo que exista un lote autorizado.
-
-### Restricciones
-
-Durante la implementación:
-
-- No agregues comportamiento que no esté definido en la spec.
-- No cambies requisitos para adaptar la spec al código.
-- No introduzcas refactors no relacionados salvo que sean imprescindibles para completar la tarea.
-- No reorganices arquitectura de forma transversal sin que esté contemplado en el plan.
-- Reutiliza patrones, componentes y abstracciones existentes cuando sean compatibles con la spec.
-- Si descubres una contradicción entre código, plan y spec, la spec tiene prioridad.
-- Si cumplir la spec requiere una decisión no documentada, detente y solicita aclaración.
+- Don't mark the test as successful.
+- Don't assume the code works.
+- Sign the infrastructure block separately.
+- It clearly distinguishes an infrastructure block from a product failure.
 
 ---
 
-## Documentación final
+## Implementation
 
-Antes de validar, crea o actualiza la documentación definida en el plan. Contrasta sus afirmaciones contra las
-fuentes verificables, separa comportamiento actual de dirección futura y declara los límites relevantes.
-Marca la tarea documental únicamente tras verificar la ruta, referencias y contenido.
+Implement **one single task each time**. Do not implement work corresponding to subsequent tasks even if it seems appropriate to do so in the same change, unless the user has explicitly approved a lot that includes them.
 
-## Validación
+A transitional state can only be introduced if the plan declares it, the repository retains valid verification and a subsequent task contains its explicit elimination.
 
-Cuando todas las tareas estén completas, realiza una validación completa antes de considerar implementada la spec.
+When the task is a complete module capacity, apply `feature-implementation` if installed
+for technical analysis; `spec-driven-development` continues to send about the WHAT and the process.
 
-### Validar requisitos
+## Flow by task
 
-Verifica cada requisito funcional (`RF-x`) individualmente contra la implementación. Para cada RF determina:
+1. Select the next pending task of `tasks.md`.
+2. Identify the associated RFs.
+3. Check the corresponding part of `spec.md` and `plan.md`.
+4. Write the corresponding tests first when there is observable behavior to test.
+5. If the task is of types, documentation or a mechanical refactor without observable behavior, register `RED: N/A`, explain why a failed test does not correspond and select a proportional verification.
+6. Execute the tests or proportional verification through the flow supported by the project.
+7. Confirm the expected failure (**RED**) when you apply; never invent a failed test.
+8. Implement only the necessary code to complete the task.
+9. Run the tests again or the proportional check.
+10. Confirm that tests pass (**GREEN**) when you apply, or record the results of proportional verification.
+11. Execute any additional verification defined in the plan.
+12. Mark the task as completed in `tasks.md`.
+13. Stop and wait for the explicit approval of the user before continuing, unless there is an authorized batch.
+
+## Restrictions
+
+During implementation:
+
+- Do not add behavior that is not defined in spec.
+- Do not change requirements to adapt spec to code.
+- Do not introduce unrelated refactors unless they are essential to complete the task.
+- Do not reorganize architecture in a transversal way without being contemplated in the plan.
+- Reuse existing patterns, components and abstractions when compatible with spec.
+- If you discover a contradiction between code, plan and spec, the spec has priority.
+- If compliance with the spec requires an undocumented decision, stop and seek clarification.
+
+---
+
+♪ Final documentation
+
+Before validating, creating or updating the documentation defined in the plan. Contrasts his claims against
+verifiable sources, separate current behavior from future direction and declare relevant limits.
+It marks the documentary task only after verifying the route, references and content.
+
+## Validation
+
+When all tasks are complete, perform a full validation before considering the spec implemented.
+
+## Validate requirements
+
+Verify each functional requirement (`RF-x`) individually against implementation. For each RF determines:
 
 ```text
 RF-x → cubierto | no cubierto | bloqueado
 ```
 
-No marques un RF como cubierto únicamente porque exista código relacionado. Debe existir una comprobación verificable de su comportamiento.
+Do not mark an RF as covered only because there is related code. There must be a verifiable check of your behavior.
 
-### Validar casos límite
+## Validate cases limit
 
-Verifica todos los casos límite definidos en `spec.md`.
+Verify all limit cases defined in `spec.md`.
 
-### Validar criterios de finalización
+## Validate completion criteria
 
-Comprueba uno por uno los criterios de finalización definidos en la spec.
+Check one by one the completion criteria defined in the spec.
 
-### Validar tests
+## Validate tests
 
-Ejecuta la estrategia de tests definida en `plan.md` mediante la infraestructura soportada por el proyecto.
+Run the test strategy defined in `plan.md` through the infrastructure supported by the project.
 
-### Validar documentación final
+## Validate final documentation
 
-Comprueba que el documento exista en la ruta aprobada por el plan, describa la realidad entregada,
-identifique límites y conserve referencias verificables.
+Checks that the document exists on the path approved by the plan, describes the reality given,
+identify limits and retain verifiable references.
 
-### Validar coherencia
+## Validate coherence
 
-Comprueba que exista coherencia entre:
+Checks for consistency between:
 
 ```text
 spec.md
@@ -244,43 +244,43 @@ implementación
 tests
 ```
 
-Cada requisito debe poder trazarse desde la spec hasta su implementación y verificación.
+Each requirement must be traced from the spec to its implementation and verification.
 
-### Clasificación de problemas
+### Classification of problems
 
-Registra por separado:
+Register separately:
 
-- Fallos del producto.
-- Fallos de tests.
-- Requisitos no cubiertos.
-- Desviaciones respecto al plan.
-- Bloqueos o problemas de infraestructura.
+- Product failures.
+- Test failures.
+- Uncovered requirements.
+- Deviations from the plan.
+- Blocks or infrastructure problems.
 
-Un problema de infraestructura no debe presentarse como un fallo funcional del producto. Un test que no pudo ejecutarse tampoco debe presentarse como exitoso.
+An infrastructure problem should not be presented as a functional product failure. A test that could not be executed must also be presented as successful.
 
-### Finalización
+##
 
-No declares la spec como implementada mientras:
+Do not declare the spec as implemented while:
 
-- Exista algún RF sin cubrir.
-- Existan criterios de finalización pendientes.
-- Falte la documentación final o su evidencia de validación.
-- Existan desviaciones sin resolver.
-- Existan dudas abiertas que afecten al comportamiento.
-- La validación requerida no haya podido completarse.
+- Exist some uncovered RF.
+- Existing completion criteria.
+- Stop the final documentation or your validation evidence.
+- They exhibit unresolved deviations.
+- There are open doubts that affect behavior.
+- The required validation could not be completed.
 
-Cuando toda la validación sea satisfactoria:
+When all validation is satisfactory:
 
-1. Actualiza el estado de `spec.md` a `implementada`.
-2. Informa al usuario del resultado de la validación.
+1. Updates the status of `spec.md` to `implementada`.
+2. Please inform the user of the validation result.
 
 ---
 
-## Cambios de requisitos
+## Changes in requirements
 
-Si durante la planificación, implementación o validación aparece un nuevo requisito o cambia uno existente, **no modifiques directamente el código para adaptarlo**. Detén el flujo actual.
+If during planning, implementation or validation a new requirement appears or changes an existing one, **do not directly modify the code to adapt it**. Stop the current flow.
 
-El cambio debe seguir este orden:
+The change must follow this order:
 
 ```text
 Cambio solicitado
@@ -298,26 +298,26 @@ Cambio solicitado
    validación
 ```
 
-### Procedimiento
+Procedure
 
-1. Identifica qué requisitos existentes son afectados.
-2. Actualiza `spec.md`.
-3. Añade, modifica o elimina los RF correspondientes.
-4. Resuelve cualquier duda introducida por el cambio.
-5. Solicita aprobación explícita de la spec actualizada.
-6. Actualiza `plan.md`.
-7. Solicita aprobación explícita del plan actualizado.
-8. Actualiza `tasks.md`.
-9. Solicita aprobación explícita de las tareas actualizadas.
-10. Continúa la implementación desde la primera tarea afectada.
+1. Identify what existing requirements are affected.
+2. Update `spec.md`.
+3. Add, modify or remove the corresponding RFs.
+4. Solve any doubts introduced by the change.
+5. Request explicit approval of the updated spec.
+6. Update `plan.md`.
+7. Requests explicit approval of the updated plan.
+8. Update `tasks.md`.
+9. It requests explicit approval of the updated tasks.
+10. Implementation continues from the first task affected.
 
-No adaptes retroactivamente la documentación para justificar código ya implementado.
+Do not retroactively adapt the documentation to justify code already implemented.
 
 ---
 
-## Fuente de verdad
+## Source of truth
 
-La cadena de autoridad del proceso es:
+The chain of authority of the process is:
 
 ```text
 Constitución
@@ -331,12 +331,12 @@ Constitución
   Código
 ```
 
-Las reglas de nivel superior tienen prioridad sobre las de nivel inferior:
+Top-level rules have priority over lower-level rules:
 
-- La **Constitución** define las reglas generales del proyecto.
-- La **Spec** define el comportamiento esperado.
-- El **Plan** define cómo se implementará.
-- Las **Tareas** dividen el plan en unidades ejecutables.
-- El **Código** implementa las decisiones anteriores.
+The **Constitution** defines the general rules of the project.
+- **Spec** defines the expected behavior.
+- **Plan** defines how it will be implemented.
+- **Treas** divide the plan into executable units.
+- The **Code** implements previous decisions.
 
-El código nunca debe convertirse en la fuente de verdad de un requisito. **La spec manda sobre la implementación.**
+The code should never become the source of truth of a requirement. **The spec sends on implementation.**

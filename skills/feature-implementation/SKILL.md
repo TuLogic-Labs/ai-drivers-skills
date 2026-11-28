@@ -1,107 +1,107 @@
 ---
 name: feature-implementation
-description: "Implementar una capacidad completa o una refactorización significativa respetando los contratos y patrones del proyecto."
+description: "Implement a complete capability or significant refactoring while respecting the project contracts and patterns."
 metadata:
   author: "Felipe Viñoles"
 ---
 
-## Contrato de activación
+## Activation contract
 
-Lee `.agents/skills-context.md` antes de implementar. El contexto y el repositorio definen el lenguaje,
-framework, arquitectura, comandos, herramientas, rutas, convenciones y límites del proyecto.
+Read `.agents/skills-context.md` before implementing. Context and repository define language,
+framework, architecture, commands, tools, routes, conventions and project limits.
 
-Usa esta skill para implementar una capacidad completa o una refactorización significativa dentro de
-un módulo, componente o área existente.
+Use this skill to implement a full capacity or significant refactoring within
+an existing module, component or area.
 
-No la uses para cambios aislados, correcciones pequeñas, ajustes triviales, explicaciones de código o
-trabajo que no requiera entender varios contratos relacionados.
+Do not use it for isolated changes, small corrections, trivial adjustments, code explanations or
+work that does not require understanding several related contracts.
 
-Si el trabajo está regido por una spec activa, la spec define QUÉ debe hacerse y esta skill solo guía
-el análisis técnico de CÓMO hacerlo.
+If the work is governed by an active spec, the spec defines what should be done and this skill only guide
+the technical analysis of HOW to do it.
 
-## Reglas obligatorias
+## Mandatory rules
 
-- Inspecciona el repositorio, el contexto, los contratos, las pruebas y los patrones existentes antes
-  de editar. Distingue comportamiento actual, alcance solicitado y dirección futura.
-- Implementa solo el comportamiento definido por la issue, spec o solicitud aprobada. Las decisiones
-  de producto que falten se preguntan; no se inventan.
-- Reutiliza las abstracciones, módulos, componentes, servicios, persistencia, integraciones y pruebas
-  existentes. No introduzcas una arquitectura paralela sin una decisión explícita.
-- Define las invariantes y reglas del dominio que realmente existan antes de modificar el estado o sus
-  superficies. Protégelas en la capa adecuada según los contratos del proyecto.
-- Identifica operaciones concurrentes, repetibles, externas o asíncronas cuando el cambio las incluya.
-  Usa las garantías que ya existan en el proyecto y documenta la decisión; no impongas una tecnología.
-- Mantén separadas las responsabilidades de lectura, escritura, transporte, presentación y efectos
-  secundarios cuando el diseño existente las distinga. No introduzcas patrones por nombre.
-- Cuando el proyecto tenga internacionalización, utiliza su mecanismo y no añadas textos hardcodeados.
-- Mantén la autorización, aislamiento, validación, observabilidad y seguridad que exijan los contratos
-  existentes. No asumas multitenancy, roles, canales ni límites de seguridad que no estén documentados.
-- Si una parte del cambio requiere una herramienta o integración que el contexto no define, detente y
-  pregunta o registra la decisión pendiente.
-- Para cambios de código, ejecuta el análisis estático configurado por el proyecto. Si no existe,
-  registra `N/A`; no inventes comandos ni silencies errores con excepciones arbitrarias.
-- Añade o actualiza pruebas proporcionales al comportamiento y documentación final cuando el proceso o
-  la spec la exijan.
-- No corrijas problemas adyacentes salvo que bloqueen directamente el alcance. Registra la deuda fuera
-  de alcance en lugar de introducir scope creep.
+- Inspects the repository, context, contracts, tests and existing patterns
+to edit. Distinguish current behavior, scope requested and future direction.
+- Implement only the behavior defined by the issue, spec or application approved. Decisions
+of missing product wonders; they are not invented.
+- Reuses abstractions, modules, components, services, persistence, integrations and tests
+existing. Do not introduce a parallel architecture without an explicit decision.
+- Defines the invariants and domain rules that actually exist before modifying the state or its
+surfaces. Protect them in the appropriate layer according to project contracts.
+- Identify concurrent, repeatable, external or asynchronous operations when the change includes them.
+Use the guarantees that already exist in the project and document the decision; do not impose a technology.
+- Keep separate the responsibilities of reading, writing, transport, presentation and effects
+when the existing design distinguishes them. Don't introduce patterns by name.
+- When the project has internationalization, it uses its mechanism and does not add hardcoded texts.
+- Keep the authorization, isolation, validation, observability and security required by the contracts
+existing. Do not assume multitenancy, roles, channels or security limits that are not documented.
+- If a part of the change requires a tool or integration that the context does not define, stop and
+ask or register the decision pending.
+- For code changes, run the static analysis configured by the project. If it doesn't exist,
+register `N/A`; do not invent commands or make errors with arbitrary exceptions.
+- Add or update evidence proportional to final behavior and documentation when the process or
+the spec requires it.
+- Do not correct adjacent problems unless they block the scope directly. Record the debt out
+scope instead of introducing creep scope.
 
-## Criterios de decisión
+## Decision criteria
 
-| Situación | Acción |
+| Situation | Action |
 |---|---|
-| Existe una spec activa | Sigue sus fases, aprobaciones, requisitos y tareas; esta skill aporta el análisis técnico. |
-| Falta un contrato o una decisión de producto | Declara la duda y pregunta antes de implementarla. |
-| Existe un patrón equivalente | Reutilízalo y conserva sus convenciones. |
-| No existe un patrón equivalente | Propón la opción mínima compatible con el contexto y espera la decisión necesaria. |
-| El cambio cruza varias capas | Define el flujo completo, sus límites y sus pruebas antes de editar. |
-| El cambio puede repetirse o ejecutarse en paralelo | Explica la protección de consistencia e idempotencia que ya soporte el proyecto. |
-| El cambio requiere efectos externos | Respeta el mecanismo de entrega, reintento y observabilidad configurado por el proyecto. |
-| Solo cambia presentación o lectura | No añadas persistencia, efectos ni infraestructura innecesaria. |
-| Una herramienta o comando no está documentado | No lo ejecutes: inspecciona, pregunta o marca el control como bloqueado. |
-| Hay un problema adyacente | Documenta el hallazgo y déjalo fuera salvo que bloquee el alcance aprobado. |
+| An active spec exists | Follow its phases, approvals, requirements, and tasks; this skill provides technical analysis only. |
+| A contract or product decision is missing | State the uncertainty and ask before implementing it. |
+| An equivalent pattern exists | Reuse it and preserve its conventions. |
+| No equivalent pattern exists | Propose the smallest option compatible with the context and wait for the required decision. |
+| The change crosses several layers | Define the complete flow, boundaries, and tests before editing. |
+| The change may be repeated or run in parallel | Explain the consistency and idempotency protection supported by the project. |
+| The change requires external effects | Respect the delivery, retry, and observability mechanisms configured by the project. |
+| Only presentation or reading changes | Do not add persistence, effects, or unnecessary infrastructure. |
+| A tool or command is undocumented | Do not run it: inspect, ask, or mark the control as blocked. |
+| There is an adjacent problem | Document it and leave it out unless it blocks the approved scope. |
 
-## Pasos de ejecución
+## Execution steps
 
-1. Lee el contexto y localiza la issue, spec o solicitud aprobada.
-2. Inspecciona la estructura, contratos, dependencias, configuración y pruebas relevantes.
-3. Presenta un resumen de la base existente, cambios propuestos, riesgos y decisiones pendientes.
-4. Define el flujo técnico y sus límites sin añadir requisitos nuevos.
-5. Implementa una unidad pequeña y verificable cada vez.
-6. Ejecuta pruebas y controles con las herramientas que el proyecto soporte.
-7. Corrige únicamente problemas introducidos o bloqueantes dentro del alcance.
-8. Actualiza la documentación y trazabilidad requeridas.
+1. Read the context and locate the issue, spec or application approved.
+2. It inspects the structure, contracts, dependencies, configuration and relevant tests.
+3. It provides a summary of the existing base, proposed changes, risks and outstanding decisions.
+4. Define the technical flow and its limits without adding new requirements.
+5. Implement a small and verifiable unit every time.
+6. Run tests and controls with the tools the project supports.
+7. It only corrects problems introduced or blockers within reach.
+8. Update the required documentation and traceability.
 
-## Contrato de salida
+## Output contract
 
-Entrega un resumen estructurado con:
+Deliver a structured summary with:
 
-### Implementado
+## Implemented
 
-- comportamiento implementado;
-- reglas e invariantes protegidas;
-- archivos principales modificados.
+- behaviour implemented;
+Protected rules and invariants;
+- major modified files.
 
-### Diseño y contratos
+## Design and contracts
 
-- superficies afectadas;
-- límites de responsabilidad;
-- integraciones y efectos externos;
-- decisiones de consistencia, concurrencia o idempotencia cuando apliquen;
-- decisiones pendientes y alcance excluido.
+- affected areas;
+- limits of responsibility;
+- external integrations and effects;
+- decisions of consistency, concurrence or idempotence when applicable;
+- outstanding decisions and excluded scope.
 
-### Validación
+## Validation
 
-- pruebas añadidas o modificadas;
-- comandos oficiales ejecutados y resultados;
-- análisis estático y formatter/linter configurados;
-- bloqueos de infraestructura o fallos preexistentes separados de los fallos del producto.
+- evidence added or modified;
+- executed official commands and results;
+- static and formatter/linter analysis configured;
+- infrastructure blockages or pre-existing failures separated from product failures.
 
-### Documentación
+Documentation
 
-- ruta de la documentación final;
-- fuentes contrastadas;
-- límites y comportamiento actual descritos.
+- route of final documentation;
+- contrasted sources;
+- limits and current behavior described.
 
-## Referencias
+## Reference
 
-- `references/requirements.md` — checklist técnico agnóstico para implementar una capacidad.
+- `references/requirements.md` — agnostic technical checklist to implement a capacity.

@@ -5,48 +5,48 @@ metadata:
   author: "Felipe Viñoles"
 ---
 
-## Contrato de activación
+## Activation contract
 
-Lee `.agents/skills-context.md` y la configuración del repositorio antes de gestionar trabajo. El
-contexto define el proveedor, CLI o API, proyecto, estados, etiquetas, plantillas, idioma y permisos.
-No asumas un proveedor concreto.
+Read `.agents/skills-context.md` and the repository settings before managing work. The
+context defines the provider, CLI or API, project, states, tags, templates, language and permissions.
+Don't take a specific supplier.
 
-## Objetivo
+Goal
 
-Crear o modificar un elemento de seguimiento de forma trazable, sin publicar trabajo en el destino
-equivocado ni inventar metadatos.
+Create or modify a traceable tracking element, without posting work at the destination
+Wrong or invent metadata.
 
-## Entradas
+## Tickets
 
-- Solicitud de crear o modificar un elemento.
-- Alcance, comportamiento esperado y contexto disponible.
-- Plantilla, idioma, estado y etiquetas definidos por el proyecto.
+- Request to create or modify an element.
+- Scope, expected behavior and context available.
+- Template, language, status and labels defined by the project.
 
-Si falta el alcance o el destino, pregunta antes de operar.
+If the scope or destination is missing, ask before operating.
 
-## Procedimiento
+Procedure
 
-1. Lee el contexto y verifica el destino configurado.
-2. Analiza la solicitud y separa objetivo, alcance, criterios y dudas.
-3. Busca elementos existentes equivalentes o relacionados.
-4. Determina relaciones, dependencias, prioridad, estado y etiquetas según las reglas del proyecto.
-5. Presenta un resumen de lo que se va a crear o modificar y espera aprobación.
-6. Ejecuta la operación mediante la herramienta oficial.
-7. Comprueba el resultado y conserva el identificador o enlace devuelto.
+1. Read the context and verify the configured destination.
+2. Analyze the application and separate objective, scope, criteria and doubts.
+3. Find equivalent or related existing elements.
+4. It determines relationships, dependencies, priority, status and labels according to the project rules.
+5. It presents a summary of what will be created or modified and expects approval.
+6. Run the operation through the official tool.
+7. Check the result and retain the returned identifier or link.
 
-## Límites
+## Limits
 
-- No publiques en otro proveedor, proyecto o repositorio por defecto.
-- No inventes estados, etiquetas, relaciones ni responsables.
-- No cierres, reasignes o modifiques elementos no incluidos en la solicitud aprobada.
-- Si la herramienta no puede ejecutar una operación, regístrala como bloqueada.
+- Do not post on another provider, project or default repository.
+- Don't invent states, labels, relationships or responsible.
+- Do not close, reassign or modify elements not included in the approved request.
+- If the tool cannot execute an operation, register it as blocked.
 
-## Contrato de salida
+## Output contract
 
-Resume:
+Summaries:
 
-- elemento creado o modificado;
-- destino y herramienta utilizados;
-- alcance y metadatos aplicados;
-- enlaces o identificadores;
-- dudas, bloqueos y trabajo pendiente.
+- element created or modified;
+- destination and tool used;
+- scope and metadata applied;
+- links or identifiers;
+- doubts, locks and work pending.
