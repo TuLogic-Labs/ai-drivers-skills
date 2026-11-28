@@ -46,8 +46,8 @@ Comprueba la CLI e instala skills:
 
 ```bash
 npx ai-drivers list
-npx ai-drivers install code-explanation
-npx ai-drivers install --all
+npx ai-drivers install code-explanation --language es
+npx ai-drivers install --all --language es
 ```
 
 ## Directamente desde GitHub
@@ -57,7 +57,7 @@ En el repositorio consumidor:
 ```bash
 npm install --no-save github:TuLogic-Labs/ai-drivers-skills#main
 npx ai-drivers list
-npx ai-drivers install spec-driven-development
+npx ai-drivers install spec-driven-development --language es
 ```
 
 También se puede probar una rama concreta:
@@ -68,6 +68,47 @@ npm install --no-save \
 ```
 
 Al instalar desde GitHub, npm clona el repositorio y prepara el paquete usando sus scripts de build antes de instalarlo.
+
+## Instalación global
+
+Para instalar globalmente el archivo `.tgz` generado con `npm pack`:
+
+```bash
+npm install -g /tmp/vinoles-ai-drivers-skills-0.1.0.tgz
+ai-drivers list
+ai-drivers install --all
+```
+
+También se puede instalar globalmente directamente desde GitHub:
+
+```bash
+npm install -g github:TuLogic-Labs/ai-drivers-skills#main
+```
+
+En instalaciones globales no hace falta usar `--no-save`.
+
+## Desinstalar una instalación desde GitHub
+
+Si se instaló como dependencia local del proyecto consumidor:
+
+```bash
+npm uninstall @vinoles/ai-drivers-skills
+```
+
+Si se instaló globalmente:
+
+```bash
+npm uninstall -g @vinoles/ai-drivers-skills
+```
+
+La desinstalación del paquete no elimina las skills que la CLI ya copió en el proyecto consumidor. Si ya no se necesitan, elimínalas manualmente desde ese proyecto:
+
+```bash
+rm -rf .agents/skills
+rm -f .agents/skills-context.md
+```
+
+Revisa los archivos antes de ejecutar estos comandos: eliminan todo el directorio `.agents/skills` y el contexto compartido del proyecto.
 
 ## Probar el bootstrap de la constitución
 
@@ -84,5 +125,9 @@ Solicita:
 Tras revisar el borrador:
 
 > Aprobado. Crea `docs/constitution.md` y verifica que los comandos y controles definidos existan realmente.
+
+Si no se desea una Constitución, la skill debe registrar la decisión y continuar directamente con la Spec:
+
+> No quiero crear una Constitución ahora. Continúa con la Spec sin bloquear el flujo.
 
 El contexto final vive en `.agents/skills-context.md`; `PROJECT.md` es opcional y solo sirve como archivo externo para usar `--context-file`.

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { install } from './installer.js';
@@ -17,7 +17,47 @@ try {
 
   assert.deepEqual(selected, ['code-explanation']);
   assert.match(await readFile(join(packageRoot, '.agents/skills/code-explanation/SKILL.md'), 'utf8'), /name: code-explanation/);
+  assert.match(
+    await readFile(join(packageRoot, '.agents/skills/code-explanation/SKILL.md'), 'utf8'),
+    /# Explain code to learn from the project/,
+  );
   assert.equal(await readFile(join(packageRoot, '.agents/skills-context.md'), 'utf8'), 'Node.js + TypeScript\n');
+
+  const languageRoot = await mkdtemp(join(tmpdir(), 'dev-skills-language-'));
+  try {
+    await mkdir(join(languageRoot, '.agents'), { recursive: true });
+    await writeFile(join(languageRoot, '.agents/skills-context.md'), 'Existing project context\n', 'utf8');
+    await install({
+      cwd: languageRoot,
+      skills: ['code-explanation'],
+      all: false,
+      language: 'en-US',
+      force: false,
+    });
+
+    assert.match(
+      await readFile(join(languageRoot, '.agents/skills-context.md'), 'utf8'),
+      /Existing project context/,
+    );
+    assert.match(
+      await readFile(join(languageRoot, '.agents/skills-context.md'), 'utf8'),
+      /Respond in English unless the user requests another language/,
+    );
+    assert.match(
+      await readFile(join(languageRoot, '.agents/skills/code-explanation/SKILL.md'), 'utf8'),
+      /description: "Explain code, functions, flows/,
+    );
+    assert.match(
+      await readFile(join(languageRoot, '.agents/skills/code-explanation/SKILL.md'), 'utf8'),
+      /# Explain code to learn from the project/,
+    );
+    await assert.rejects(
+      readdir(join(languageRoot, '.agents/skills/code-explanation/locales')),
+      { code: 'ENOENT' },
+    );
+  } finally {
+    await rm(languageRoot, { recursive: true, force: true });
+  }
 } finally {
   await rm(packageRoot, { recursive: true, force: true });
 }
