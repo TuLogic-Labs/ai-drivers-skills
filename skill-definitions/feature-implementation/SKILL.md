@@ -35,7 +35,7 @@ Use the guarantees that already exist in the project and document the decision; 
 when the existing design distinguishes them. Don't introduce patterns by name.
 - When the project has internationalization, it uses its mechanism and does not add hardcoded texts.
 - Keep the authorization, isolation, validation, observability and security required by the contracts
-existing. Do not assume multitenancy, roles, channels or security limits that are not documented.
+existing. Do not assume access or security limits that are not documented.
 - If a part of the change requires a tool or integration that the context does not define, stop and
 ask or register the decision pending.
 - For code changes, run the static analysis configured by the project. If it doesn't exist,

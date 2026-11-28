@@ -9,7 +9,8 @@
   "files": ["dist", "skill-definitions", "README.md", "LICENSE"],
   "scripts": {
     "build": "tsc",
-    "check": "tsc --noEmit",
+    "check": "tsc --noEmit && npm run audit:skills",
+    "audit:skills": "node scripts/audit-skill-genericity.mjs",
     "test": "npm run build && node --test dist/installer.test.js",
     "prepare": "npm run build"
   },

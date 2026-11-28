@@ -2,7 +2,7 @@
 
 `SKILL.md` Complement. Here lives the operational detail of each phase of the flow:
 
-**Constitution → Spec → Classification → Plan → Tasks → Implementation → Validation → Change**
+**Classification → Constitution → Spec → Plan → Tasks → Implementation → Validation → Change**
 
 ---
 
@@ -15,6 +15,22 @@ If there is no `docs/constitution.md`, the flow start should not be automaticall
 - If it exists, read it and respect it; if it contradicts the repository or context, stop and ask.
 
 The absence of the Constitution does not eliminate the mandatory approvals of the Spec, the plan, tasks or subsequent phases.
+
+---
+
+## Change classification
+
+Classify the request before creating SDD artifacts:
+
+- **Lightweight:** isolated correction or documentation change, clear requirement, no new public
+  contract, data model, security rule, integration or cross-layer behavior.
+- **Standard:** related code, tests or configuration within an existing capability.
+- **Full SDD:** new capability, ambiguous or changing requirements, cross-cutting behavior, data or
+  security changes, external effects or a need for explicit traceability.
+
+For Lightweight work, record scope, affected area, assumptions, risks and validation in the response
+or project change record. Make the smallest change and report the executed evidence. Escalate to
+Standard or Full SDD immediately if the scope expands or a decision is missing.
 
 ---
 
