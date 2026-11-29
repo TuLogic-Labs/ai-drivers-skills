@@ -8,6 +8,15 @@ Reusable, stack-agnostic development skills for coding agents and compatible too
 - A consumer project where the skills will be installed.
 - A compatible agent or tool that loads skills from `.agents/skills/`.
 
+## Available skills
+
+- `code-explanation`: explain existing code based on repository evidence.
+- `feature-implementation`: implement a complete capability or significant refactoring.
+- `git-workflow`: manage branches, commits, revisions and integrations according to project rules.
+- `issue-management`: manage work items through the provider configured by the project.
+- `quality-verification`: discover and run the project's relevant quality controls.
+- `spec-driven-development`: manage Constitution, specification, planning, tasks, implementation and validation.
+
 ## Obtain the package
 
 The package is currently tested from a local checkout or directly from GitHub. Once published, it can also be installed from npm.
@@ -124,15 +133,6 @@ List the available skill names with:
 ```bash
 npx --no-install ai-drivers list
 ```
-
-Available skills:
-
-- `code-explanation`: explain existing code based on repository evidence.
-- `feature-implementation`: implement a complete capability or significant refactoring.
-- `git-workflow`: manage branches, commits, revisions and integrations according to project rules.
-- `issue-management`: manage work items through the provider configured by the project.
-- `quality-verification`: discover and run the project's relevant quality controls.
-- `spec-driven-development`: manage Constitution, specification, planning, tasks, implementation and validation.
 
 ## Installation parameters
 
