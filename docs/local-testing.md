@@ -38,6 +38,9 @@ cat > .agents/skills-context.md <<'EOF'
 Node.js project with TypeScript.
 Uses npm and Vitest.
 The architecture is organized by modules.
+Controllers handle external input; application services coordinate use cases.
+Domain rules remain independent from infrastructure.
+Asynchronous work uses the jobs and events documented by the project.
 Static analysis runs with npm run check.
 EOF
 ```

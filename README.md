@@ -220,6 +220,14 @@ Recommended sections include:
 - Source directories and their responsibilities.
 - Test and documentation locations.
 
+## Architecture and boundaries
+
+- Architectural style, only when supported by the repository: layered, modular monolith, hexagonal, clean architecture, DDD, event-driven or another documented approach.
+- Domain, application, infrastructure and interface boundaries.
+- Dependency direction and forbidden dependencies.
+- Responsibilities of controllers, handlers, commands, queries, jobs, workers, events, listeners and adapters when they exist.
+- Rules for synchronous calls, asynchronous processing and event delivery.
+
 ## Conventions
 
 - Naming, module boundaries and documentation rules.
@@ -254,6 +262,17 @@ Example for a small TypeScript project:
 - `docs/` contains project documentation.
 - Tests are colocated with the source or use `*.test.ts`.
 
+## Architecture and boundaries
+
+- Style: modular and hexagonal, with domain-oriented modules and event-driven workflows where documented.
+- Domain code contains business rules and does not depend on infrastructure.
+- Application services coordinate use cases and ports.
+- Adapters connect external interfaces, persistence and messaging to the application ports.
+- Controllers or handlers translate external input into application requests; they do not contain domain rules.
+- Events describe completed facts. Listeners or workers handle asynchronous effects through the configured mechanism.
+- Jobs are repeatable units of work and must follow the project's retry and idempotency rules.
+- Dependencies flow toward the domain; new cross-boundary dependencies require explicit approval.
+
 ## Limits
 
 - Do not add runtime dependencies without approval.
@@ -261,6 +280,8 @@ Example for a small TypeScript project:
 ```
 
 If the file already exists, the installer preserves its existing project context and replaces only the working-language section when a language is selected. Do not put secrets in this file.
+
+Architecture descriptions must be factual. Do not write “DDD”, “hexagonal” or “event-driven” merely because the project may benefit from those ideas. If the architecture is unclear, the agent must inspect the repository and ask before imposing a pattern.
 
 ## Spec-driven development and Constitution
 
