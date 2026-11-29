@@ -1,37 +1,35 @@
-# Exigences du SRSE
+# Exigences en EARS
 
-Les exigences fonctionnelles doivent être exprimées, le cas échéant, en utilisant le système EARS en espagnol.
+Les exigences fonctionnelles doivent être exprimées, lorsque cela est pertinent, avec le système EARS.
 
-Motifs
-
-Événement
+## Événement
 
 ```text
-RF-x: CUANDO <evento>, EL SISTEMA <respuesta>.
+RF-x : QUAND <événement>, LE SYSTÈME <réponse>.
 ```
 
-État indésirable
+## Condition indésirable
 
 ```text
-RF-x: SI <condición no deseada>, ENTONCES EL SISTEMA <respuesta>.
+RF-x : SI <condition indésirable>, ALORS LE SYSTÈME <réponse>.
 ```
 
-État
+## État
 
 ```text
-RF-x: MIENTRAS <estado>, EL SISTEMA <respuesta>.
+RF-x : TANT QUE <état>, LE SYSTÈME <réponse>.
 ```
 
 ## Comportement permanent
 
 ```text
-RF-x: EL SISTEMA <comportamiento permanente>.
+RF-x : LE SYSTÈME <comportement permanent>.
 ```
 
-Règles
+## Règles
 
-- Chaque exigence fonctionnelle a un identifiant unique (`RF-1`, `RF-2`, etc.).
-- Chaque RF doit être vérifié.
-- Une RF décrit un comportement observable, pas des détails d'implémentation internes.
+- Chaque exigence fonctionnelle possède un identifiant unique (`RF-1`, `RF-2`, etc.).
+- Chaque RF doit être vérifiée.
+- Une RF décrit un comportement observable, et non des détails d'implémentation internes.
 - Éviter les termes ambigus comme « rapide », « intuitif », « intensif », « bon » ou « efficace » sans critère objectif et mesurable.
-- Si une exigence ne peut être vérifiée objectivement, elle doit être clarifiée avant que la spécification ne soit approuvée.
+- Si une exigence ne peut pas être vérifiée objectivement, elle doit être clarifiée avant l'approbation de la spécification.

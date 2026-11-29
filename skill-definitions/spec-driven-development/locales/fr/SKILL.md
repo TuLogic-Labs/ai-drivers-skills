@@ -1,6 +1,6 @@
 ---
 name: spec-driven-development
-description: "Trigger: SDD, spec-driven, specs/, constitution, spec, plan o tareas en este proyecto. Flujo SDD: spec, clarificación, plan, tareas, implementación y validación."
+description: "Déclencheur : SDD, spec-driven, specs/, constitution, spec, plan ou tâches dans ce projet. Flux SDD : spécification, clarification, plan, tâches, implémentation et validation."
 license: MIT
 metadata:
   author: "Felipe Viñoles"
@@ -87,11 +87,11 @@ dépôt; enregistre chaque contrôle séparément des preuves, le cas échéant.
 
 Contrat de production
 
-- ** Clôture de l'étape :** état des spécifications (`borrador | aprobada | implementada`), état de la constitution (`existente | aprobada | omitida`), doutes ouverts en suspens et question d'approbation.
+- ** Clôture de l'étape :** état des spécifications (`brouillon | approuvée | implémentée`), état de la constitution (`existante | approuvée | omise`), doutes ouverts en suspens et question d'approbation.
 - **Parcours de tâche :** RF couvert, RED/GREEN ou `RED: N/A`, commandes et résultats, état transitoire en attente et marqueur mis à jour.
-- ** Valeur finale :** Tableau `RF-x → cubierto | no cubierto | bloqueado`, documentation finale avec itinéraire et
+- ** Valeur finale :** Tableau `RF-x → couvert | non couvert | bloqué`, documentation finale avec itinéraire et
 preuve, critères d'achèvement et classification des problèmes (`references/phases.md`). Juste alors,
-Statut `implementada` et résumer l'utilisateur.
+Statut `implémentée` et résumer l'utilisateur.
 
 Références
 

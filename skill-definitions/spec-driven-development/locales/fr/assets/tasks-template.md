@@ -1,20 +1,19 @@
-# Format de la tâche (`tasks.md`)
+# Format de tâche (`tasks.md`)
 
 ```md
-- [ ] **T1. <Descripción>.** RF-x, RF-y
-    - Hecho cuando: <comprobación verificable>.
+- [ ] **T1. <Description>.** RF-x, RF-y
+    - Terminé lorsque : <vérification vérifiable>.
 ```
 
-Règles
+## Règles
 
-- Durée approximative de 20 à 30 minutes maximum.
-- Ordre selon les unités.
-- Indiquer les exigences fonctionnelles qu'il couvre.
-- État d'achèvement vérifiable.
-- Une unité de travail en béton; pas de "montage" ou de "montage".
-- Si trop de tâches apparaissent ou si la portée n'est plus revitalisée, proposez de diviser les spécifications. Une exception
-homogène n'est valable que si chaque tâche reste concrète, traçable et vérifiable.
-- Les tâches découlent exclusivement du plan approuvé : sans nouvelles exigences ni nouvelles décisions.
-- S'attendre à l'approbation explicite de `tasks.md` avant le début de la mise en œuvre.
-- Inclure une tâche documentaire avant validation, avec itinéraire, sources et lecture structurelle vérifiable.
-- Pour la documentation finale, utilisez l'itinéraire défini par le plan et les conventions de dépôt.
+- Durée approximative : 20 à 30 minutes maximum.
+- Ordonner les tâches selon les unités de travail.
+- Indiquer les exigences fonctionnelles couvertes.
+- Définir une condition d'achèvement vérifiable.
+- Représenter une unité de travail concrète ; éviter « implémenter le backend » ou « faire le frontend ».
+- Si trop de tâches apparaissent ou si la portée devient trop grande, proposer de diviser la spécification.
+- Les tâches doivent découler exclusivement du plan approuvé, sans nouvelles exigences ni décisions.
+- Attendre l'approbation explicite de `tasks.md` avant de commencer l'implémentation.
+- Inclure une tâche documentaire avant la validation, avec route, sources et lecture structurelle vérifiable.
+- Pour la documentation finale, utiliser la route définie par le plan et les conventions du dépôt.

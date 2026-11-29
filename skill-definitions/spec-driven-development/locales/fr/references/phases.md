@@ -35,7 +35,7 @@ Les doutes doivent être enregistrés dans `spec.md`:
 ```md
 ## Dudas abiertas
 
-- [NECESITA ACLARACIÓN] <duda>
+- [NÉCESSITE UNE CLARIFICATION] <question>
 ```
 
 N'inventez pas de réponse pour débloquer l'implémentation. Si une décision affecte le comportement attendu du produit, arrêtez et demandez à l'utilisateur.
@@ -43,7 +43,7 @@ N'inventez pas de réponse pour débloquer l'implémentation. Si une décision a
 Une fois le doute résolu :
 
 1. Mettre à jour les spécifications.
-2. Supprimer la marque `[NECESITA ACLARACIÓN]`.
+2. Supprimer la marque `[NÉCESSITE UNE CLARIFICATION]`.
 3. Revérifier la cohérence des spécifications.
 4. S'attend à une approbation explicite avant de créer le plan.
 
@@ -51,7 +51,7 @@ Une fois le doute résolu :
 
 ## Plan (`plan.md`)
 
-Le plan décrit **COMO** les spécifications approuvées seront mises en oeuvre. Ne pas ajouter de nouvelles exigences pendant la planification. Si vous constatez qu'il manque une exigence ou une décision concernant un produit, retournez à la phase de spécification ou de clarification.
+Le plan décrit **COMMENT** les spécifications approuvées seront mises en oeuvre. Ne pas ajouter de nouvelles exigences pendant la planification. Si vous constatez qu'il manque une exigence ou une décision concernant un produit, retournez à la phase de spécification ou de clarification.
 
 Le plan devrait inclure
 
@@ -113,8 +113,8 @@ Format
 Utilisez le format et les règles `../assets/tasks-template.md` :
 
 ```md
-- [ ] **T1. <Descripción>.** RF-x, RF-y
-    - Hecho cuando: <comprobación verificable>.
+- [ ] **T1. <Description>.** RF-x, RF-y
+    - Terminé lorsque : <vérification vérifiable>.
 ```
 
 Règles
@@ -206,7 +206,7 @@ Lorsque toutes les tâches sont terminées, effectuer une validation complète a
 Vérifier chaque exigence fonctionnelle (`RF-x`) individuellement contre la mise en œuvre. Pour chaque RF détermine :
 
 ```text
-RF-x → cubierto | no cubierto | bloqueado
+RF-x → couvert | non couvert | bloqué
 ```
 
 Ne pas marquer une RF comme étant couverte seulement parce qu'il y a un code connexe. Il doit y avoir un contrôle vérifiable de votre comportement.
@@ -271,7 +271,7 @@ Ne déclarez pas la spécification telle qu'elle a été mise en œuvre :
 
 Lorsque toutes les validations sont satisfaisantes:
 
-1. Mettre à jour l'état de `spec.md` vers `implementada`.
+1. Mettre à jour l'état de `spec.md` vers `implémentée`.
 2. Veuillez informer l'utilisateur du résultat de la validation.
 
 ---

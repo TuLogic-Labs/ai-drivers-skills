@@ -1,38 +1,38 @@
 # Spec NNN — ≤3
 
-Status: LIC-approved INF-approved draft implemented
+Status: draft | approved | implemented
 
 ## Context and objective
 
-Users
+## Users
 
 ## User stories
 
-- HU-1. As ≥rol voluntary, I want ≤35% taxpayers.
+- US-1. As a <role>, I want <behavior> so that <value>.
 
 ## Definitions
 
-Just include if there are terms that can be interpreted in various ways.
+Include only terms that could be interpreted in more than one way.
 
-Functional requirements
+## Functional requirements
 
 ## Non-functional requirements
 
-## Cases limit
+## Edge cases
 
-Out of reach
+## Out of scope
 
-♪ Final documentation
+## Final documentation
 
-- Type: cross-sectional business module/platform/process
-- Route: `docs/modules/<modulo>.md`
-- Verifiable sources: γarchivos, contracts or tests that support the document.
-- Scope: current tax-behavior, limits and future direction if it exists.
+- Type: cross-cutting business module, platform or process
+- Route: `docs/modules/<module>.md`
+- Verifiable sources: files, contracts or tests supporting the document.
+- Scope: current behavior, limits and future direction if it exists.
 
-## Criteria of completion
+## Completion criteria
 
-- [ ] The final documentation exists on the defined route, reflects the delivered behavior and was validated.
+- [ ] Final documentation exists at the defined route, reflects delivered behavior and has been validated.
 
-## Open doubts
+## Open questions
 
-- [NECESITA ACLARATION]
+- [NEEDS CLARIFICATION] <question>

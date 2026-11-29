@@ -7,7 +7,7 @@ metadata:
 
 # Expliquer le code pour comprendre le projet
 
-Lis `.agents/skills-context.md` s'il existe afin de connaître la stack et le vocabulaire du projet. Ne suppose pas Laravel, PHP ni aucune autre technologie.
+Lis `.agents/skills-context.md` s'il existe afin de connaître la stack et le vocabulaire du projet. Ne suppose aucune technologie que le projet ne documente pas.
 
 ## Objectif
 

@@ -1,10 +1,10 @@
-# Probar el paquete sin publicarlo en npm
+# Test the package without publishing it to npm
 
-El paquete puede probarse desde un checkout local o instalarse directamente desde GitHub. Requiere Node.js 20 o superior.
+The package can be tested from a local checkout or installed directly from GitHub. Node.js 20 or later is required.
 
-## Desde el checkout local
+## From a local checkout
 
-En este repositorio:
+In this repository:
 
 ```bash
 npm install
@@ -13,15 +13,15 @@ npm test
 npm pack --pack-destination /tmp
 ```
 
-`npm pack` crea un archivo como `/tmp/vinoles-ai-drivers-skills-0.1.0.tgz`.
+`npm pack` creates a file such as `/tmp/vinoles-ai-drivers-skills-0.1.0.tgz`.
 
-En el repositorio consumidor:
+In the consumer repository:
 
 ```bash
 npm install --no-save /tmp/vinoles-ai-drivers-skills-0.1.0.tgz
 ```
 
-Si se trata de un proyecto de prueba nuevo:
+For a new test project:
 
 ```bash
 mkdir /tmp/ai-drivers-consumer
@@ -30,19 +30,19 @@ npm init -y
 npm install --no-save /tmp/vinoles-ai-drivers-skills-0.1.0.tgz
 ```
 
-El contexto que leerán las skills se crea directamente en el proyecto consumidor:
+The context read by the skills is created directly in the consumer project:
 
 ```bash
 mkdir -p .agents
 cat > .agents/skills-context.md <<'EOF'
-Proyecto Node.js con TypeScript.
-Usa npm y Vitest.
-La arquitectura está organizada por módulos.
-El análisis estático se ejecuta con npm run check.
+Node.js project with TypeScript.
+Uses npm and Vitest.
+The architecture is organized by modules.
+Static analysis runs with npm run check.
 EOF
 ```
 
-Comprueba la CLI e instala skills:
+Check the CLI and install skills:
 
 ```bash
 npx ai-drivers list
@@ -50,9 +50,9 @@ npx ai-drivers install code-explanation --language es
 npx ai-drivers install --all --language es
 ```
 
-## Directamente desde GitHub
+## Directly from GitHub
 
-En el repositorio consumidor:
+In the consumer repository:
 
 ```bash
 npm install --no-save github:TuLogic-Labs/ai-drivers-skills#main
@@ -60,18 +60,18 @@ npx ai-drivers list
 npx ai-drivers install spec-driven-development --language es
 ```
 
-También se puede probar una rama concreta:
+A specific branch can also be tested:
 
 ```bash
 npm install --no-save \
-  github:TuLogic-Labs/ai-drivers-skills#feat/sdd-constitution-bootstrap
+  github:TuLogic-Labs/ai-drivers-skills#feat/3-universal-skills-readiness
 ```
 
-Al instalar desde GitHub, npm clona el repositorio y prepara el paquete usando sus scripts de build antes de instalarlo.
+When installing from GitHub, npm clones the repository and prepares the package using its build scripts before installing it.
 
-## Instalación global
+## Global installation
 
-Para instalar globalmente el archivo `.tgz` generado con `npm pack`:
+To install the `.tgz` file generated with `npm pack` globally:
 
 ```bash
 npm install -g /tmp/vinoles-ai-drivers-skills-0.1.0.tgz
@@ -79,55 +79,51 @@ ai-drivers list
 ai-drivers install --all
 ```
 
-También se puede instalar globalmente directamente desde GitHub:
+It can also be installed globally directly from GitHub:
 
 ```bash
 npm install -g github:TuLogic-Labs/ai-drivers-skills#main
 ```
 
-En instalaciones globales no hace falta usar `--no-save`.
+Global installations do not need `--no-save`.
 
-## Desinstalar una instalación desde GitHub
+## Uninstalling a GitHub installation
 
-Si se instaló como dependencia local del proyecto consumidor:
+If it was installed as a local consumer dependency:
 
 ```bash
 npm uninstall @vinoles/ai-drivers-skills
 ```
 
-Si se instaló globalmente:
+If it was installed globally:
 
 ```bash
 npm uninstall -g @vinoles/ai-drivers-skills
 ```
 
-La desinstalación del paquete no elimina las skills que la CLI ya copió en el proyecto consumidor. Si ya no se necesitan, elimínalas manualmente desde ese proyecto:
+Uninstalling the package does not remove skills already copied by the CLI into the consumer project. If they are no longer needed, remove them manually from that project:
 
 ```bash
 rm -rf .agents/skills
 rm -f .agents/skills-context.md
 ```
 
-Revisa los archivos antes de ejecutar estos comandos: eliminan todo el directorio `.agents/skills` y el contexto compartido del proyecto.
+Review these paths before running the commands: they remove the entire `.agents/skills` directory and the shared project context.
 
-## Probar el bootstrap de la constitución
+## Testing Constitution bootstrap
 
-Después de instalar `spec-driven-development`, abre OpenCode en el proyecto consumidor:
+After installing `spec-driven-development`, use any compatible agent or tool that loads skills from `.agents/skills/` in the consumer project.
 
-```bash
-opencode
-```
+Request:
 
-Solicita:
+> Use the `spec-driven-development` skill. Read `.agents/skills-context.md` and analyze this repository. `docs/constitution.md` does not exist; inspect the README, manifests, build configuration, tests, CI and documentation. Propose a Constitution draft based only on the evidence found. Do not create the file until I approve it.
 
-> Usa la skill `spec-driven-development`. Lee `.agents/skills-context.md` y analiza este repositorio. No existe `docs/constitution.md`; inspecciona README, manifests, configuración de build, tests, CI y documentación. Propón un borrador de constitución basado únicamente en la evidencia encontrada. No crees el archivo hasta que lo apruebe.
+After reviewing the draft:
 
-Tras revisar el borrador:
+> Approved. Create `docs/constitution.md` and verify that the defined commands and controls actually exist.
 
-> Aprobado. Crea `docs/constitution.md` y verifica que los comandos y controles definidos existan realmente.
+If a Constitution is not wanted, the skill should record the decision and continue directly with the Spec:
 
-Si no se desea una Constitución, la skill debe registrar la decisión y continuar directamente con la Spec:
+> I do not want to create a Constitution now. Continue with the Spec without blocking the workflow.
 
-> No quiero crear una Constitución ahora. Continúa con la Spec sin bloquear el flujo.
-
-El contexto final vive en `.agents/skills-context.md`; `PROJECT.md` es opcional y solo sirve como archivo externo para usar `--context-file`.
+The final context lives in `.agents/skills-context.md`; `PROJECT.md` is optional and is only used as an external file with `--context-file`.

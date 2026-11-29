@@ -1,38 +1,38 @@
-NNN — ≤3
+# Spec NNN — ≤3
 
-État d'avancement: projet approuvé par le LIC et approuvé par le INF mis en œuvre
+Statut : brouillon | approuvée | implémentée
 
 ## Contexte et objectif
 
-Utilisateur
+## Utilisateurs
 
-## Histoires des utilisateurs
+## Histoires utilisateur
 
-- Oui. Comme ≥rol volontaire, je veux ≤35% contribuables.
+- US-1. En tant que <rôle>, je veux <comportement> afin de <valeur>.
 
-Définitions
+## Définitions
 
-Il suffit d'inclure s'il y a des termes qui peuvent être interprétés de différentes façons.
+Inclure uniquement les termes qui peuvent être interprétés de plusieurs façons.
 
-Exigences fonctionnelles
+## Exigences fonctionnelles
 
 ## Exigences non fonctionnelles
 
-Limite des cas
+## Cas limites
 
-Hors de portée
+## Hors périmètre
 
-♪ Documentation finale
+## Documentation finale
 
-- Type: module/plateforme/processus transsectoriels
-- Route : `docs/modules/<modulo>.md`
-- Sources vérifiables : γarchivos, contrats ou tests qui soutiennent le document.
-- Portée : comportement fiscal actuel, limites et orientation future s'il existe.
+- Type : module métier transversal, plateforme ou processus
+- Route : `docs/modules/<module>.md`
+- Sources vérifiables : fichiers, contrats ou tests qui soutiennent le document.
+- Portée : comportement actuel, limites et orientation future si elle existe.
 
-Critères d'achèvement
+## Critères d'achèvement
 
-- [ ] La documentation finale existe sur la route définie, reflète le comportement livré et a été validée.
+- [ ] La documentation finale existe à la route définie, reflète le comportement livré et a été validée.
 
-Ouverture des doutes
+## Questions ouvertes
 
-- [CLARATION NÉCESTAINE]
+- [NÉCESSITE UNE CLARIFICATION] <question>

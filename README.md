@@ -1,40 +1,40 @@
 # AI Drivers Skills
 
-Skills de desarrollo reutilizables para agentes de código, independientes del lenguaje o framework del proyecto.
+Reusable development skills for coding agents, independent of the language or framework used by the project.
 
-## Instalación
+## Installation
 
 ```bash
 npx ai-drivers install --all \
   --language es \
-  --context "Backend Node.js con TypeScript, PostgreSQL y Vitest. Usa pnpm."
+  --context "Node.js backend with TypeScript, PostgreSQL and Vitest. Use pnpm."
 ```
 
-Instalar un subconjunto:
+Install a subset of the catalog:
 
 ```bash
 npx ai-drivers install code-explanation quality-verification
 npx ai-drivers install feature-implementation spec-driven-development --context-file PROJECT.md
 ```
 
-El comando crea `.agents/skills/<skill>/` y `.agents/skills-context.md` cuando se proporciona contexto o idioma. Las skills deben leer ese archivo antes de actuar: ahí se define el stack, comandos, arquitectura, convenciones, herramientas, idioma y límites del proyecto destino.
+The command creates `.agents/skills/<skill>/` and `.agents/skills-context.md` when context or a language is provided. Skills must read that file before acting: it defines the destination project's stack, commands, architecture, conventions, tools, language and limits.
 
-`--language` (o `--lang`) añade el idioma preferido para las respuestas, especificaciones y documentación generadas al contexto del proyecto. Acepta códigos BCP 47 como `en`, `es`, `fr` o `pt-BR`. Cada skill contiene sus traducciones como archivos Markdown en `skill-definitions/<skill>/locales/{es,en,fr}/`, incluyendo sus archivos `references/` y `assets/`. La instalación usa inglés (`en`) por defecto y copia únicamente el idioma elegido; los directorios `locales/` no llegan al proyecto consumidor.
+`--language` (or `--lang`) sets the preferred language for generated responses, specifications and documentation in the project context. It accepts BCP 47 codes such as `en`, `es`, `fr` or `pt-BR`. Each skill contains Markdown translations under `skill-definitions/<skill>/locales/{es,en,fr}/`, including its `references/` and `assets/`. English (`en`) is used by default, and only the selected language is copied; `locales/` directories are not copied to the consumer project.
 
-Los archivos base bajo `skill-definitions/<skill>/` reflejan la versión inglesa para que OpenCode pueda usar el repositorio directamente durante el desarrollo del paquete.
+The base files under `skill-definitions/<skill>/` mirror the English version so compatible tools can use the repository directly during package development.
 
-## Catálogo inicial
+## Initial catalog
 
-`git-workflow`, `issue-management`, `code-explanation`, `feature-implementation`, `spec-driven-development` y `quality-verification`.
+`git-workflow`, `issue-management`, `code-explanation`, `feature-implementation`, `spec-driven-development` and `quality-verification`.
 
-## Decisiones del MVP
+## MVP decisions
 
-- **Node.js + TypeScript**: aprovecha tu experiencia, permite distribución universal y evita exigir PHP, Python o Go al proyecto consumidor.
-- **CLI sin dependencias runtime**: usa APIs nativas de Node para copiar skills y escribir contexto.
-- **Markdown como formato**: funciona con agentes compatibles con `.agents/skills` y mantiene las instrucciones revisables por Git.
-- **Contexto separado**: las skills son compartibles; cada proyecto aporta sus comandos y reglas en `.agents/skills-context.md`.
+- **Node.js + TypeScript**: supports universal distribution without requiring PHP, Python or Go from consumer projects.
+- **Dependency-free CLI**: uses native Node APIs to copy skills and write project context.
+- **Markdown format**: works with compatible agents that support `.agents/skills` and keeps instructions reviewable in Git.
+- **Separate context**: skills are shareable; each project provides its commands and rules in `.agents/skills-context.md`.
 
-## Desarrollo
+## Development
 
 ```bash
 npm install
@@ -43,4 +43,4 @@ npm run build
 node dist/cli.js list
 ```
 
-La publicación futura será `npm publish --access public`; después podrá usarse como `npx ai-drivers ...`, además de ejecutarse mediante `npm`, `yarn`, `pnpm` o `bun`.
+The future release will use `npm publish --access public`. It can then be run with `npx ai-drivers ...` or through `npm`, `yarn`, `pnpm` or `bun`.

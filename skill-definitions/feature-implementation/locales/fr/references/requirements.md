@@ -1,114 +1,73 @@
-Inspecter
+# Exigences d'implémentation
 
-Lisez la demande approuvée et localisez, selon le cas :
+## 1. Inspection
 
-- les tâches spécifiques, planifiées et actives;
-- contexte du projet;
-- les contrats de la zone touchée;
-- architecture et glossaire;
-- la configuration et les unités;
-- modèles, états, validations et règles existantes;
-- interfaces publiques et surfaces d'entrée;
-- la persistance et l ' intégration;
-- effets secondaires et processus différés;
-autorisation, sécurité et observabilité;
-- les traductions;
-- des preuves connexes.
+Lire la demande approuvée et localiser, selon les besoins :
 
-Ne modifiez rien tant que vous n'avez pas compris la base existante et ses limites.
+- la spécification, le plan et les tâches actives ;
+- le contexte du projet ;
+- les contrats de la zone concernée ;
+- l'architecture et le glossaire ;
+- la configuration et les tests existants ;
+- les modèles, états, validations et règles métier ;
+- les interfaces publiques et surfaces d'entrée ;
+- la persistance et les intégrations ;
+- les effets secondaires et processus différés ;
+- l'autorisation, la sécurité et l'observabilité ;
+- les traductions et les éléments de preuve associés.
 
-#2. Résumé technique
+Ne rien modifier avant d'avoir compris le comportement existant et ses limites.
 
-Avant de modifier le code, présenter un rapport concis :
+## 2. Synthèse technique
 
-base existante
+Avant de modifier le code, présenter brièvement :
 
-- modules ou composants affectés;
-- contrats et données pertinents;
-- interfaces d ' entrée et de sortie;
-- les intégrations;
-les preuves existantes;
-- les outils de validation officiels.
+- les modules ou composants concernés ;
+- les contrats et données pertinents ;
+- les interfaces d'entrée et de sortie ;
+- les intégrations et preuves existantes ;
+- les outils officiels de validation ;
+- le comportement, les règles, invariants, effets, sécurité, observabilité, traductions et documentation proposés.
 
-Changements proposés
+Indiquer quelles opérations peuvent être exécutées en parallèle ou répétées, quelles garanties existantes les protègent et quelles transitions invalides doivent être empêchées.
 
-comportement;
-- règles et invariants;
-- les données et la persistance;
-- les interfaces;
-- les effets indésirables;
-Sécurité et autorisation;
-- l'observabilité;
-- les traductions;
-- les preuves;
-- la documentation.
+## 3. Risques et contrats inconnus
 
-- Oui.
+Déclarer tout comportement qui n'est pas défini par l'application, les contrats ou le code existant. Ne pas inventer de décision produit importante pour continuer en silence.
 
-Indique quelles opérations peuvent être exécutées en parallèle ou à répétition, quelles garanties existantes
-protéger et éviter les transitions invalides.
+Une fois la base, les changements, les limites et les risques compris, préparer un plan détaillé. Le plan ne peut pas ajouter de nouvelles exigences.
 
-### Risques et contrats inconnus
+## 4. Implémentation progressive
 
-Déclare tout comportement non défini par l'application, les contrats ou le code existant.
-N'inventez pas d'importantes décisions de produits pour continuer silencieusement.
+Suivre cet ordre conceptuel lorsque cela s'applique :
 
-Planification
+`règles → modèle de données → logique → limites → intégrations → surfaces → présentation → tests`
 
-Une fois les bases, les changements, les limites et les risques identifiés, préparez un plan détaillé.
-Le plan ne peut pas ajouter de nouvelles exigences.
+Toutes les couches ne sont pas obligatoires. Utiliser uniquement celles qui existent ou qui sont nécessaires selon le contexte et le périmètre.
 
-3. Mettre en œuvre progressivement
+## 5. Effets secondaires
 
-Mettre en œuvre en suivant cet ordre conceptuel le cas échéant :
+Les effets externes, processus différés et notifications doivent respecter le mécanisme établi par le projet. Ne pas introduire de système d'événements, de files, de tâches, d'écouteurs ou de diffusion simplement parce que la capacité pourrait en bénéficier.
 
-`reglas → modelo de datos → lógica → límites → integraciones → superficies → presentación → pruebas`
+Lorsqu'une opération dépend de données persistantes ou peut être répétée, documenter l'ordre, la cohérence, les réessais et l'idempotence selon les garanties existantes.
 
-Il n'est pas obligatoire d'utiliser toutes les couches. N'utilisez que ceux qui existent ou sont nécessaires selon
-contexte et portée.
+## 6. Interfaces et limites des données
 
-##4. Effets secondaires
+Implémenter les surfaces requises et respecter les contrats existants. Ne pas imposer de framework d'interface, client, modèle d'état, canal ou mécanisme de navigation.
 
-Les effets externes, les processus différés et les notifications doivent respecter le mécanisme établi par
-le projet. N'introduisez pas un système d'événements, de files d'attente, d'emplois, d'auditeurs ou de radiodiffusion uniquement parce que
-La capacité pourrait en bénéficier.
+Vérifier explicitement :
 
-Lorsqu'une opération dépend de données persistantes ou peut être répétée, elle documente l'ordre, la cohérence,
-les réintentions et l'idempotence selon les garanties existantes.
+- l'identité et les permissions ;
+- la propriété et l'isolation ;
+- la validation des entrées ;
+- l'exposition des données ;
+- les routes, interfaces et intégrations ;
+- les processus différés et effets externes.
 
-5. Interfaces et présentation
+Les données fournies par le client ne constituent pas une preuve suffisante d'autorisation ou de propriété.
 
-Implémenter les surfaces requises par la demande et respecter vos contrats existants. Sans frais
-un cadre d'interface, un client HTTP, un modèle d'état, un canal ou un mécanisme de navigation.
+## 7. Qualité et clôture
 
-Utiliser les outils et les conventions définis par le contexte. Si elle n'est pas définie, inspecter
-dépôt et question avant d'introduire une alternative.
+Ajouter des tests pour le comportement principal, les limites, les erreurs et les règles critiques. Exécuter les commandes officielles du projet et enregistrer leurs résultats. Si l'infrastructure bloque une vérification, l'enregistrer comme bloquée ; ne pas la considérer comme réussie.
 
-6. Limites d'autorisation et de données
-
-Vérifier explicitement lors de l'application:
-
-- identité et permis;
-la propriété et l'isolement;
-- Validation des entrées;
-- exposition aux données;
-- itinéraires, interfaces et intégrations;
-- processus différés et effets externes.
-
-N'acceptez pas les données fournies par le client comme preuve suffisante d'autorisation ou de propriété.
-
-7. Qualité
-
-Ajouter des tests pour le comportement principal, les limites, les erreurs et les règles critiques. Exécutez la
-commande de projet et enregistre leurs résultats. Si une vérification est bloquée par
-l'infrastructure, l'enregistrer comme bloqué; ne pas marquer comme vaincu.
-
-8. Fermeture
-
-Avant de terminer, vérifiez que :
-
-- le changement ne répond qu'à la portée approuvée;
-Aucune technologie ou commande non définie n'a été introduite;
-les preuves et les contrôles ont des preuves;
-- la documentation finale est mise à jour;
-- les décisions et les limitations sont enregistrées.
+Avant de terminer, vérifier que le changement reste dans le périmètre approuvé, n'introduit aucune technologie ou commande non documentée, met à jour les preuves et la documentation finale, et consigne les décisions et limites.

@@ -1,114 +1,73 @@
-### Inspect
+# Implementation requirements
 
-Read the approved application and locate, as appropriate:
+## 1. Inspect
 
-- spec, plan and active tasks;
+Read the approved request and locate, as appropriate:
+
+- active specification, plan and tasks;
 - project context;
 - contracts of the affected area;
 - architecture and glossary;
-- configuration and units;
-- models, states, validations and existing rules;
+- configuration and existing tests;
+- models, states, validations and domain rules;
 - public interfaces and input surfaces;
-- persistence and integration;
+- persistence and integrations;
 - side effects and deferred processes;
-authorization, security and observability;
-- translations;
-- related evidence.
+- authorization, security and observability;
+- translations and related evidence.
 
-Do not modify anything until you understand the existing base and its limits.
+Do not modify anything until the existing behavior and its limits are understood.
 
-##2. Technical summary
+## 2. Technical summary
 
 Before modifying code, report concisely:
 
-existing base
-
-- modules or components affected;
+- affected modules or components;
 - relevant contracts and data;
 - input and output interfaces;
-- integrations;
-Existing evidence;
-- official validation tools.
+- integrations and existing evidence;
+- official validation tools;
+- proposed behavior, rules, invariants, persistence, effects, security, observability, translations and documentation.
 
-### Proposed changes
+State which operations can run concurrently or be repeated, which existing guarantees protect them and which invalid transitions must be prevented.
 
-behaviour;
-- rules and invariants;
-- data and persistence;
-- interfaces;
-- side effects;
-Security and authorization;
-- observability;
-- translations;
-- evidence;
-- documentation.
+## 3. Unknown risks and contracts
 
-###
+Declare behavior not defined by the application, contracts or existing code. Do not invent important product decisions to continue silently.
 
-Indicates which operations can be executed in parallel or repeated, what existing guarantees
-protect and which invalid transitions must be prevented.
+Once the base, changes, limits and risks are understood, prepare a detailed plan. The plan cannot add requirements.
 
-### Unknown risks and contracts
+## 4. Incremental implementation
 
-Declares any behavior not defined by the application, contracts or existing code.
-Do not invent important product decisions to continue silently.
+Implement in this conceptual order when applicable:
 
-Planning
+`rules → data model → logic → limits → integrations → surfaces → presentation → tests`
 
-Once the bases, changes, limits and risks are identified, prepare a detailed plan.
-The plan cannot add new requirements.
+Not every layer is required. Use only layers that exist or are necessary according to context and scope.
 
-### 3. Implement incrementally
+## 5. Side effects
 
-Implement by following this conceptual order when applicable:
+External effects, deferred processes and notifications must respect the mechanism established by the project. Do not introduce event, queue, job, listener or broadcast systems merely because the capability could benefit from them.
 
-`reglas → modelo de datos → lógica → límites → integraciones → superficies → presentación → pruebas`
+When an operation depends on persistent data or may be repeated, document ordering, consistency, retries and idempotency according to existing guarantees.
 
-It is not compulsory to use all layers. Use only those that exist or are necessary according to
-context and scope.
+## 6. Interfaces and data limits
 
-##4. Side effects
+Implement the required surfaces and respect existing contracts. Do not impose an interface framework, client, state pattern, channel or navigation mechanism.
 
-External effects, deferred processes and notifications must respect the mechanism set by
-the project. Do not introduce a system of events, queues, jobs, listeners or broadcasting just because
-capacity could benefit from them.
+Verify explicitly:
 
-When an operation depends on persistent data or can be repeated, it documents order, consistency,
-reintents and idempotence according to existing guarantees.
-
-## 5. Interfaces and presentation
-
-Implement the required surfaces by the application and respect your existing contracts. No charge
-an interface framework, HTTP client, status pattern, channel or navigation mechanism.
-
-Use the tools and conventions defined by the context. If not defined, inspect the
-repository and question before introducing an alternative.
-
-## 6. Authorization and data limits
-
-Verify explicitly when applying:
-
-- identity and permits;
-ownership and isolation;
-- Entry validation;
+- identity and permissions;
+- ownership and isolation;
+- input validation;
 - data exposure;
 - routes, interfaces and integrations;
 - deferred processes and external effects.
 
-Do not accept a data provided by the customer as sufficient proof of authorization or ownership.
+Client-provided data is not sufficient proof of authorization or ownership.
 
-## 7. Quality
+## 7. Quality and closure
 
-Add tests for main behavior, limits, errors and critical rules. Run the
-official project commands and records their results. If a verification is blocked by
-infrastructure, register it as blocked; do not marques as overcome.
+Add tests for main behavior, limits, errors and critical rules. Run the official project commands and record their results. If infrastructure blocks a verification, record it as blocked; do not mark it as passed.
 
-## 8. Closure
-
-Before you finish, check that:
-
-- change meets only the approved scope;
-No undefined technologies or commands were introduced;
-Evidence and controls have evidence;
-- the final documentation is updated;
-- decisions and limitations are recorded.
+Before finishing, verify that the change stays within the approved scope, introduces no undocumented technology or command, updates evidence and final documentation, and records decisions and limitations.
