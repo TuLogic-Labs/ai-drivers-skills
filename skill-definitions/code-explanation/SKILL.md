@@ -7,7 +7,7 @@ metadata:
 
 # Explain code to learn from the project
 
-Read `.agents/skills-context.md` if it exists to learn the project's stack and vocabulary. Do not assume Laravel, PHP, or any other technology.
+Read `.agents/skills-context.md` if it exists to learn the project's stack and vocabulary. Do not assume technologies that the project does not document.
 
 ## Goal
 

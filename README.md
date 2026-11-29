@@ -1,46 +1,358 @@
 # AI Drivers Skills
 
-Skills de desarrollo reutilizables para agentes de código, independientes del lenguaje o framework del proyecto.
+Reusable, stack-agnostic development skills for coding agents and compatible tools. The skills do not impose a language, framework, architecture, provider or command. They discover project-specific decisions from the consumer repository and its `.agents/skills-context.md` file.
 
-## Instalación
+## Requirements
+
+- Node.js 20 or later.
+- A consumer project where the skills will be installed.
+- A compatible agent or tool that loads skills from `.agents/skills/`.
+
+## Available skills
+
+- `code-explanation`: explain existing code based on repository evidence.
+- `feature-implementation`: implement a complete capability or significant refactoring.
+- `git-workflow`: manage branches, commits, revisions and integrations according to project rules.
+- `issue-management`: manage work items through the provider configured by the project.
+- `quality-verification`: discover and run the project's relevant quality controls.
+- `spec-driven-development`: manage Constitution, specification, planning, tasks, implementation and validation.
+
+## Obtain the package
+
+The package is currently tested from a local checkout or directly from GitHub. Once published, it can also be installed from npm.
+
+### From a local checkout
+
+Create a package archive from this repository:
 
 ```bash
-npx ai-drivers install --all \
-  --language es \
-  --context "Backend Node.js con TypeScript, PostgreSQL y Vitest. Usa pnpm."
+npm install
+npm run check
+npm test
+npm pack --pack-destination /tmp
 ```
 
-Instalar un subconjunto:
+This creates an archive similar to:
+
+```text
+/tmp/vinoles-ai-drivers-skills-0.1.0.tgz
+```
+
+Install that archive in the consumer project:
 
 ```bash
-npx ai-drivers install code-explanation quality-verification
-npx ai-drivers install feature-implementation spec-driven-development --context-file PROJECT.md
+npm install --no-save /tmp/vinoles-ai-drivers-skills-0.1.0.tgz
 ```
 
-El comando crea `.agents/skills/<skill>/` y `.agents/skills-context.md` cuando se proporciona contexto o idioma. Las skills deben leer ese archivo antes de actuar: ahí se define el stack, comandos, arquitectura, convenciones, herramientas, idioma y límites del proyecto destino.
+### From GitHub
 
-`--language` (o `--lang`) añade el idioma preferido para las respuestas, especificaciones y documentación generadas al contexto del proyecto. Acepta códigos BCP 47 como `en`, `es`, `fr` o `pt-BR`. Cada skill contiene sus traducciones como archivos Markdown en `skill-definitions/<skill>/locales/{es,en,fr}/`, incluyendo sus archivos `references/` y `assets/`. La instalación usa inglés (`en`) por defecto y copia únicamente el idioma elegido; los directorios `locales/` no llegan al proyecto consumidor.
+Install the package from the default branch:
 
-Los archivos base bajo `skill-definitions/<skill>/` reflejan la versión inglesa para que OpenCode pueda usar el repositorio directamente durante el desarrollo del paquete.
+```bash
+npm install --no-save github:TuLogic-Labs/ai-drivers-skills#main
+```
 
-## Catálogo inicial
+To test another branch, replace `<branch-name>`:
 
-`git-workflow`, `issue-management`, `code-explanation`, `feature-implementation`, `spec-driven-development` y `quality-verification`.
+```bash
+npm install --no-save \
+  github:TuLogic-Labs/ai-drivers-skills#<branch-name>
+```
 
-## Decisiones del MVP
+### From npm
 
-- **Node.js + TypeScript**: aprovecha tu experiencia, permite distribución universal y evita exigir PHP, Python o Go al proyecto consumidor.
-- **CLI sin dependencias runtime**: usa APIs nativas de Node para copiar skills y escribir contexto.
-- **Markdown como formato**: funciona con agentes compatibles con `.agents/skills` y mantiene las instrucciones revisables por Git.
-- **Contexto separado**: las skills son compartibles; cada proyecto aporta sus comandos y reglas en `.agents/skills-context.md`.
+After publication, install the package with:
 
-## Desarrollo
+```bash
+npm install --save-dev @vinoles/ai-drivers-skills
+```
+
+The commands below use the `ai-drivers` executable provided by the installed package. With a local dependency, use `npx --no-install ai-drivers` to ensure the project-local version is used.
+
+## Install skills
+
+The installer copies the selected skills into the consumer project at:
+
+```text
+.agents/
+├── skills/
+│   ├── code-explanation/
+│   ├── feature-implementation/
+│   ├── git-workflow/
+│   ├── issue-management/
+│   ├── quality-verification/
+│   └── spec-driven-development/
+└── skills-context.md
+```
+
+The source package contains the available language directories, but the installer copies only the selected language. The consumer project never receives `locales/` directories.
+
+### Install the complete catalog
+
+Install all six skills in English, which is the default language:
+
+```bash
+npx --no-install ai-drivers install --all
+```
+
+Install the complete catalog in another language:
+
+```bash
+npx --no-install ai-drivers install --all --language es
+npx --no-install ai-drivers install --all --language fr
+```
+
+### Install a subset of the catalog
+
+Pass one or more skill names after `install`:
+
+```bash
+npx --no-install ai-drivers install code-explanation quality-verification
+```
+
+This is useful when a project only needs explanation and verification guidance. For an implementation workflow, install the related skills explicitly:
+
+```bash
+npx --no-install ai-drivers install \
+  feature-implementation \
+  quality-verification \
+  --language en
+```
+
+For specification-driven work:
+
+```bash
+npx --no-install ai-drivers install \
+  spec-driven-development \
+  feature-implementation \
+  quality-verification
+```
+
+List the available skill names with:
+
+```bash
+npx --no-install ai-drivers list
+```
+
+## Installation parameters
+
+### `--all`
+
+Install every skill in the catalog. Do not combine it with skill names unless you intentionally want the complete catalog; otherwise pass the specific names instead.
+
+### `<skill> [skill...]`
+
+Install one or more skills by name. Invalid names are ignored; if no valid skill remains, the command fails. Use `ai-drivers list` to see the catalog.
+
+### `--language <code>` / `--lang <code>`
+
+Select the language for the installed Markdown and the working-language instruction written to the project context. Supported translations currently include `en`, `es` and `fr`; BCP 47 forms such as `en-US` and `pt-BR` are accepted. The language base is normalized, and an unavailable translation falls back to English.
+
+If omitted, English (`en`) is used.
+
+### `--context "..."`
+
+Write project context directly into `.agents/skills-context.md` while installing. Example:
+
+```bash
+npx --no-install ai-drivers install --all \
+  --context "Node.js with TypeScript. Use npm test and npm run check."
+```
+
+Use this for short context. For a structured context, prefer `--context-file`.
+
+### `--context-file <path>`
+
+Read project context from an existing file and write it to `.agents/skills-context.md`:
+
+```bash
+npx --no-install ai-drivers install --all \
+  --context-file ./PROJECT.md
+```
+
+The external file is not copied into `.agents/`; only its content is written to `.agents/skills-context.md`.
+
+### `--cwd <path>`
+
+Install into a project other than the current working directory:
+
+```bash
+npx --no-install ai-drivers install --all \
+  --cwd /path/to/consumer-project
+```
+
+### `--force`
+
+Allow existing skill files to be overwritten. Use it deliberately when refreshing an installation. The project context is also rewritten when `--context`, `--context-file` or `--language` causes context output.
+
+### `--help`
+
+Display the CLI usage and available options:
+
+```bash
+npx --no-install ai-drivers install --help
+```
+
+## Project context
+
+`.agents/skills-context.md` is the project-specific contract read by the skills before they act. It should contain facts supported by the repository, not generic instructions copied from another project.
+
+Recommended sections include:
+
+```md
+# Project context
+
+## Stack and runtime
+
+- Language and runtime versions.
+- Frameworks and important dependencies.
+
+## Commands
+
+- Install: `...`
+- Check or typecheck: `...`
+- Test: `...`
+- Build: `...`
+- Lint or static analysis: `...` or `N/A`
+
+## Repository structure
+
+- Source directories and their responsibilities.
+- Test and documentation locations.
+
+## Architecture and boundaries
+
+- Architectural style, only when supported by the repository: layered, modular monolith, hexagonal, clean architecture, DDD, event-driven or another documented approach.
+- Domain, application, infrastructure and interface boundaries.
+- Dependency direction and forbidden dependencies.
+- Responsibilities of controllers, handlers, commands, queries, jobs, workers, events, listeners and adapters when they exist.
+- Rules for synchronous calls, asynchronous processing and event delivery.
+
+## Conventions
+
+- Naming, module boundaries and documentation rules.
+- Branch, commit and review policy.
+
+## Limits
+
+- Security, data, integration and operational constraints.
+- Decisions agents must ask about instead of inventing.
+```
+
+Example for a small TypeScript project:
+
+```md
+# Project context
+
+## Stack and runtime
+
+- Node.js 20 and TypeScript.
+- Tests use the Node test runner.
+
+## Commands
+
+- Install: `npm install`
+- Check: `npm run check`
+- Test: `npm test`
+- Build: `npm run build`
+
+## Structure
+
+- `src/` contains package source.
+- `docs/` contains project documentation.
+- Tests are colocated with the source or use `*.test.ts`.
+
+## Architecture and boundaries
+
+- Style: modular and hexagonal, with domain-oriented modules and event-driven workflows where documented.
+- Domain code contains business rules and does not depend on infrastructure.
+- Application services coordinate use cases and ports.
+- Adapters connect external interfaces, persistence and messaging to the application ports.
+- Controllers or handlers translate external input into application requests; they do not contain domain rules.
+- Events describe completed facts. Listeners or workers handle asynchronous effects through the configured mechanism.
+- Jobs are repeatable units of work and must follow the project's retry and idempotency rules.
+- Dependencies flow toward the domain; new cross-boundary dependencies require explicit approval.
+
+## Limits
+
+- Do not add runtime dependencies without approval.
+- Do not invent commands that are not present in `package.json` or project documentation.
+```
+
+If the file already exists, the installer preserves its existing project context and replaces only the working-language section when a language is selected. Do not put secrets in this file.
+
+Architecture descriptions must be factual. Do not write “DDD”, “hexagonal” or “event-driven” merely because the project may benefit from those ideas. If the architecture is unclear, the agent must inspect the repository and ask before imposing a pattern.
+
+### Complete context examples
+
+The repository includes three equivalent context examples for a hotel-reservation project. They describe the same domain and workflows using different stacks:
+
+- [`context-examples/hotel-reservations/nestjs.md`](context-examples/hotel-reservations/nestjs.md)
+- [`context-examples/hotel-reservations/fastapi.md`](context-examples/hotel-reservations/fastapi.md)
+- [`context-examples/hotel-reservations/laravel.md`](context-examples/hotel-reservations/laravel.md)
+
+The same architecture is also demonstrated with an e-commerce domain:
+
+- [`context-examples/ecommerce/nestjs.md`](context-examples/ecommerce/nestjs.md)
+- [`context-examples/ecommerce/fastapi.md`](context-examples/ecommerce/fastapi.md)
+- [`context-examples/ecommerce/laravel.md`](context-examples/ecommerce/laravel.md)
+
+These examples demonstrate how controllers, jobs, workers, events and realtime adapters can be documented without changing the generic behavior expected from the skills.
+
+## Spec-driven development and Constitution
+
+The `spec-driven-development` skill is optional. Install it when a change needs explicit requirements, decisions, planning, task traceability or validation:
+
+```bash
+npx --no-install ai-drivers install spec-driven-development \
+  feature-implementation \
+  quality-verification
+```
+
+### Constitution behavior
+
+The Constitution is an optional project document at:
+
+```text
+docs/constitution.md
+```
+
+If it does not exist, the skill must not create it automatically. It should:
+
+1. Ask whether the user wants a Constitution draft.
+2. If the answer is no, record the Constitution as omitted and continue without blocking the specification workflow.
+3. If the answer is yes, inspect the repository, context, manifests, scripts, tests and documentation.
+4. Present a draft based only on verifiable project evidence.
+5. Wait for explicit approval.
+6. Create `docs/constitution.md` only after approval.
+7. Verify that all commands and controls defined by the Constitution actually exist.
+
+### Change classification
+
+Before starting, the skill classifies the change:
+
+- **Lightweight:** an isolated, clear correction or documentation change with no new contract, data model, security rule, integration or cross-layer behavior.
+- **Standard:** related code, tests or configuration within an existing capability.
+- **Full SDD:** a new capability, ambiguous or changing requirements, cross-cutting behavior, data/security changes, external effects or a need for explicit traceability.
+
+Lightweight work records its scope, assumptions, risks and validation without creating unnecessary `spec.md`, `plan.md` or `tasks.md` files. If the scope expands or a decision is missing, the workflow escalates to Standard or Full SDD.
+
+The complete SDD flow is:
+
+```text
+Constitution → Spec → Clarification → Plan → Tasks → Implementation → Documentation → Validation
+```
+
+The project context and repository define the actual commands, architecture, routes and tools. The skill must not invent them.
+
+## Development
 
 ```bash
 npm install
 npm run check
 npm run build
+npm test
 node dist/cli.js list
 ```
 
-La publicación futura será `npm publish --access public`; después podrá usarse como `npx ai-drivers ...`, además de ejecutarse mediante `npm`, `yarn`, `pnpm` o `bun`.
+The future release will use `npm publish --access public`. It can then be run with `npx ai-drivers ...` or through `npm`, `yarn`, `pnpm` or `bun`.

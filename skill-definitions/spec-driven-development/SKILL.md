@@ -15,6 +15,22 @@ Before you start, read `.agents/skills-context.md` if it exists. The flow is agn
 
 Charge this skill for `docs/constitution.md`, `specs/` or work of specs, plans, tasks, implementation or validation. It governs the SDD flow of this project; it allows tools compatible with this chain of authority.
 
+## Change Classification
+
+Before choosing a workflow, classify the requested change from repository evidence:
+
+- **Lightweight:** one isolated correction or documentation change with a clear requirement, no new
+  public contract, data model, security rule, integration, or cross-layer behavior.
+- **Standard:** a change that affects related code, tests, configuration, or more than one boundary but
+  remains within an existing capability.
+- **Full SDD:** a new capability, ambiguous or changing requirements, cross-cutting behavior, data or
+  security changes, external effects, or any change that needs explicit traceability.
+
+For a lightweight change, record the request, affected area, assumptions, risks, validation command and
+result in the response or project change record. Do not create `spec.md`, `plan.md` or `tasks.md` only
+to satisfy the full workflow. If the scope expands or a decision is missing, stop and return to the
+Standard or Full SDD workflow before editing further.
+
 ## Constitution Bootstrap
 
 If `docs/constitution.md` does not exist:
@@ -72,18 +88,20 @@ baselines. If there is no static analysis, register control like `N/A`.
 
 ## Execution Steps
 
-1. **Constitution** — If `docs/constitution.md` is missing, offer `Constitution Bootstrap`; with explicit rejection, continue Spec without constitution. With acceptance, prepare the draft and wait for its approval before creating it.
-2. **Spec** — Draft `spec.md` with `assets/spec-template.md`; RF in EARS.
-3. **Clarification** — Review ambiguities, boundary cases and contradictions; record doubts and expect approval (`references/phases.md`).
-4. **Plan** — `plan.md`: files, logic, algorithms, interfaces, technical decisions and test strategy; each section indicates its RF-x. No new requirements: if one is missing, return to Spec.
-5. **Treas** — `tasks.md` with `assets/tasks-template.md`, derived only from the approved plan. Expect approval.
-6. **Implementation** — By task: RF → RED or `RED: N/A` → Minimal change → GREEN or proportional verification → mark on `tasks.md`. Expect approval except authorized batch. For module capabilities, apply `feature-implementation` if installed.
-7. ** Final document** — Create or update the defined document: route, sources, current behaviour,
+1. **Classify** — Select Lightweight, Standard or Full SDD before choosing artifacts.
+2. **Lightweight** — For a qualifying small change, record scope and validation, make the minimal change and report evidence; use the full flow if any classification condition changes.
+3. **Constitution** — If `docs/constitution.md` is missing, offer `Constitution Bootstrap`; with explicit rejection, continue Spec without constitution. With acceptance, prepare the draft and wait for its approval before creating it.
+4. **Spec** — Draft `spec.md` with `assets/spec-template.md`; RF in EARS.
+5. **Clarification** — Review ambiguities, boundary cases and contradictions; record doubts and expect approval (`references/phases.md`).
+6. **Plan** — `plan.md`: files, logic, algorithms, interfaces, technical decisions and test strategy; each section indicates its RF-x. No new requirements: if one is missing, return to Spec.
+7. **Tasks** — `tasks.md` with `assets/tasks-template.md`, derived only from the approved plan. Expect approval.
+8. **Implementation** — By task: RF → RED or `RED: N/A` → Minimal change → GREEN or proportional verification → mark on `tasks.md`. Expect approval except authorized batch. For module capabilities, apply `feature-implementation` if installed.
+9. **Final document** — Create or update the defined document: route, sources, current behaviour,
 limits and future direction when applying. Mark your task only with proportional evidence.
-8. **Validation** — RF, limit cases, completion criteria, final documentation, tests and traceability
+10. **Validation** — RF, limit cases, completion criteria, final documentation, tests and traceability
 spec → plan → tasks → code → documentation. Execute context and context-defined controls
 repository; records each control separately from the evidence where appropriate.
-9. **Change of requirements** — Spec → clarification → plan → tasks → implementation. Never adapt the code first.
+11. **Change of requirements** — Spec → clarification → plan → tasks → implementation. Never adapt the code first.
 
 Output Contract
 
