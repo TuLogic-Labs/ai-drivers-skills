@@ -283,6 +283,22 @@ If the file already exists, the installer preserves its existing project context
 
 Architecture descriptions must be factual. Do not write “DDD”, “hexagonal” or “event-driven” merely because the project may benefit from those ideas. If the architecture is unclear, the agent must inspect the repository and ask before imposing a pattern.
 
+### Complete context examples
+
+The repository includes three equivalent context examples for a hotel-reservation project. They describe the same domain and workflows using different stacks:
+
+- [`context-examples/hotel-reservations/nestjs.md`](context-examples/hotel-reservations/nestjs.md)
+- [`context-examples/hotel-reservations/fastapi.md`](context-examples/hotel-reservations/fastapi.md)
+- [`context-examples/hotel-reservations/laravel.md`](context-examples/hotel-reservations/laravel.md)
+
+The same architecture is also demonstrated with an e-commerce domain:
+
+- [`context-examples/ecommerce/nestjs.md`](context-examples/ecommerce/nestjs.md)
+- [`context-examples/ecommerce/fastapi.md`](context-examples/ecommerce/fastapi.md)
+- [`context-examples/ecommerce/laravel.md`](context-examples/ecommerce/laravel.md)
+
+These examples demonstrate how controllers, jobs, workers, events and realtime adapters can be documented without changing the generic behavior expected from the skills.
+
 ## Spec-driven development and Constitution
 
 The `spec-driven-development` skill is optional. Install it when a change needs explicit requirements, decisions, planning, task traceability or validation:

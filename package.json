@@ -6,7 +6,7 @@
   "bin": {
     "ai-drivers": "dist/cli.js"
   },
-  "files": ["dist", "skill-definitions", "README.md", "LICENSE"],
+  "files": ["dist", "skill-definitions", "context-examples", "README.md", "LICENSE"],
   "scripts": {
     "build": "tsc",
     "check": "tsc --noEmit && npm run audit:skills",
