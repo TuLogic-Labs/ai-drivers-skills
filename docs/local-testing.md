@@ -48,6 +48,8 @@ Check the CLI and install skills:
 npx ai-drivers list
 npx ai-drivers install code-explanation --language es
 npx ai-drivers install --all --language es
+npx ai-drivers install --all --language en
+npx ai-drivers install --all --language fr
 ```
 
 ## Directly from GitHub
@@ -64,7 +66,7 @@ A specific branch can also be tested:
 
 ```bash
 npm install --no-save \
-  github:TuLogic-Labs/ai-drivers-skills#feat/3-universal-skills-readiness
+  github:TuLogic-Labs/ai-drivers-skills#<branch-name>
 ```
 
 When installing from GitHub, npm clones the repository and prepares the package using its build scripts before installing it.
