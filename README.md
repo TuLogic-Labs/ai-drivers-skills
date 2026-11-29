@@ -1,38 +1,312 @@
 # AI Drivers Skills
 
-Reusable development skills for coding agents, independent of the language or framework used by the project.
+Reusable, stack-agnostic development skills for coding agents and compatible tools. The skills do not impose a language, framework, architecture, provider or command. They discover project-specific decisions from the consumer repository and its `.agents/skills-context.md` file.
 
-## Installation
+## Requirements
+
+- Node.js 20 or later.
+- A consumer project where the skills will be installed.
+- A compatible agent or tool that loads skills from `.agents/skills/`.
+
+## Obtain the package
+
+The package is currently tested from a local checkout or directly from GitHub. Once published, it can also be installed from npm.
+
+### From a local checkout
+
+Create a package archive from this repository:
 
 ```bash
-npx ai-drivers install --all \
-  --language es \
-  --context "Node.js backend with TypeScript, PostgreSQL and Vitest. Use pnpm."
+npm install
+npm run check
+npm test
+npm pack --pack-destination /tmp
 ```
 
-Install a subset of the catalog:
+This creates an archive similar to:
+
+```text
+/tmp/vinoles-ai-drivers-skills-0.1.0.tgz
+```
+
+Install that archive in the consumer project:
 
 ```bash
-npx ai-drivers install code-explanation quality-verification
-npx ai-drivers install feature-implementation spec-driven-development --context-file PROJECT.md
+npm install --no-save /tmp/vinoles-ai-drivers-skills-0.1.0.tgz
 ```
 
-The command creates `.agents/skills/<skill>/` and `.agents/skills-context.md` when context or a language is provided. Skills must read that file before acting: it defines the destination project's stack, commands, architecture, conventions, tools, language and limits.
+### From GitHub
 
-`--language` (or `--lang`) sets the preferred language for generated responses, specifications and documentation in the project context. It accepts BCP 47 codes such as `en`, `es`, `fr` or `pt-BR`. Each skill contains Markdown translations under `skill-definitions/<skill>/locales/{es,en,fr}/`, including its `references/` and `assets/`. English (`en`) is used by default, and only the selected language is copied; `locales/` directories are not copied to the consumer project.
+Install the package from the default branch:
 
-The base files under `skill-definitions/<skill>/` mirror the English version so compatible tools can use the repository directly during package development.
+```bash
+npm install --no-save github:TuLogic-Labs/ai-drivers-skills#main
+```
 
-## Initial catalog
+To test another branch, replace `<branch-name>`:
 
-`git-workflow`, `issue-management`, `code-explanation`, `feature-implementation`, `spec-driven-development` and `quality-verification`.
+```bash
+npm install --no-save \
+  github:TuLogic-Labs/ai-drivers-skills#<branch-name>
+```
 
-## MVP decisions
+### From npm
 
-- **Node.js + TypeScript**: supports universal distribution without requiring PHP, Python or Go from consumer projects.
-- **Dependency-free CLI**: uses native Node APIs to copy skills and write project context.
-- **Markdown format**: works with compatible agents that support `.agents/skills` and keeps instructions reviewable in Git.
-- **Separate context**: skills are shareable; each project provides its commands and rules in `.agents/skills-context.md`.
+After publication, install the package with:
+
+```bash
+npm install --save-dev @vinoles/ai-drivers-skills
+```
+
+The commands below use the `ai-drivers` executable provided by the installed package. With a local dependency, use `npx --no-install ai-drivers` to ensure the project-local version is used.
+
+## Install skills
+
+The installer copies the selected skills into the consumer project at:
+
+```text
+.agents/
+├── skills/
+│   ├── code-explanation/
+│   ├── feature-implementation/
+│   ├── git-workflow/
+│   ├── issue-management/
+│   ├── quality-verification/
+│   └── spec-driven-development/
+└── skills-context.md
+```
+
+The source package contains the available language directories, but the installer copies only the selected language. The consumer project never receives `locales/` directories.
+
+### Install the complete catalog
+
+Install all six skills in English, which is the default language:
+
+```bash
+npx --no-install ai-drivers install --all
+```
+
+Install the complete catalog in another language:
+
+```bash
+npx --no-install ai-drivers install --all --language es
+npx --no-install ai-drivers install --all --language fr
+```
+
+### Install a subset of the catalog
+
+Pass one or more skill names after `install`:
+
+```bash
+npx --no-install ai-drivers install code-explanation quality-verification
+```
+
+This is useful when a project only needs explanation and verification guidance. For an implementation workflow, install the related skills explicitly:
+
+```bash
+npx --no-install ai-drivers install \
+  feature-implementation \
+  quality-verification \
+  --language en
+```
+
+For specification-driven work:
+
+```bash
+npx --no-install ai-drivers install \
+  spec-driven-development \
+  feature-implementation \
+  quality-verification
+```
+
+List the available skill names with:
+
+```bash
+npx --no-install ai-drivers list
+```
+
+Available skills:
+
+- `code-explanation`: explain existing code based on repository evidence.
+- `feature-implementation`: implement a complete capability or significant refactoring.
+- `git-workflow`: manage branches, commits, revisions and integrations according to project rules.
+- `issue-management`: manage work items through the provider configured by the project.
+- `quality-verification`: discover and run the project's relevant quality controls.
+- `spec-driven-development`: manage Constitution, specification, planning, tasks, implementation and validation.
+
+## Installation parameters
+
+### `--all`
+
+Install every skill in the catalog. Do not combine it with skill names unless you intentionally want the complete catalog; otherwise pass the specific names instead.
+
+### `<skill> [skill...]`
+
+Install one or more skills by name. Invalid names are ignored; if no valid skill remains, the command fails. Use `ai-drivers list` to see the catalog.
+
+### `--language <code>` / `--lang <code>`
+
+Select the language for the installed Markdown and the working-language instruction written to the project context. Supported translations currently include `en`, `es` and `fr`; BCP 47 forms such as `en-US` and `pt-BR` are accepted. The language base is normalized, and an unavailable translation falls back to English.
+
+If omitted, English (`en`) is used.
+
+### `--context "..."`
+
+Write project context directly into `.agents/skills-context.md` while installing. Example:
+
+```bash
+npx --no-install ai-drivers install --all \
+  --context "Node.js with TypeScript. Use npm test and npm run check."
+```
+
+Use this for short context. For a structured context, prefer `--context-file`.
+
+### `--context-file <path>`
+
+Read project context from an existing file and write it to `.agents/skills-context.md`:
+
+```bash
+npx --no-install ai-drivers install --all \
+  --context-file ./PROJECT.md
+```
+
+The external file is not copied into `.agents/`; only its content is written to `.agents/skills-context.md`.
+
+### `--cwd <path>`
+
+Install into a project other than the current working directory:
+
+```bash
+npx --no-install ai-drivers install --all \
+  --cwd /path/to/consumer-project
+```
+
+### `--force`
+
+Allow existing skill files to be overwritten. Use it deliberately when refreshing an installation. The project context is also rewritten when `--context`, `--context-file` or `--language` causes context output.
+
+### `--help`
+
+Display the CLI usage and available options:
+
+```bash
+npx --no-install ai-drivers install --help
+```
+
+## Project context
+
+`.agents/skills-context.md` is the project-specific contract read by the skills before they act. It should contain facts supported by the repository, not generic instructions copied from another project.
+
+Recommended sections include:
+
+```md
+# Project context
+
+## Stack and runtime
+
+- Language and runtime versions.
+- Frameworks and important dependencies.
+
+## Commands
+
+- Install: `...`
+- Check or typecheck: `...`
+- Test: `...`
+- Build: `...`
+- Lint or static analysis: `...` or `N/A`
+
+## Repository structure
+
+- Source directories and their responsibilities.
+- Test and documentation locations.
+
+## Conventions
+
+- Naming, module boundaries and documentation rules.
+- Branch, commit and review policy.
+
+## Limits
+
+- Security, data, integration and operational constraints.
+- Decisions agents must ask about instead of inventing.
+```
+
+Example for a small TypeScript project:
+
+```md
+# Project context
+
+## Stack and runtime
+
+- Node.js 20 and TypeScript.
+- Tests use the Node test runner.
+
+## Commands
+
+- Install: `npm install`
+- Check: `npm run check`
+- Test: `npm test`
+- Build: `npm run build`
+
+## Structure
+
+- `src/` contains package source.
+- `docs/` contains project documentation.
+- Tests are colocated with the source or use `*.test.ts`.
+
+## Limits
+
+- Do not add runtime dependencies without approval.
+- Do not invent commands that are not present in `package.json` or project documentation.
+```
+
+If the file already exists, the installer preserves its existing project context and replaces only the working-language section when a language is selected. Do not put secrets in this file.
+
+## Spec-driven development and Constitution
+
+The `spec-driven-development` skill is optional. Install it when a change needs explicit requirements, decisions, planning, task traceability or validation:
+
+```bash
+npx --no-install ai-drivers install spec-driven-development \
+  feature-implementation \
+  quality-verification
+```
+
+### Constitution behavior
+
+The Constitution is an optional project document at:
+
+```text
+docs/constitution.md
+```
+
+If it does not exist, the skill must not create it automatically. It should:
+
+1. Ask whether the user wants a Constitution draft.
+2. If the answer is no, record the Constitution as omitted and continue without blocking the specification workflow.
+3. If the answer is yes, inspect the repository, context, manifests, scripts, tests and documentation.
+4. Present a draft based only on verifiable project evidence.
+5. Wait for explicit approval.
+6. Create `docs/constitution.md` only after approval.
+7. Verify that all commands and controls defined by the Constitution actually exist.
+
+### Change classification
+
+Before starting, the skill classifies the change:
+
+- **Lightweight:** an isolated, clear correction or documentation change with no new contract, data model, security rule, integration or cross-layer behavior.
+- **Standard:** related code, tests or configuration within an existing capability.
+- **Full SDD:** a new capability, ambiguous or changing requirements, cross-cutting behavior, data/security changes, external effects or a need for explicit traceability.
+
+Lightweight work records its scope, assumptions, risks and validation without creating unnecessary `spec.md`, `plan.md` or `tasks.md` files. If the scope expands or a decision is missing, the workflow escalates to Standard or Full SDD.
+
+The complete SDD flow is:
+
+```text
+Constitution → Spec → Clarification → Plan → Tasks → Implementation → Documentation → Validation
+```
+
+The project context and repository define the actual commands, architecture, routes and tools. The skill must not invent them.
 
 ## Development
 
@@ -40,6 +314,7 @@ The base files under `skill-definitions/<skill>/` mirror the English version so 
 npm install
 npm run check
 npm run build
+npm test
 node dist/cli.js list
 ```
 
