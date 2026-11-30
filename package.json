@@ -2,6 +2,21 @@
   "name": "@vinoles/ai-drivers-skills",
   "version": "0.1.0",
   "description": "Reusable development skills for coding agents",
+  "author": "Felipe Viñoles",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TuLogic-Labs/ai-drivers-skills.git"
+  },
+  "homepage": "https://github.com/TuLogic-Labs/ai-drivers-skills#readme",
+  "bugs": {
+    "url": "https://github.com/TuLogic-Labs/ai-drivers-skills/issues"
+  },
+  "keywords": [
+    "ai",
+    "coding-agents",
+    "developer-tools",
+    "skills"
+  ],
   "type": "module",
   "bin": {
     "ai-drivers": "dist/cli.js"
