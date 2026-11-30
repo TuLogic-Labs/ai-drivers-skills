@@ -34,7 +34,12 @@
     validation, Trusted Publishing/OIDC, bounded verification and rollback;
     `npm run format:check` passed.
 
-- [ ] **T6. Ejecutar un release de prueba y cerrar trazabilidad.** RF-1–RF-7
+- [x] **T6. Ejecutar un release de prueba y cerrar trazabilidad.** RF-1–RF-7
   - Done when: una versión nueva se publica mediante GitHub Release, el
     consumidor se verifica, los controles pasan y spec/plan/tasks registran la
     evidencia.
+  - Evidence: release `v0.1.1` published `@vinoles/ai-drivers-skills@0.1.1`,
+    with npm `latest` pointing to `0.1.1`; `make ci` passed locally; a temporary
+    consumer installed the published package, `ai-drivers list` returned the
+    six catalog skills, and `code-explanation` was installed without a
+    `locales/` directory.
