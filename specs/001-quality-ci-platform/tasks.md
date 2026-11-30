@@ -12,8 +12,9 @@
 - [x] **T4. Add the versioned GitHub Actions quality workflow.** RF-7, RF-8, NFR-3, NFR-5
   - Done when: pull requests and pushes to `main` run installation, format, lint, check, build and test steps with visible failures.
   - Evidence: `.github/workflows/ci.yml` uses `actions/checkout@v4`, `actions/setup-node@v4`, Node.js 20, npm cache, `npm ci`, and all required checks. Equivalent local commands `npm run format:check`, `npm run lint`, `npm run check`, `npm run build` and `npm test` passed. A GitHub-hosted run remains pending until the branch is pushed or a pull request is opened.
-- [ ] **T5. Apply and verify protected-branch settings.** RF-9, RF-10
+- [x] **T5. Apply and verify protected-branch settings.** RF-9, RF-10
   - Done when: `main` requires pull requests, one approval and all mandatory CI checks, does not allow direct pushes or bypass by administrators, and the applied settings are verified.
+  - Evidence: GitHub branch protection for `TuLogic-Labs/ai-drivers-skills:main` now requires the `Quality checks` status, one approval, up-to-date branches and stale-review dismissal; administrator enforcement is enabled and force pushes/deletions are disabled. Verified through the GitHub REST API.
 - [ ] **T6. Write final quality and CI documentation.** RF-11
   - Done when: `docs/architecture/platform/quality-and-ci.md` describes actual commands, local hooks, GitHub Actions, branch rules and limits with repository evidence.
 - [ ] **T7. Run final traceability and validation.** RF-1–RF-11, NFR-1–NFR-5
