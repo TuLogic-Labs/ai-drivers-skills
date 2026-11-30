@@ -123,6 +123,27 @@ The objective is to establish consistent quality controls and a protected
 - [ ] Final documentation exists at the defined route, reflects delivered
       behavior and has been validated.
 
+## Validation results
+
+| Requirement | Result  | Evidence or limitation                                                                                                                                         |
+| ----------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF-1        | covered | `.editorconfig` exists and the formatting check passes.                                                                                                        |
+| RF-2        | covered | `npm run format` formats the supported authored surfaces.                                                                                                      |
+| RF-3        | covered | `npm run format:check` passes on the formatted repository.                                                                                                     |
+| RF-4        | covered | `npm run lint` passes with TypeScript ESLint configuration.                                                                                                    |
+| RF-5        | covered | `npm run lint:fix` executes successfully.                                                                                                                      |
+| RF-6        | covered | The pre-commit hook rejected an intentionally unused staged TypeScript variable and accepted valid staged files.                                               |
+| RF-7        | blocked | The versioned GitHub Actions workflow and equivalent local commands pass, but no hosted run exists until this branch is published or a pull request is opened. |
+| RF-8        | blocked | The `Quality checks` status is required by branch protection, but a failing pull request has not yet executed on GitHub.                                       |
+| RF-9        | covered | GitHub API verification shows pull requests are required, administrator enforcement is enabled, and direct/force pushes are disabled.                          |
+| RF-10       | blocked | The API shows one required approval and required checks for all actors, but an end-to-end merge gate cannot be exercised before a pull request exists.         |
+| RF-11       | covered | `docs/architecture/platform/quality-and-ci.md` documents the delivered controls and limits.                                                                    |
+
+NFR-1, NFR-2, NFR-4 and NFR-5 are covered by the Node.js/npm configuration,
+development-only dependencies, ignore rules and passing local checks. NFR-3 is
+partially blocked for the same reason as RF-7: the workflow configuration is
+reviewable, but hosted execution evidence is pending.
+
 ## Open questions
 
 - None. Administrators are subject to the same pull request, review and required

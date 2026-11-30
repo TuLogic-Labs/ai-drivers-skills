@@ -20,3 +20,4 @@
   - Evidence: Documentation added at the planned route and checked against the manifest, quality configuration, hook, workflow and applied branch settings. `npm run format:check`, `npm run lint`, `npm run check`, `npm run build` and `npm test` passed.
 - [ ] **T7. Run final traceability and validation.** RF-1–RF-11, NFR-1–NFR-5
   - Done when: all official checks and new quality checks have recorded results, each RF is classified covered/not covered/blocked, and spec/plan/tasks/code/documentation are coherent.
+  - Evidence: Local format, lint, typecheck/audit, build, test and lint-fix controls pass; branch protection was verified through the GitHub API. T7 remains blocked because no hosted GitHub Actions run or end-to-end pull request merge gate can be exercised until this branch is published.
