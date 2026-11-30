@@ -9,8 +9,9 @@
 - [x] **T3. Add staged-file pre-commit validation.** RF-6, NFR-1, NFR-2
   - Done when: a staged formatting/lint failure blocks the hook and valid staged files pass it.
   - Evidence: Husky invokes lint-staged from `.husky/pre-commit`; an intentionally unused staged TypeScript variable was rejected, while valid staged JSON/configuration passed. `npm run format:check`, `npm run lint`, `npm run check` and `npm test` passed.
-- [ ] **T4. Add the versioned GitHub Actions quality workflow.** RF-7, RF-8, NFR-3, NFR-5
+- [x] **T4. Add the versioned GitHub Actions quality workflow.** RF-7, RF-8, NFR-3, NFR-5
   - Done when: pull requests and pushes to `main` run installation, format, lint, check, build and test steps with visible failures.
+  - Evidence: `.github/workflows/ci.yml` uses `actions/checkout@v4`, `actions/setup-node@v4`, Node.js 20, npm cache, `npm ci`, and all required checks. Equivalent local commands `npm run format:check`, `npm run lint`, `npm run check`, `npm run build` and `npm test` passed. A GitHub-hosted run remains pending until the branch is pushed or a pull request is opened.
 - [ ] **T5. Apply and verify protected-branch settings.** RF-9, RF-10
   - Done when: `main` requires pull requests, one approval and all mandatory CI checks, does not allow direct pushes or bypass by administrators, and the applied settings are verified.
 - [ ] **T6. Write final quality and CI documentation.** RF-11
