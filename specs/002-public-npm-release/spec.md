@@ -1,6 +1,6 @@
 # Spec 002 — Publicación pública en GitHub y npm
 
-Status: approved
+Status: implemented
 
 ## Context and objective
 
@@ -54,6 +54,10 @@ verificación de instalación desde npm.
 - RF-6. Cuando un consumidor instale la versión publicada, `ai-drivers list` y
   la instalación de al menos una skill deberán funcionar sin depender del
   checkout del repositorio.
+- RF-7. Cuando la versión publicada esté disponible en npm, el README deberá
+  presentar la instalación desde npm como ruta principal, conservar GitHub como
+  alternativa de prueba, omitir el flujo de checkout local y usar el nombre
+  real del paquete y el comando `ai-drivers`.
 
 ## Non-functional requirements
 
@@ -95,13 +99,27 @@ verificación de instalación desde npm.
 
 ## Completion criteria
 
-- [ ] The repository is public and keeps `main` as its default branch.
-- [ ] The package metadata links npm to the public GitHub repository.
-- [ ] The context and Constitution describe the real quality controls.
-- [ ] `npm pack --dry-run` has been inspected and documented.
-- [ ] The first public npm publication is verified.
-- [ ] Installation from npm is verified in a temporary consumer.
-- [ ] Final documentation exists at `docs/publishing.md`.
+- [x] The repository is public and keeps `main` as its default branch.
+- [x] The package metadata links npm to the public GitHub repository.
+- [x] The context and Constitution describe the real quality controls.
+- [x] `npm pack --dry-run` has been inspected and documented.
+- [x] The first public npm publication is verified.
+- [x] Installation from npm is verified in a temporary consumer.
+- [x] README documents the published npm installation as the canonical route
+      and keeps only GitHub as the alternative public installation route.
+- [x] Final documentation exists at `docs/publishing.md`.
+
+## Final validation
+
+| Requirement | Result  | Evidence                                                              |
+| ----------- | ------- | --------------------------------------------------------------------- |
+| RF-1        | covered | GitHub reports public visibility, `main` and MIT license.             |
+| RF-2        | covered | npm metadata exposes repository, homepage, bugs, author and keywords. |
+| RF-3        | covered | `make ci` passed and project documents match the configured controls. |
+| RF-4        | covered | `npm pack --dry-run` produced the reviewed 66-file tarball.           |
+| RF-5        | covered | npm exposes `@vinoles/ai-drivers-skills@0.1.0` with `latest`.         |
+| RF-6        | covered | Temporary consumer installed the package and a skill successfully.    |
+| RF-7        | covered | README presents npm first, keeps GitHub, and omits local checkout.    |
 
 ## Open questions
 
@@ -109,3 +127,5 @@ verificación de instalación desde npm.
   to publish.
 - Resolved: the first public publication should be executed in this work
   session, after the repository changes and quality controls are approved.
+- Resolved: the approved scope includes updating `README.md` after npm
+  availability is verified, as described by RF-7.

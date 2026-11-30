@@ -10,7 +10,11 @@
 - `docs/constitution.md`: actualizar los controles oficiales documentados. RF-3
 - `docs/publishing.md`: documentar requisitos, contenido, publicación inicial y
   verificación desde npm. RF-4, RF-5, RF-6
-- `specs/001-public-npm-release/`: conservar la trazabilidad de la
+- `README.md`: presentar npm como ruta principal de instalación una vez que la
+  versión publicada sea verificable y mantener GitHub como única alternativa
+  pública; el checkout local queda documentado en `docs/local-testing.md`.
+  RF-7
+- `specs/002-public-npm-release/`: conservar la trazabilidad de la
   especificación, plan, tareas y resultados. RF-1–RF-6
 - Configuración externa de GitHub/npm: cambiar visibilidad, publicar y verificar
   el consumidor sin guardar credenciales. RF-1, RF-5, RF-6
@@ -30,6 +34,8 @@
    publicación con acceso público.
 6. Instalar la versión publicada en un consumidor temporal y comprobar `list` y
    una instalación de skill.
+7. Actualizar el README con la ruta npm verificada y comprobar que los ejemplos
+   usan el paquete y binario reales.
 
 ## Interfaces y efectos
 
@@ -62,6 +68,9 @@
 - `gh repo view ...`: visibilidad, rama y licencia públicas. RF-1.
 - `npm view ...`: existencia, versión y acceso del paquete publicado. RF-5.
 - Consumidor temporal con `npm install` y CLI: instalación desde npm. RF-6.
+- Revisión estructural y `npm run format:check`: README coherente con npm,
+  GitHub y `ai-drivers`; `docs/local-testing.md` conserva la prueba local.
+  RF-7.
 
 ## Documentación final
 
