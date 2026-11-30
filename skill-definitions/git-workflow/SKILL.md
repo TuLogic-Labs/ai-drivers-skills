@@ -16,7 +16,7 @@ branches, commands, commits conventions, revisions, permits, remote and integrat
 
 - You can inspect the state, diff, history and local configuration.
 - Creating commits, changing branches, changing stash, pushing, opening revisions or integrating changes
-requires the corresponding explicit authorization of the user.
+  requires the corresponding explicit authorization of the user.
 - Do not push or open a review as an implicit consequence of creating a commit.
 
 Procedure
@@ -39,7 +39,7 @@ completion. If there is no convention, ask before inventing one.
 ## Security rules
 
 - Do not use reset, destructive checkout, extensive cleaning or overwriting to rule out work without
-explicit authorization.
+  explicit authorization.
 - Do not include secrets, generated artifacts or files out of reach.
 - Do not integrate or close a review without authorization.
 - If a branch rule, merge or review is not documented, stop and ask.
@@ -51,7 +51,7 @@ Summaries:
 
 - affected branch and remote;
 - files included;
-Executed controls and results;
+  Executed controls and results;
 - commit or review created, if authorized;
 - risks, conflicts and outstanding work.
 

@@ -47,18 +47,18 @@ el análisis técnico de CÓMO hacerlo.
 
 ## Criterios de decisión
 
-| Situación | Acción |
-|---|---|
-| Existe una spec activa | Sigue sus fases, aprobaciones, requisitos y tareas; esta skill aporta el análisis técnico. |
-| Falta un contrato o una decisión de producto | Declara la duda y pregunta antes de implementarla. |
-| Existe un patrón equivalente | Reutilízalo y conserva sus convenciones. |
-| No existe un patrón equivalente | Propón la opción mínima compatible con el contexto y espera la decisión necesaria. |
-| El cambio cruza varias capas | Define el flujo completo, sus límites y sus pruebas antes de editar. |
-| El cambio puede repetirse o ejecutarse en paralelo | Explica la protección de consistencia e idempotencia que ya soporte el proyecto. |
-| El cambio requiere efectos externos | Respeta el mecanismo de entrega, reintento y observabilidad configurado por el proyecto. |
-| Solo cambia presentación o lectura | No añadas persistencia, efectos ni infraestructura innecesaria. |
-| Una herramienta o comando no está documentado | No lo ejecutes: inspecciona, pregunta o marca el control como bloqueado. |
-| Hay un problema adyacente | Documenta el hallazgo y déjalo fuera salvo que bloquee el alcance aprobado. |
+| Situación                                          | Acción                                                                                     |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Existe una spec activa                             | Sigue sus fases, aprobaciones, requisitos y tareas; esta skill aporta el análisis técnico. |
+| Falta un contrato o una decisión de producto       | Declara la duda y pregunta antes de implementarla.                                         |
+| Existe un patrón equivalente                       | Reutilízalo y conserva sus convenciones.                                                   |
+| No existe un patrón equivalente                    | Propón la opción mínima compatible con el contexto y espera la decisión necesaria.         |
+| El cambio cruza varias capas                       | Define el flujo completo, sus límites y sus pruebas antes de editar.                       |
+| El cambio puede repetirse o ejecutarse en paralelo | Explica la protección de consistencia e idempotencia que ya soporte el proyecto.           |
+| El cambio requiere efectos externos                | Respeta el mecanismo de entrega, reintento y observabilidad configurado por el proyecto.   |
+| Solo cambia presentación o lectura                 | No añadas persistencia, efectos ni infraestructura innecesaria.                            |
+| Una herramienta o comando no está documentado      | No lo ejecutes: inspecciona, pregunta o marca el control como bloqueado.                   |
+| Hay un problema adyacente                          | Documenta el hallazgo y déjalo fuera salvo que bloquee el alcance aprobado.                |
 
 ## Pasos de ejecución
 

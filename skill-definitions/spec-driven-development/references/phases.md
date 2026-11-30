@@ -130,7 +130,7 @@ Use the `../assets/tasks-template.md` format and rules:
 
 ```md
 - [ ] **T1. <Descripción>.** RF-x, RF-y
-    - Hecho cuando: <comprobación verificable>.
+  - Hecho cuando: <comprobación verificable>.
 ```
 
 ## Rules
@@ -143,8 +143,8 @@ Use the `../assets/tasks-template.md` format and rules:
 - A task represents a concrete unit of work.
 - Avoid generic tasks such as "implementing backend" or "doing frontend".
 - By default, if more than **10 tasks appear**, propose to divide the spec before proceeding. An exception
-homogeneous can exceed that limit only if each task remains concrete, traceable and verifiable.
-It does not combine levels of analysis or unrelated areas in the same spec.
+  homogeneous can exceed that limit only if each task remains concrete, traceable and verifiable.
+  It does not combine levels of analysis or unrelated areas in the same spec.
 
 Before the implementation begins, expect explicit approval of `tasks.md`. The user can authorize a task lot only if he identifies the tasks or the range; registers that authorization and does not perform tasks outside it.
 
@@ -350,6 +350,7 @@ Constitución
 Top-level rules have priority over lower-level rules:
 
 The **Constitution** defines the general rules of the project.
+
 - **Spec** defines the expected behavior.
 - **Plan** defines how it will be implemented.
 - **Treas** divide the plan into executable units.

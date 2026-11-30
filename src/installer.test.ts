@@ -16,17 +16,27 @@ try {
   });
 
   assert.deepEqual(selected, ['code-explanation']);
-  assert.match(await readFile(join(packageRoot, '.agents/skills/code-explanation/SKILL.md'), 'utf8'), /name: code-explanation/);
+  assert.match(
+    await readFile(join(packageRoot, '.agents/skills/code-explanation/SKILL.md'), 'utf8'),
+    /name: code-explanation/,
+  );
   assert.match(
     await readFile(join(packageRoot, '.agents/skills/code-explanation/SKILL.md'), 'utf8'),
     /# Explain code to learn from the project/,
   );
-  assert.equal(await readFile(join(packageRoot, '.agents/skills-context.md'), 'utf8'), 'Node.js + TypeScript\n');
+  assert.equal(
+    await readFile(join(packageRoot, '.agents/skills-context.md'), 'utf8'),
+    'Node.js + TypeScript\n',
+  );
 
   const languageRoot = await mkdtemp(join(tmpdir(), 'dev-skills-language-'));
   try {
     await mkdir(join(languageRoot, '.agents'), { recursive: true });
-    await writeFile(join(languageRoot, '.agents/skills-context.md'), 'Existing project context\n', 'utf8');
+    await writeFile(
+      join(languageRoot, '.agents/skills-context.md'),
+      'Existing project context\n',
+      'utf8',
+    );
     await install({
       cwd: languageRoot,
       skills: ['code-explanation'],
@@ -51,10 +61,9 @@ try {
       await readFile(join(languageRoot, '.agents/skills/code-explanation/SKILL.md'), 'utf8'),
       /# Explain code to learn from the project/,
     );
-    await assert.rejects(
-      readdir(join(languageRoot, '.agents/skills/code-explanation/locales')),
-      { code: 'ENOENT' },
-    );
+    await assert.rejects(readdir(join(languageRoot, '.agents/skills/code-explanation/locales')), {
+      code: 'ENOENT',
+    });
   } finally {
     await rm(languageRoot, { recursive: true, force: true });
   }

@@ -2,7 +2,7 @@
 
 ```md
 - [ ] **T1. <Descripción>.** RF-x, RF-y
-    - Hecho cuando: <comprobación verificable>.
+  - Hecho cuando: <comprobación verificable>.
 ```
 
 ## Reglas

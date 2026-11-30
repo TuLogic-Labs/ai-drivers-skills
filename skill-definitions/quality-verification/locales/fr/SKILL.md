@@ -24,12 +24,12 @@ Règles obligatoires
 - Privilégier les contrôles ciblés et les étendre progressivement seulement si le risque le justifie.
 - Ne remplacez pas l'environnement, les outils ou les services officiels par des solutions de rechange sans papiers.
 - Ne modifiez pas le produit pour satisfaire à l'attente que le contrat soit passé; déterminez s'il échoue
-produit, essai ou environnement.
+  produit, essai ou environnement.
 - Ne pas éliminer, ignorer, marques comme des affirmations omises ou debilite pour obtenir un résultat vert.
 - Si une vérification dépend de services, permis, réseau ou infrastructure non disponibles, l'enregistrer comme
-bloqué et non submergé.
+  bloqué et non submergé.
 - Exécutez le formateur, la lampe de poche et l'analyse statique lorsque le changement les nécessite. Si non
-existe, enregistrez `N/A`.
+  existe, enregistrez `N/A`.
 - Conserve les commandes exécutées, les résultats pertinents et suffisamment de preuves pour les jouer.
 
 Classification des résultats
@@ -44,18 +44,18 @@ Un bloc d'infrastructure ne démontre pas que le produit est cassé ou que le co
 
 ## Critères de décision
 
-| Situation | Action |
-|---|---|
-| Un test directement lié existe | L'exécuter en premier. |
-| Aucun test exact n'existe | Chercher la couverture la plus proche par module, interface ou comportement. |
-| Le changement traverse plusieurs couches | Vérifier d'abord le flux ciblé, puis chaque contrat concerné. |
-| Le changement concerne une logique isolée | Exécuter les contrôles unitaires disponibles. |
-| Le changement concerne une interface ou une intégration | Exécuter le niveau de test configuré pour cette surface. |
-| Un contrôle échoue pendant une assertion | Examiner le produit, le contrat et l'attente avant de le classer. |
-| Un contrôle échoue avant l'exécution du comportement | Examiner la configuration et l'infrastructure. |
-| Le projet définit une commande officielle | L'utiliser au lieu de construire une variante manuelle. |
-| Aucune commande documentée n'existe | Inspecter et demander ; ne pas en inventer. |
-| Les contrôles ciblés passent | Élargir uniquement si le risque le justifie. |
+| Situation                                               | Action                                                                       |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Un test directement lié existe                          | L'exécuter en premier.                                                       |
+| Aucun test exact n'existe                               | Chercher la couverture la plus proche par module, interface ou comportement. |
+| Le changement traverse plusieurs couches                | Vérifier d'abord le flux ciblé, puis chaque contrat concerné.                |
+| Le changement concerne une logique isolée               | Exécuter les contrôles unitaires disponibles.                                |
+| Le changement concerne une interface ou une intégration | Exécuter le niveau de test configuré pour cette surface.                     |
+| Un contrôle échoue pendant une assertion                | Examiner le produit, le contrat et l'attente avant de le classer.            |
+| Un contrôle échoue avant l'exécution du comportement    | Examiner la configuration et l'infrastructure.                               |
+| Le projet définit une commande officielle               | L'utiliser au lieu de construire une variante manuelle.                      |
+| Aucune commande documentée n'existe                     | Inspecter et demander ; ne pas en inventer.                                  |
+| Les contrôles ciblés passent                            | Élargir uniquement si le risque le justifie.                                 |
 
 Étapes d'exécution
 

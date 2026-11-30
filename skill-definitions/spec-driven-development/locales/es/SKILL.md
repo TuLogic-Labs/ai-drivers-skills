@@ -59,17 +59,17 @@ Si `docs/constitution.md` ya existe, léela antes de proponer o ejecutar cualqui
 
 ## Decision Gates
 
-| Situación | Acción |
-|---|---|
-| Duda que afecta el comportamiento del producto | Detener, registrar en «Dudas abiertas», preguntar |
-| RF ambiguo, contradictorio o no verificable | Aclarar antes de aprobar la spec |
-| Requisito nuevo o cambiante durante plan, implementación o validación | Volver a Spec → Clarificación → Plan → Tareas → implementación |
- | Demasiadas tareas o alcance difuso | Proponer dividir la spec o reducir el alcance antes de continuar. |
-| Usuario aprueba un lote | Registrar y ejecutar solo el rango autorizado |
-| Tarea sin comportamiento observable | `RED: N/A` justificado + verificación proporcional |
-| Migración transitoria | Declararla en el plan y asignar su eliminación |
-| Fallo o bloqueo de infraestructura | Reportar aparte; no aprobar ni marcar RF como cubierto |
-| Contradicción entre código, plan y spec | Prevalece la spec |
+| Situación                                                             | Acción                                                            |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Duda que afecta el comportamiento del producto                        | Detener, registrar en «Dudas abiertas», preguntar                 |
+| RF ambiguo, contradictorio o no verificable                           | Aclarar antes de aprobar la spec                                  |
+| Requisito nuevo o cambiante durante plan, implementación o validación | Volver a Spec → Clarificación → Plan → Tareas → implementación    |
+| Demasiadas tareas o alcance difuso                                    | Proponer dividir la spec o reducir el alcance antes de continuar. |
+| Usuario aprueba un lote                                               | Registrar y ejecutar solo el rango autorizado                     |
+| Tarea sin comportamiento observable                                   | `RED: N/A` justificado + verificación proporcional                |
+| Migración transitoria                                                 | Declararla en el plan y asignar su eliminación                    |
+| Fallo o bloqueo de infraestructura                                    | Reportar aparte; no aprobar ni marcar RF como cubierto            |
+| Contradicción entre código, plan y spec                               | Prevalece la spec                                                 |
 
 ## Execution Steps
 

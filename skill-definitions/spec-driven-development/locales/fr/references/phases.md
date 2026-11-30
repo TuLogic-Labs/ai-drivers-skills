@@ -114,7 +114,7 @@ Utilisez le format et les règles `../assets/tasks-template.md` :
 
 ```md
 - [ ] **T1. <Description>.** RF-x, RF-y
-    - Terminé lorsque : <vérification vérifiable>.
+  - Terminé lorsque : <vérification vérifiable>.
 ```
 
 Règles
@@ -127,8 +127,8 @@ Règles
 - Une tâche représente une unité de travail concrète.
 - Éviter les tâches génériques telles que "mise en œuvre du moteur" ou "faire frontend".
 - Par défaut, si plus de **10 tâches apparaissent**, propose de diviser les spécifications avant de procéder. Une exception
-homogénéité ne peut dépasser cette limite que si chaque tâche reste concrète, traçable et vérifiable.
-Il ne combine pas des niveaux d'analyse ou des domaines non liés dans la même spécification.
+  homogénéité ne peut dépasser cette limite que si chaque tâche reste concrète, traçable et vérifiable.
+  Il ne combine pas des niveaux d'analyse ou des domaines non liés dans la même spécification.
 
 Avant le début de la mise en œuvre, attendez-vous à l'approbation explicite de `tasks.md`. L'utilisateur ne peut autoriser un lot de tâches que s'il identifie les tâches ou la plage; enregistre cette autorisation et n'exécute pas de tâches en dehors de celle-ci.
 
@@ -309,7 +309,7 @@ Procédure
 7. Demande l'approbation explicite du plan actualisé.
 8. Mettre à jour `tasks.md`.
 9. Il demande l ' approbation expresse des tâches actualisées.
-La mise en œuvre se poursuit dès la première tâche touchée.
+   La mise en œuvre se poursuit dès la première tâche touchée.
 
 Ne pas adapter rétroactivement la documentation pour justifier le code déjà mis en œuvre.
 
@@ -334,6 +334,7 @@ Constitución
 Les règles de haut niveau ont priorité sur les règles de bas niveau :
 
 La Constitution** définit les règles générales du projet.
+
 - **Spec** définit le comportement attendu.
 - **Le plan** définit la manière dont il sera mis en œuvre.
 - **Le plan est divisé en unités exécutables.
