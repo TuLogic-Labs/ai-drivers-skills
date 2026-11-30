@@ -13,7 +13,7 @@ async function filesIn(directory, skipLocales = false) {
     if (skipLocales && entry.name === 'locales') continue;
 
     const path = join(directory, entry.name);
-    if (entry.isDirectory()) files.push(...await filesIn(path, skipLocales));
+    if (entry.isDirectory()) files.push(...(await filesIn(path, skipLocales)));
     else if (extname(entry.name).toLowerCase() === '.md') files.push(path);
   }
 

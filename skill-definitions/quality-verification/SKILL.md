@@ -24,12 +24,12 @@ Do not use it to implement functionalities or to refactor code without verificat
 - Prioritizes focused checks and progressively expand them only if the risk justifies it.
 - Do not substitute the official environment, tools or services for undocumented alternatives.
 - Do not modify the product to satisfy an expectation that contracts the contract; determine if it fails
-product, test or environment.
+  product, test or environment.
 - Do not eliminate, ignore, marques as omitted or debilite assertions to achieve a green result.
 - If a verification depends on services, permits, network or infrastructure not available, register it as
-blocked and not overwhelmed.
+  blocked and not overwhelmed.
 - Run the formtter, flashlight and static analysis set when the change requires them. If not
-exist, register `N/A`.
+  exist, register `N/A`.
 - Keeps executed commands, relevant results and enough evidence to play them.
 
 ## Classification of results
@@ -44,18 +44,18 @@ An infrastructure block does not demonstrate that the product is broken or that 
 
 ## Decision criteria
 
-| Situation | Action |
-|---|---|
-| A directly related test exists | Run it first. |
-| No exact test exists | Find the closest coverage by module, interface, or behavior. |
-| The change crosses several layers | Verify the focused flow first, then each affected contract. |
-| The change affects isolated logic | Run the available unit checks. |
-| The change affects an interface or integration | Run the test level configured for that surface. |
-| A control fails during an assertion | Investigate product, contract, and expectation before classifying it. |
-| A control fails before behavior runs | Investigate configuration and infrastructure. |
-| The project defines an official command | Use it instead of constructing a manual variant. |
-| No documented command exists | Inspect and ask; do not invent one. |
-| Focused controls pass | Expand only when the risk requires it. |
+| Situation                                      | Action                                                                |
+| ---------------------------------------------- | --------------------------------------------------------------------- |
+| A directly related test exists                 | Run it first.                                                         |
+| No exact test exists                           | Find the closest coverage by module, interface, or behavior.          |
+| The change crosses several layers              | Verify the focused flow first, then each affected contract.           |
+| The change affects isolated logic              | Run the available unit checks.                                        |
+| The change affects an interface or integration | Run the test level configured for that surface.                       |
+| A control fails during an assertion            | Investigate product, contract, and expectation before classifying it. |
+| A control fails before behavior runs           | Investigate configuration and infrastructure.                         |
+| The project defines an official command        | Use it instead of constructing a manual variant.                      |
+| No documented command exists                   | Inspect and ask; do not invent one.                                   |
+| Focused controls pass                          | Expand only when the risk requires it.                                |
 
 ## Execution steps
 

@@ -11,7 +11,7 @@ Optional constitution
 If there is no `docs/constitution.md`, the flow start should not be automatically blocked. Question if the user wants to prepare a draft:
 
 - With an affirmative response, it inspects the repository, presents the draft and expects approval before creating the Constitution.
-- With a negative response, it records the Constitution as `omitida` and continues with the Spec.
+- With a negative response, it records the Constitution as `omitted` and continues with the Spec.
 - If it exists, read it and respect it; if it contradicts the repository or context, stop and ask.
 
 The absence of the Constitution does not eliminate the mandatory approvals of the Spec, the plan, tasks or subsequent phases.
@@ -49,9 +49,9 @@ Before creating the plan, check the spec looking for:
 The doubts must be recorded in `spec.md`:
 
 ```md
-## Dudas abiertas
+## Open questions
 
-- [NECESITA ACLARACIÓN] <duda>
+- [NEEDS CLARIFICATION] <question>
 ```
 
 Don't invent an answer to unlock implementation. If a decision affects the expected behavior of the product, stop and ask the user.
@@ -59,7 +59,7 @@ Don't invent an answer to unlock implementation. If a decision affects the expec
 Once a doubt has been resolved:
 
 1. Update the spec.
-2. Remove the `[NECESITA ACLARACIÓN]` brand.
+2. Remove the `[NEEDS CLARIFICATION]` marker.
 3. Recheck the consistency of the spec.
 4. Expects explicit approval before creating the plan.
 
@@ -67,7 +67,7 @@ Once a doubt has been resolved:
 
 ## Plan (`plan.md`)
 
-The plan describes **COMO** the approved spec will be implemented. Do not add new requirements during planning. If you find that a product requirement or decision is missing, return to the Spec or Clarification phase.
+The plan describes **HOW** the approved spec will be implemented. Do not add new requirements during planning. If you find that a product requirement or decision is missing, return to the Spec or Clarification phase.
 
 ### The plan should include
 
@@ -129,8 +129,8 @@ The tasks must be derived exclusively from the approved plan. Do not introduce r
 Use the `../assets/tasks-template.md` format and rules:
 
 ```md
-- [ ] **T1. <Descripción>.** RF-x, RF-y
-    - Hecho cuando: <comprobación verificable>.
+- [ ] **T1. <Description>.** RF-x, RF-y
+  - Done when: <verifiable check>.
 ```
 
 ## Rules
@@ -143,8 +143,8 @@ Use the `../assets/tasks-template.md` format and rules:
 - A task represents a concrete unit of work.
 - Avoid generic tasks such as "implementing backend" or "doing frontend".
 - By default, if more than **10 tasks appear**, propose to divide the spec before proceeding. An exception
-homogeneous can exceed that limit only if each task remains concrete, traceable and verifiable.
-It does not combine levels of analysis or unrelated areas in the same spec.
+  homogeneous can exceed that limit only if each task remains concrete, traceable and verifiable.
+  It does not combine levels of analysis or unrelated areas in the same spec.
 
 Before the implementation begins, expect explicit approval of `tasks.md`. The user can authorize a task lot only if he identifies the tasks or the range; registers that authorization and does not perform tasks outside it.
 
@@ -255,7 +255,7 @@ plan.md
    ↓
 tasks.md
    ↓
-implementación
+implementation
    ↓
 tests
 ```
@@ -287,7 +287,7 @@ Do not declare the spec as implemented while:
 
 When all validation is satisfactory:
 
-1. Updates the status of `spec.md` to `implementada`.
+1. Update the status of `spec.md` to `implemented`.
 2. Please inform the user of the validation result.
 
 ---
@@ -299,19 +299,19 @@ If during planning, implementation or validation a new requirement appears or ch
 The change must follow this order:
 
 ```text
-Cambio solicitado
+Change requested
         ↓
      spec.md
         ↓
-  Clarificación
+  Clarification
         ↓
      plan.md
         ↓
     tasks.md
         ↓
- implementación
+ implementation
         ↓
-   validación
+   validation
 ```
 
 Procedure
@@ -336,23 +336,24 @@ Do not retroactively adapt the documentation to justify code already implemented
 The chain of authority of the process is:
 
 ```text
-Constitución
+Constitution
      ↓
    Spec
      ↓
    Plan
      ↓
-  Tareas
+   Tasks
      ↓
-  Código
+   Code
 ```
 
 Top-level rules have priority over lower-level rules:
 
 The **Constitution** defines the general rules of the project.
+
 - **Spec** defines the expected behavior.
 - **Plan** defines how it will be implemented.
-- **Treas** divide the plan into executable units.
+- **Tasks** divide the plan into executable units.
 - The **Code** implements previous decisions.
 
-The code should never become the source of truth of a requirement. **The spec sends on implementation.**
+The code should never become the source of truth for a requirement. **The spec is authoritative over the implementation.**

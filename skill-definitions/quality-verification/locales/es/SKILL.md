@@ -44,18 +44,18 @@ Un bloqueo de infraestructura no demuestra que el producto esté roto ni que el 
 
 ## Criterios de decisión
 
-| Situación | Acción |
-|---|---|
-| Existe una prueba directamente relacionada | Ejecútala primero. |
-| No existe una prueba exacta | Busca la cobertura más cercana por módulo, interfaz o comportamiento. |
-| El cambio cruza varias capas | Verifica primero el flujo enfocado y luego cada contrato afectado. |
-| El cambio afecta solo lógica aislada | Ejecuta los controles unitarios disponibles. |
-| El cambio afecta una interfaz o integración | Ejecuta el nivel de prueba que el proyecto configure para esa superficie. |
-| El control falla durante una aserción | Investiga producto, contrato y expectativa antes de clasificarlo. |
-| El control falla antes de ejecutar el comportamiento | Investiga configuración e infraestructura. |
-| El proyecto define un comando oficial | Utilízalo en lugar de construir una variante manual. |
-| No existe un comando documentado | Inspecciona y pregunta; no lo inventes. |
-| Los controles enfocados pasan | Amplía solo cuando el riesgo lo requiera. |
+| Situación                                            | Acción                                                                    |
+| ---------------------------------------------------- | ------------------------------------------------------------------------- |
+| Existe una prueba directamente relacionada           | Ejecútala primero.                                                        |
+| No existe una prueba exacta                          | Busca la cobertura más cercana por módulo, interfaz o comportamiento.     |
+| El cambio cruza varias capas                         | Verifica primero el flujo enfocado y luego cada contrato afectado.        |
+| El cambio afecta solo lógica aislada                 | Ejecuta los controles unitarios disponibles.                              |
+| El cambio afecta una interfaz o integración          | Ejecuta el nivel de prueba que el proyecto configure para esa superficie. |
+| El control falla durante una aserción                | Investiga producto, contrato y expectativa antes de clasificarlo.         |
+| El control falla antes de ejecutar el comportamiento | Investiga configuración e infraestructura.                                |
+| El proyecto define un comando oficial                | Utilízalo en lugar de construir una variante manual.                      |
+| No existe un comando documentado                     | Inspecciona y pregunta; no lo inventes.                                   |
+| Los controles enfocados pasan                        | Amplía solo cuando el riesgo lo requiera.                                 |
 
 ## Pasos de ejecución
 

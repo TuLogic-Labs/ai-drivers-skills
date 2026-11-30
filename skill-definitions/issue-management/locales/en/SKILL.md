@@ -1,6 +1,6 @@
 ---
 name: issue-management
-description: "Crear o modificar elementos de seguimiento usando la herramienta oficial configurada por el proyecto."
+description: "Create or modify tracking items using the official tool configured by the project."
 metadata:
   author: "Felipe Viñoles"
 ---

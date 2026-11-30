@@ -18,9 +18,7 @@ export interface InstallOptions {
 
 export async function install(options: InstallOptions): Promise<SkillName[]> {
   const language = options.language ? normalizeLanguage(options.language) : undefined;
-  const selected = options.all
-    ? [...skillNames]
-    : options.skills.filter(isSkillName);
+  const selected = options.all ? [...skillNames] : options.skills.filter(isSkillName);
 
   if (selected.length === 0) {
     throw new Error('No valid skills selected. Use --all or provide catalog skill names.');
@@ -49,7 +47,9 @@ export async function install(options: InstallOptions): Promise<SkillName[]> {
 function normalizeLanguage(value: string): string {
   const language = value.trim();
   if (!/^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(language)) {
-    throw new Error(`Invalid language: "${value}". Use a BCP 47 code such as en, es, fr, or pt-BR.`);
+    throw new Error(
+      `Invalid language: "${value}". Use a BCP 47 code such as en, es, fr, or pt-BR.`,
+    );
   }
 
   return language
@@ -62,14 +62,19 @@ function normalizeLanguage(value: string): string {
     .join('-');
 }
 
-function addLanguage(context: string | undefined, language: string | undefined): string | undefined {
+function addLanguage(
+  context: string | undefined,
+  language: string | undefined,
+): string | undefined {
   if (!language) return context;
 
-  const instruction = {
-    en: 'Respond in English unless the user requests another language.',
-    es: 'Responde en español salvo que el usuario solicite otro idioma.',
-    fr: "Réponds en français sauf si l'utilisateur demande une autre langue.",
-  }[language.split('-')[0]] ?? `Use ${language} as the preferred language for generated responses, specifications, and documentation.`;
+  const instruction =
+    {
+      en: 'Respond in English unless the user requests another language.',
+      es: 'Responde en español salvo que el usuario solicite otro idioma.',
+      fr: "Réponds en français sauf si l'utilisateur demande une autre langue.",
+    }[language.split('-')[0]] ??
+    `Use ${language} as the preferred language for generated responses, specifications, and documentation.`;
   const languageContext = [
     '## Working language',
     '',

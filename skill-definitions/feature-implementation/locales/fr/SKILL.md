@@ -22,43 +22,43 @@ l'analyse technique de COMMENT le faire.
 Règles obligatoires
 
 - Inspecte le dépôt, le contexte, les contrats, les tests et les modèles existants
-à éditer. Distinguer le comportement actuel, la portée demandée et la direction future.
+  à éditer. Distinguer le comportement actuel, la portée demandée et la direction future.
 - N'implémenter que le comportement défini par la question, la spécification ou l'application approuvée. Décisions
-de produits manquants; ils ne sont pas inventés.
+  de produits manquants; ils ne sont pas inventés.
 - Réutilise abstractions, modules, composants, services, persistance, intégrations et tests
-existant. N'introduisez pas d'architecture parallèle sans décision explicite.
+  existant. N'introduisez pas d'architecture parallèle sans décision explicite.
 - Définit les invariants et les règles de domaine qui existent réellement avant de modifier l'état ou son
-les surfaces. Les protéger dans la couche appropriée conformément aux contrats de projet.
+  les surfaces. Les protéger dans la couche appropriée conformément aux contrats de projet.
 - Identifier les opérations simultanées, répétables, externes ou asynchrones lorsque le changement les inclut.
-Utiliser les garanties qui existent déjà dans le projet et documenter la décision; ne pas imposer une technologie.
+  Utiliser les garanties qui existent déjà dans le projet et documenter la décision; ne pas imposer une technologie.
 - Garder séparément les responsabilités de la lecture, de l'écriture, du transport, de la présentation et des effets
-lorsque la conception existante les distingue. N'introduisez pas de motifs par nom.
+  lorsque la conception existante les distingue. N'introduisez pas de motifs par nom.
 - Lorsque le projet est internationalisé, il utilise son mécanisme et n'ajoute pas de textes codés en dur.
 - Conserver l'autorisation, l'isolement, la validation, l'observation et la sécurité requises par les contrats
-existant. Ne pas assumer la multiténacité, les rôles, les canaux ou les limites de sécurité qui ne sont pas documentés.
+  existant. Ne pas assumer la multiténacité, les rôles, les canaux ou les limites de sécurité qui ne sont pas documentés.
 - Si une partie du changement nécessite un outil ou une intégration que le contexte ne définit pas, stop et
-demander ou enregistrer la décision pendante.
+  demander ou enregistrer la décision pendante.
 - Pour les changements de code, exécutez l'analyse statique configurée par le projet. Si ça n'existe pas,
-enregistrer `N/A`; ne pas inventer de commandes ou faire des erreurs avec des exceptions arbitraires.
+  enregistrer `N/A`; ne pas inventer de commandes ou faire des erreurs avec des exceptions arbitraires.
 - Ajouter ou mettre à jour des preuves proportionnelles au comportement final et à la documentation lorsque le processus ou
-La spécification l'exige.
+  La spécification l'exige.
 - Ne pas corriger les problèmes adjacents à moins qu'ils bloquent la portée directement. Enregistrez la dette
-la portée au lieu d'introduire la portée fluctuante.
+  la portée au lieu d'introduire la portée fluctuante.
 
 ## Critères de décision
 
-| Situation | Action |
-|---|---|
-| Une spec active existe | Suivre ses phases, approbations, exigences et tâches ; cette skill fournit uniquement l'analyse technique. |
-| Un contrat ou une décision produit manque | Signaler l'incertitude et demander une décision avant l'implémentation. |
-| Un modèle équivalent existe | Le réutiliser et conserver ses conventions. |
-| Aucun modèle équivalent n'existe | Proposer l'option minimale compatible avec le contexte et attendre la décision nécessaire. |
-| Le changement traverse plusieurs couches | Définir le flux complet, les limites et les tests avant de modifier. |
-| Le changement peut être répété ou exécuté en parallèle | Décrire la protection de cohérence et d'idempotence supportée par le projet. |
-| Le changement requiert des effets externes | Respecter les mécanismes de livraison, de reprise et d'observabilité configurés par le projet. |
-| Seule la présentation ou la lecture change | Ne pas ajouter de persistance, d'effets ou d'infrastructure inutile. |
-| Un outil ou une commande n'est pas documenté | Ne pas l'exécuter : inspecter, demander ou marquer le contrôle comme bloqué. |
-| Un problème adjacent existe | Le documenter et le laisser hors périmètre sauf s'il bloque le périmètre approuvé. |
+| Situation                                              | Action                                                                                                     |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Une spec active existe                                 | Suivre ses phases, approbations, exigences et tâches ; cette skill fournit uniquement l'analyse technique. |
+| Un contrat ou une décision produit manque              | Signaler l'incertitude et demander une décision avant l'implémentation.                                    |
+| Un modèle équivalent existe                            | Le réutiliser et conserver ses conventions.                                                                |
+| Aucun modèle équivalent n'existe                       | Proposer l'option minimale compatible avec le contexte et attendre la décision nécessaire.                 |
+| Le changement traverse plusieurs couches               | Définir le flux complet, les limites et les tests avant de modifier.                                       |
+| Le changement peut être répété ou exécuté en parallèle | Décrire la protection de cohérence et d'idempotence supportée par le projet.                               |
+| Le changement requiert des effets externes             | Respecter les mécanismes de livraison, de reprise et d'observabilité configurés par le projet.             |
+| Seule la présentation ou la lecture change             | Ne pas ajouter de persistance, d'effets ou d'infrastructure inutile.                                       |
+| Un outil ou une commande n'est pas documenté           | Ne pas l'exécuter : inspecter, demander ou marquer le contrôle comme bloqué.                               |
+| Un problème adjacent existe                            | Le documenter et le laisser hors périmètre sauf s'il bloque le périmètre approuvé.                         |
 
 Étapes d'exécution
 
@@ -75,10 +75,10 @@ Contrat de sortie
 
 Fournir un résumé structuré avec :
 
-# # Implémenté
+# Implémentation
 
 - comportement mis en œuvre;
-Règles et invariants protégés;
+  Règles et invariants protégés;
 - les principaux fichiers modifiés.
 
 Conception et contrats

@@ -1,6 +1,6 @@
 ---
 name: git-workflow
-description: "Crear cambios versionados y colaboraciones remotas de forma segura y trazable según las reglas del proyecto."
+description: "Créer des changements versionnés et des collaborations distantes de manière sûre et traçable selon les règles du projet."
 metadata:
   author: "Felipe Viñoles"
 ---
@@ -16,7 +16,7 @@ Permis
 
 - Vous pouvez inspecter l'état, le diff, l'historique et la configuration locale.
 - Création de commits, changement de branches, changement de plan, poussée, ouverture de révisions ou intégration de changements
-exige l'autorisation explicite correspondante de l'utilisateur.
+  exige l'autorisation explicite correspondante de l'utilisateur.
 - Ne pas pousser ou ouvrir un examen comme conséquence implicite de la création d'un commit.
 
 Procédure
@@ -39,7 +39,7 @@ Achèvement. S'il n'y a pas de convention, demandez avant d'en inventer une.
 Règles de sécurité
 
 - N'utilisez pas réinitialisation, commande destructrice, nettoyage ou écrasement étendu pour exclure le travail sans
-autorisation explicite.
+  autorisation explicite.
 - Ne pas inclure les secrets, les artefacts générés ou les fichiers hors de portée.
 - Ne pas intégrer ou fermer un examen sans autorisation.
 - Si une règle de branche, fusion ou révision n'est pas documentée, arrêtez et demandez.
@@ -51,7 +51,7 @@ Résumés:
 
 - branche affectée et à distance;
 - les dossiers inclus;
-contrôles et résultats exécutés;
+  contrôles et résultats exécutés;
 - s'engager ou examiner créé, si autorisé;
 - risques, conflits et travail exceptionnel.
 

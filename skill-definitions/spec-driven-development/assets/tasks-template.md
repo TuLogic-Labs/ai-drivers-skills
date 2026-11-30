@@ -2,7 +2,7 @@
 
 ```md
 - [ ] **T1. <Description>.** RF-x, RF-y
-    - Done when: <verifiable check>.
+  - Done when: <verifiable check>.
 ```
 
 ## Rules

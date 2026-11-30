@@ -2,7 +2,7 @@
 
 ```md
 - [ ] **T1. <Description>.** RF-x, RF-y
-    - Terminé lorsque : <vérification vérifiable>.
+  - Terminé lorsque : <vérification vérifiable>.
 ```
 
 ## Règles
