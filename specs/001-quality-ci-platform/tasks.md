@@ -15,7 +15,8 @@
 - [x] **T5. Apply and verify protected-branch settings.** RF-9, RF-10
   - Done when: `main` requires pull requests, one approval and all mandatory CI checks, does not allow direct pushes or bypass by administrators, and the applied settings are verified.
   - Evidence: GitHub branch protection for `TuLogic-Labs/ai-drivers-skills:main` now requires the `Quality checks` status, one approval, up-to-date branches and stale-review dismissal; administrator enforcement is enabled and force pushes/deletions are disabled. Verified through the GitHub REST API.
-- [ ] **T6. Write final quality and CI documentation.** RF-11
+- [x] **T6. Write final quality and CI documentation.** RF-11
   - Done when: `docs/architecture/platform/quality-and-ci.md` describes actual commands, local hooks, GitHub Actions, branch rules and limits with repository evidence.
+  - Evidence: Documentation added at the planned route and checked against the manifest, quality configuration, hook, workflow and applied branch settings. `npm run format:check`, `npm run lint`, `npm run check`, `npm run build` and `npm test` passed.
 - [ ] **T7. Run final traceability and validation.** RF-1–RF-11, NFR-1–NFR-5
   - Done when: all official checks and new quality checks have recorded results, each RF is classified covered/not covered/blocked, and spec/plan/tasks/code/documentation are coherent.
