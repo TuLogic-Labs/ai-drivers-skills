@@ -92,6 +92,77 @@ npx --no-install ai-drivers install code-explanation --language en
 La instalación debe crear `.agents/skills/code-explanation/SKILL.md` sin copiar
 un directorio `locales/` al consumidor.
 
+## Releases automatizados
+
+Los merges normales a `main` ejecutan el workflow de calidad, pero no publican
+en npm. La publicación se inicia únicamente cuando se publica una GitHub
+Release cuyo tag coincide con la versión del paquete.
+
+### Crear una release
+
+1. Incrementar `version` en `package.json` mediante un cambio revisado. No
+   reutilizar una versión ya publicada.
+2. Ejecutar los controles locales y mergear el cambio a `main`:
+
+   ```bash
+   make ci
+   ```
+
+3. Crear y publicar una GitHub Release con un tag `vX.Y.Z` que apunte al commit
+   de `main`:
+
+   ```bash
+   gh release create v0.1.1 \
+     --target main \
+     --title v0.1.1 \
+     --generate-notes
+   ```
+
+El workflow `.github/workflows/release.yml` se activa con `release.published`.
+Hace checkout del tag, comprueba que `vX.Y.Z` coincide con
+`package.json.version`, ejecuta `npm ci`, `make ci` y `npm pack --dry-run`, y
+solo entonces publica.
+
+### Trusted Publishing/OIDC
+
+La relación de confianza se configura una vez en npm con una cuenta autorizada
+sobre el scope:
+
+```bash
+npm trust github @vinoles/ai-drivers-skills \
+  --file release.yml \
+  --repository TuLogic-Labs/ai-drivers-skills \
+  --allow-publish \
+  --yes
+```
+
+La configuración debe referirse exactamente a `release.yml` y al repositorio
+`TuLogic-Labs/ai-drivers-skills`. El job de publicación usa `id-token: write` y
+`npm publish --access public --provenance`; no requiere un token npm persistente
+en GitHub Secrets. Trusted Publishing requiere npm 11.15.0 o posterior.
+
+### Verificación del release
+
+Después de publicar, el workflow consulta durante una ventana acotada:
+
+- la versión exacta `@vinoles/ai-drivers-skills@X.Y.Z`;
+- el tag `latest` apuntando a `X.Y.Z`;
+- la instalación en un consumidor temporal;
+- `ai-drivers list` y una instalación de skill sin `locales/`.
+
+npm puede aceptar el publish antes de servirlo en el registry mientras procesa
+el paquete. El workflow espera con reintentos limitados y falla si la versión
+no aparece dentro de la ventana definida.
+
+### Rollback
+
+Las versiones publicadas no se sobrescriben. Si un release tiene un problema:
+
+1. detener o corregir la GitHub Release si todavía no se publicó;
+2. corregir el código en un nuevo cambio revisado;
+3. incrementar la versión;
+4. crear una nueva GitHub Release y verificar el nuevo paquete.
+
 ## Límites y bloqueos
 
 - Cambiar la visibilidad de GitHub y publicar en npm son efectos externos; no se
@@ -103,3 +174,5 @@ un directorio `locales/` al consumidor.
   con tokens o datos sensibles.
 - `npm publish --dry-run --access public` permite revisar el paquete sin
   publicarlo.
+- El workflow no publica en merges normales ni genera versiones
+  automáticamente.
