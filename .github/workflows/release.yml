@@ -1,0 +1,134 @@
+name: Release
+
+on:
+  release:
+    types:
+      - published
+
+concurrency:
+  group: npm-release-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  quality:
+    name: Release quality
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Use supported npm for trusted publishing
+        run: npm install --global npm@^11.15.0
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate release version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          case "$RELEASE_TAG" in
+            v[0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "Invalid release tag: $RELEASE_TAG" >&2; exit 1 ;;
+          esac
+
+          package_version=$(node -p "require('./package.json').version")
+          expected_tag="v${package_version}"
+          if [ "$RELEASE_TAG" != "$expected_tag" ]; then
+            echo "Release tag $RELEASE_TAG does not match package version $package_version" >&2
+            exit 1
+          fi
+
+      - name: Run repository quality controls
+        run: make ci
+
+      - name: Preview package contents
+        run: npm pack --dry-run
+
+  publish:
+    name: Publish package
+    needs: quality
+    runs-on: ubuntu-latest
+    env:
+      PACKAGE_NAME: '@vinoles/ai-drivers-skills'
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Use supported npm for trusted publishing
+        run: npm install --global npm@^11.15.0
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Publish package
+        run: npm publish --access public --provenance
+
+      - name: Verify registry availability
+        env:
+          NPM_VERIFY_ATTEMPTS: 30
+          NPM_VERIFY_INTERVAL_SECONDS: 10
+        run: |
+          package_version="${RELEASE_TAG#v}"
+          verified=false
+
+          for attempt in $(seq 1 "$NPM_VERIFY_ATTEMPTS"); do
+            published_version=$(npm view "$PACKAGE_NAME@$package_version" version --registry=https://registry.npmjs.org/ 2>/dev/null || true)
+            latest_version=$(npm view "$PACKAGE_NAME" dist-tags.latest --registry=https://registry.npmjs.org/ 2>/dev/null || true)
+
+            if [ "$published_version" = "$package_version" ] && [ "$latest_version" = "$package_version" ]; then
+              verified=true
+              break
+            fi
+
+            if [ "$attempt" -lt "$NPM_VERIFY_ATTEMPTS" ]; then
+              sleep "$NPM_VERIFY_INTERVAL_SECONDS"
+            fi
+          done
+
+          if [ "$verified" != true ]; then
+            echo "npm did not expose $PACKAGE_NAME@$package_version within the verification window" >&2
+            exit 1
+          fi
+
+      - name: Verify consumer installation
+        run: |
+          package_version="${RELEASE_TAG#v}"
+          consumer_dir=$(mktemp -d)
+          trap 'rm -rf "$consumer_dir"' EXIT
+
+          npm init --yes --prefix "$consumer_dir"
+          npm install --prefix "$consumer_dir" --save-dev "$PACKAGE_NAME@$package_version"
+          (
+            cd "$consumer_dir"
+            npx --no-install ai-drivers list
+            npx --no-install ai-drivers install code-explanation --language en
+          )
+
+          test -f "$consumer_dir/.agents/skills/code-explanation/SKILL.md"
+          test ! -d "$consumer_dir/.agents/skills/code-explanation/locales"
