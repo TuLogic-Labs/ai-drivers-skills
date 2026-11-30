@@ -75,7 +75,7 @@ Contrat de sortie
 
 Fournir un résumé structuré avec :
 
-# # Implémenté
+# Implémentation
 
 - comportement mis en œuvre;
   Règles et invariants protégés;

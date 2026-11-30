@@ -1,13 +1,13 @@
 ---
 name: spec-driven-development
-description: "Trigger: SDD, spec-driven, specs/, constitution, spec, plan o tareas en este proyecto. Flujo SDD: spec, clarificación, plan, tareas, implementación y validación."
+description: "Trigger: SDD, spec-driven, specs/, constitution, spec, plan or tasks in this project. SDD flow: spec, clarification, plan, tasks, implementation and validation."
 license: MIT
 metadata:
   author: "Felipe Viñoles"
   version: "1.0"
 ---
 
-# spec-driven-development — Flujo SDD from this project
+# spec-driven-development — SDD flow for this project
 
 Before you start, read `.agents/skills-context.md` if it exists. The flow is agnostic to the stack; the commands, canon routes and validation tools must leave the context and the current repository.
 
@@ -46,8 +46,8 @@ If `docs/constitution.md` already exists, read it before proposing or executing 
 
 ## Hard Rules
 
-1. Never phase passes without explicit approval. A lot is only valid after `tasks.md` is approved and identify your tasks or range.
-2. The spec sends: if something is not in the spec, it is not implemented.
+1. Never advance a phase without explicit approval. A batch is valid only after `tasks.md` is approved and the tasks or range are identified.
+2. The spec is authoritative: if something is not in the spec, it is not implemented.
 3. If a decision is missing to continue, stop and ask; do not invent answers.
 4. Before modifying any artifact from an issue, check the branch policy defined by the
    context and repository. Do not work directly on a protected or unauthorized branch.
@@ -57,13 +57,11 @@ If `docs/constitution.md` already exists, read it before proposing or executing 
    route, verifiable sources and scope; tasks include a documentary unit with evidence.
 8. The spec describes WHAT and WHY: without stack, architecture, file names or classes.
 9. RFs use EARS (`references/ears.md`) and must be verifiable; without objective criterion it is not approved.
-10. Each task must be tackled, indicates its RF and a verifiable "fact when". If the set is too much
-    large to review it clearly, tip divide spec; do not mix unrelated areas.
+10. Each task must be actionable, identify its RF and include a verifiable "done when" condition. If the set is too large to review clearly, split the spec; do not mix unrelated areas.
 11. Implement a task every time. Apply TDD (RED → GREEN) to observable behavior; for types,
     documentation or mechanical refactors, records justified `RED: N/A` and proportional verification.
     You never invent a failed test.
-12. An infrastructure block is not a success: take it aside and never mark a test as pass if
-    He didn't run.
+12. An infrastructure block is not a success: report it separately and never mark an unexecuted test as passed.
 13. Run checks with the infrastructure and commands supported by the project.
 14. The state lives in the spec: do not save it in memory files or external storage.
 15. A transitional state requires plan, verifiable repository and a later task that eliminates it.
@@ -105,11 +103,9 @@ If `docs/constitution.md` already exists, read it before proposing or executing 
 
 Output Contract
 
-- **Stage closing:** state of spec (`borrador | aprobada | implementada`), state of constitution (`existente | aprobada | omitida`), outstanding open doubts and the question of approval.
-- **Crowse of task:** Covered RF, RED/GREEN or `RED: N/A`, commands and results, pending transitory state and updated marker.
-- ** Final value:** `RF-x → cubierto | no cubierto | bloqueado` table, final documentation with route and
-  evidence, completion criteria and problem classification (`references/phases.md`). Just then,
-  `implementada` status and summarize the user.
+- **Stage closing:** spec status (`draft | approved | implemented`), Constitution status (`existing | approved | omitted`), outstanding questions and the approval request.
+- **Task closure:** covered RF, RED/GREEN or `RED: N/A`, commands and results, pending transitional state and updated marker.
+- **Final result:** `RF-x → covered | not covered | blocked` table, final documentation route and evidence, completion criteria and problem classification (`references/phases.md`). Only then mark the spec as `implemented` and summarize the result.
 
 ## References
 

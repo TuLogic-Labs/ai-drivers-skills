@@ -11,7 +11,7 @@ Constitution facultative
 S'il n'y a pas de `docs/constitution.md`, le démarrage du flux ne devrait pas être automatiquement bloqué. Question si l'utilisateur veut préparer une ébauche:
 
 - Avec une réponse positive, il inspecte le dépôt, présente le projet et attend son approbation avant de créer la Constitution.
-- Avec une réponse négative, il enregistre la Constitution comme `omitida` et continue avec la Spec.
+- Avec une réponse négative, il enregistre la Constitution comme `omise` et continue avec la spécification.
 - Si elle existe, lisez-la et respectez-la; si elle contredit le dépôt ou le contexte, arrêtez et demandez.
 
 L'absence de la Constitution n'élimine pas les approbations obligatoires du Spec, du plan, des tâches ou des phases ultérieures.
@@ -33,7 +33,7 @@ Avant de créer le plan, vérifiez les spécifications à la recherche:
 Les doutes doivent être enregistrés dans `spec.md`:
 
 ```md
-## Dudas abiertas
+## Questions ouvertes
 
 - [NÉCESSITE UNE CLARIFICATION] <question>
 ```
@@ -63,7 +63,7 @@ Logique et fonctions
 
 Identifier la logique pertinente et séparer, le cas échéant, les fonctions d'infrastructure pure et les effets secondaires.
 
-Les valeurs variables de l'environnement, comme la date actuelle (`"hoy"`), doivent être reçues en tant que paramètres lorsqu'elles font partie de la logique qui doit être déterministe ou vérifiable.
+Les valeurs variables de l'environnement, comme la date actuelle (`"aujourd'hui"`), doivent être reçues en tant que paramètres lorsqu'elles font partie de la logique qui doit être déterministe ou vérifiable.
 
 - Oui.
 
@@ -195,7 +195,7 @@ Pendant la mise en œuvre:
 
 Avant de valider, créer ou mettre à jour la documentation définie dans le plan. Contredit ses prétentions contre
 les sources vérifiables, séparer le comportement actuel de la direction future et déclarer les limites pertinentes.
-Il ne marque la tâche documentaire qu'après vérification de l'itinéraire, des références et du contenu.
+Ne marquez la tâche documentaire qu'après vérification du chemin, des références et du contenu.
 
 Validation
 
@@ -239,7 +239,7 @@ plan.md
    ↓
 tasks.md
    ↓
-implementación
+mise en œuvre
    ↓
 tests
 ```
@@ -283,19 +283,19 @@ Si, au cours de la planification, de la mise en oeuvre ou de la validation, une 
 Le changement doit suivre cet ordre :
 
 ```text
-Cambio solicitado
+Changement demandé
         ↓
      spec.md
         ↓
-  Clarificación
+  Clarification
         ↓
      plan.md
         ↓
     tasks.md
         ↓
- implementación
+ mise en œuvre
         ↓
-   validación
+   validation
 ```
 
 Procédure
@@ -320,24 +320,24 @@ Source de vérité
 La chaîne d'autorité du processus est :
 
 ```text
-Constitución
+Constitution
      ↓
    Spec
      ↓
    Plan
      ↓
-  Tareas
+  Tâches
      ↓
-  Código
+  Code
 ```
 
 Les règles de haut niveau ont priorité sur les règles de bas niveau :
 
-La Constitution** définit les règles générales du projet.
+La **Constitution** définit les règles générales du projet.
 
 - **Spec** définit le comportement attendu.
 - **Le plan** définit la manière dont il sera mis en œuvre.
-- **Le plan est divisé en unités exécutables.
+- **Les tâches** divisent le plan en unités exécutables.
 - Le **Code** met en œuvre les décisions antérieures.
 
-Le code ne devrait jamais devenir la source de vérité d'une exigence. **La spécification envoie sur l'implémentation.**
+Le code ne devrait jamais devenir la source de vérité d'une exigence. **La spécification fait autorité sur l'implémentation.**

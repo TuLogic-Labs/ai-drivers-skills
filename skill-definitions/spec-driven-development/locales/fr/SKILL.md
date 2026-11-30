@@ -7,23 +7,23 @@ metadata:
   version: "1.0"
 ---
 
-# développement axé sur les spécifications — Flujo SDD de ce projet
+# développement axé sur les spécifications — Flux SDD de ce projet
 
 Avant de commencer, lisez `.agents/skills-context.md` si elle existe. Le flux est agnostique à la pile; les commandes, les itinéraires canon et les outils de validation doivent quitter le contexte et le dépôt actuel.
 
 Contrat d'activation
 
-Chargez cette compétence pour `docs/constitution.md`, `specs/` ou travail de spécifications, plans, tâches, implémentation ou validation. Il régit le flux de DTS de ce projet; il permet des outils compatibles avec cette chaîne d'autorité.
+Chargez cette compétence pour `docs/constitution.md`, `specs/` ou tout travail de spécification, de planification, de tâches, d'implémentation ou de validation. Elle régit le flux SDD de ce projet et autorise les outils compatibles avec cette chaîne d'autorité.
 
-# # Constitution Bootstrap
+## Initialisation facultative de la Constitution
 
 Si `docs/constitution.md` n'existe pas :
 
-1. Il explique que la Constitution est facultative et demande explicitement si l'utilisateur veut que vous prépariez un projet.
+1. Expliquez que la Constitution est facultative et demandez explicitement si l'utilisateur souhaite que vous prépariez un brouillon.
 2. S'il répond **non**, il enregistre dans la réponse de phase qui reste inconstitutionnelle et passe à Spec. Ne bloquez pas le flux ou ne croyez pas `docs/constitution.md`.
 3. Si vous répondez **oui**, lisez `.agents/skills-context.md` s'il existe et inspectez ensuite les sources les plus précieuses du dépôt : README, manifeste, build/test/lint/typecheck configuration, CI et documentation existante.
-4. Il a proposé un projet fondé uniquement sur la preuve du dépôt. Il comprend des principes vérifiables sur la portée, l'architecture, la qualité, les tests, les commandes officielles, la documentation et les limites; ne pas inventer de règles ou assumer une pile.
-5. Il montre le projet et les doutes ouverts à l'utilisateur. Vous ne croyez pas `docs/constitution.md` tant que vous n'avez pas reçu l'approbation explicite du projet.
+4. Proposez un brouillon fondé uniquement sur les preuves du dépôt. Il doit couvrir la portée, l'architecture, la qualité, les tests, les commandes officielles, la documentation et les limites vérifiables; n'inventez pas de règles et ne présumez pas de la stack.
+5. Présentez le brouillon et les questions ouvertes à l'utilisateur. Ne créez pas `docs/constitution.md` avant d'avoir reçu son approbation explicite.
 6. Après approbation, créer `docs/constitution.md` et vérifier que des commandes et des commandes définies existent réellement.
 
 Si `docs/constitution.md` existe déjà, lisez-le avant de proposer ou d'exécuter une phase. Si vous contredisez le dépôt ou le contexte, arrêtez-vous et demandez ; ne l'écrasez pas automatiquement.
@@ -31,7 +31,7 @@ Si `docs/constitution.md` existe déjà, lisez-le avant de proposer ou d'exécut
 Les règles dures
 
 1. La phase ne passe jamais sans approbation explicite. Un lot n'est valide qu'après l'approbation de `tasks.md` et l'identification de vos tâches ou de votre plage.
-2. La spécification envoie : si quelque chose n'est pas dans la spécification, elle n'est pas implémentée.
+2. La spécification fait autorité : si quelque chose n'y figure pas, cela n'est pas implémenté.
 3. S'il manque une décision de poursuivre, arrêtez et demandez; n'inventez pas de réponses.
 4. Avant de modifier un artefact à partir d'une émission, vérifiez la politique de la succursale définie par le
    contexte et dépôt. Ne travaillez pas directement sur une succursale protégée ou non autorisée.
@@ -47,7 +47,7 @@ Les règles dures
     documentation ou refacteurs mécaniques, enregistrements justifiés `RED: N/A` et vérification proportionnelle.
     Tu n'as jamais inventé un test raté.
 12. Un bloc d'infrastructure n'est pas un succès: prenez-le de côté et ne marquez jamais un test comme réussi si
-    Il ne s'est pas enfui.
+    Ne marquez jamais comme réussi un test qui n'a pas été exécuté.
 13. Exécutez des vérifications avec l'infrastructure et les commandes supportées par le projet.
 14. L'état vit dans les spécifications : ne le sauvez pas dans les fichiers mémoire ou le stockage externe.
 15. Un état de transition exige un plan, un dépôt vérifiable et une tâche ultérieure qui l ' élimine.
@@ -76,7 +76,7 @@ Les règles dures
 2. **Spec** — Projet `spec.md` avec `assets/spec-template.md`; RF dans EARS.
 3. **Clarification** — Examiner les ambiguïtés, les cas de limites et les contradictions; enregistrer les doutes et attendre l'approbation (`references/phases.md`).
 4. **Plan** — `plan.md`: fichiers, logique, algorithmes, interfaces, décisions techniques et stratégie de test; chaque section indique son RF-x. Pas de nouvelles exigences : si l'une d'elles manque, retournez à Spec.
-5. **Treas** — `tasks.md` avec `assets/tasks-template.md`, dérivé uniquement du plan approuvé. Attendez-vous à l'approbation.
+5. **Tâches** — `tasks.md` avec `assets/tasks-template.md`, dérivé uniquement du plan approuvé. Attendez l'approbation.
 6. **Mise en œuvre** — Par tâche: RF → RED ou `RED: N/A` → Changement minimal → Vérification GREEN ou proportionnelle → marque sur `tasks.md`. S'attendre à une approbation, sauf pour les lots autorisés. Pour les capacités du module, appliquer `feature-implementation` si installé.
 7. ** Document final** — Créer ou mettre à jour le document défini: itinéraire, sources, comportement actuel,
    les limites et l'orientation future lors de l'application. Marquez votre tâche seulement avec des preuves proportionnelles.

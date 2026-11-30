@@ -1,6 +1,6 @@
 ---
 name: git-workflow
-description: "Crear cambios versionados y colaboraciones remotas de forma segura y trazable según las reglas del proyecto."
+description: "Create versioned changes and remote collaborations safely and traceably according to project rules."
 metadata:
   author: "Felipe Viñoles"
 ---
