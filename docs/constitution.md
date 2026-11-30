@@ -18,10 +18,12 @@ context.
 ## 3. Quality controls
 
 - `npm run check` is the official typecheck and skill-genericity audit.
+- `npm run format:check` is the official formatting check.
+- `npm run lint` is the official ESLint check.
 - `npm test` is the official build and installer test command.
 - `npm run build` emits the generated `dist/` output.
-- No lint or formatter is configured; verification must not claim those controls
-  were run.
+- `make ci` runs the complete local CI sequence: formatting, lint, check, build
+  and test.
 
 ## 4. Documentation and consistency
 

@@ -11,4 +11,4 @@
 - When working as a consumer of this package, read `.agents/skills-context.md` after these repository instructions, then load the relevant `.agents/skills/<skill-name>/SKILL.md` according to its activation contract. The installed skills provide generic workflows; this repository's instructions and context provide the project facts.
 - The current catalog is installable individually or with `--all`: `git-workflow`, `issue-management`, `code-explanation`, `feature-implementation`, `spec-driven-development`, and `quality-verification`.
 - Keep the catalog, README examples, CLI help text, and installer test synchronized when renaming or adding skills.
-- There is no configured lint or formatter script; use the package scripts above as the repository's executable checks.
+- The configured quality controls are `npm run format:check`, `npm run lint`, `npm run check`, `npm run build` and `npm test`; `make ci` runs the complete local CI sequence.

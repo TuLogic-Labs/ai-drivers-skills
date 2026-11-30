@@ -11,13 +11,18 @@
 ## Commands
 
 - Install dependencies: `npm install`
+- Format authored files: `npm run format`
+- Check formatting: `npm run format:check`
+- Lint: `npm run lint`
 - Typecheck and audit skills: `npm run check`
 - Build TypeScript to `dist/`: `npm run build`
 - Run the installer test: `npm test`
+- Run all CI controls locally: `make ci`
 - Create a package archive: `npm pack --pack-destination /tmp`
 
-There is no configured lint or formatter script. `npm run check` is the official
-static check and also runs `scripts/audit-skill-genericity.mjs`.
+`npm run check` is the official typecheck and skill-genericity audit.
+`Makefile` provides the command interface and `make ci` runs formatting, lint,
+check, build and test in the same order as the GitHub Actions workflow.
 
 ## Repository structure
 

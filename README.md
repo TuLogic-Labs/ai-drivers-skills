@@ -19,29 +19,22 @@ Reusable, stack-agnostic development skills for coding agents and compatible too
 
 ## Obtain the package
 
-The package is currently tested from a local checkout or directly from GitHub. Once published, it can also be installed from npm.
+The published npm package is the recommended installation route for consumer
+projects. GitHub installation remains available for branch testing.
 
-### From a local checkout
+### From npm (recommended)
 
-Create a package archive from this repository:
-
-```bash
-npm install
-npm run check
-npm test
-npm pack --pack-destination /tmp
-```
-
-This creates an archive similar to:
-
-```text
-/tmp/vinoles-ai-drivers-skills-0.1.0.tgz
-```
-
-Install that archive in the consumer project:
+Install the published package as a development dependency:
 
 ```bash
-npm install --no-save /tmp/vinoles-ai-drivers-skills-0.1.0.tgz
+npm install --save-dev @vinoles/ai-drivers-skills
+```
+
+Use the project-local CLI to inspect and install skills:
+
+```bash
+npx --no-install ai-drivers list
+npx --no-install ai-drivers install --all --language en
 ```
 
 ### From GitHub
@@ -59,15 +52,9 @@ npm install --no-save \
   github:TuLogic-Labs/ai-drivers-skills#<branch-name>
 ```
 
-### From npm
-
-After publication, install the package with:
-
-```bash
-npm install --save-dev @vinoles/ai-drivers-skills
-```
-
-The commands below use the `ai-drivers` executable provided by the installed package. With a local dependency, use `npx --no-install ai-drivers` to ensure the project-local version is used.
+The commands below use the `ai-drivers` executable provided by the installed
+package. With a local dependency, use `npx --no-install ai-drivers` to ensure
+the project-local version is used.
 
 ## Install skills
 
@@ -355,4 +342,6 @@ npm test
 node dist/cli.js list
 ```
 
-The future release will use `npm publish --access public`. It can then be run with `npx ai-drivers ...` or through `npm`, `yarn`, `pnpm` or `bun`.
+The package is published as `@vinoles/ai-drivers-skills`. Future releases use
+the same package name and expose the `ai-drivers` executable through `npx` or
+the package manager used by the consumer.
