@@ -93,13 +93,22 @@ mantener los merges normales a `main` sin efectos de publicación.
 
 ## Completion criteria
 
-- [ ] The release trigger is explicit and documented.
-- [ ] Normal merges to `main` do not publish npm.
-- [ ] Version and release identity are checked before publication.
-- [ ] Quality controls and package contents are checked before publication.
-- [ ] Trusted Publishing/OIDC works without a persistent npm token.
-- [ ] Registry visibility and consumer installation are verified.
-- [ ] `docs/publishing.md` documents the final repeatable process.
+- [x] The release trigger is explicit and documented.
+- [x] Normal merges to `main` do not publish npm.
+- [x] Version and release identity are checked before publication.
+- [x] Quality controls and package contents are checked before publication.
+- [x] Trusted Publishing/OIDC works without a persistent npm token.
+- [x] Registry visibility and consumer installation are verified.
+- [x] `docs/publishing.md` documents the final repeatable process.
+
+## Verification evidence
+
+- Release `v0.1.1` published `@vinoles/ai-drivers-skills@0.1.1`, with npm
+  `latest` pointing to `0.1.1`.
+- `make ci` passed locally on the release implementation.
+- A temporary consumer installed the published package, `ai-drivers list`
+  returned the six catalog skills, and `code-explanation` was installed without
+  a `locales/` directory.
 
 ## Open questions
 
