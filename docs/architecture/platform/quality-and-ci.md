@@ -18,6 +18,24 @@ The repository uses the following local controls:
 | `npm run build`        | Emit generated TypeScript output into `dist/`.                        |
 | `npm test`             | Build the package and run the installer test with Node's test runner. |
 
+The same operations are available through the Makefile. Run `make help` to list
+the targets and their descriptions:
+
+| Make target         | Delegates to                                    |
+| ------------------- | ----------------------------------------------- |
+| `make install`      | `npm install`                                   |
+| `make format`       | `npm run format`                                |
+| `make format-check` | `npm run format:check`                          |
+| `make lint`         | `npm run lint`                                  |
+| `make lint-fix`     | `npm run lint:fix`                              |
+| `make check`        | `npm run check`                                 |
+| `make build`        | `npm run build`                                 |
+| `make test`         | `npm test`                                      |
+| `make ci`           | All format, lint, check, build and test targets |
+
+The Makefile is a convenience interface only; npm scripts remain the canonical
+implementation of each operation.
+
 ## Formatting and linting
 
 - `.editorconfig` defines UTF-8 text, LF line endings, final newlines, two-space

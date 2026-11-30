@@ -2,13 +2,14 @@
 
 ## Approved requirements covered
 
-This plan derives exclusively from `spec.md` and covers RF-1 through RF-11 and
+This plan derives exclusively from `spec.md` and covers RF-1 through RF-12 and
 NFR-1 through NFR-5.
 
 ## Files and responsibilities
 
 - `package.json` and `package-lock.json`: development scripts and pinned
   dependency resolution for formatting, linting and staged-file validation.
+- `Makefile`: convenience targets that delegate to the canonical npm commands.
 - `.editorconfig`: editor-independent text conventions.
 - `.prettierrc.json` and `.prettierignore`: formatting rules and generated-file
   exclusions.
@@ -64,6 +65,12 @@ all requirements met  -> merge permitted
 The remote branch settings are applied only after verifying repository
 permissions and the exact status-check names produced by the workflow.
 
+### Makefile convenience interface
+
+The Makefile will provide a short help target and delegate each operational
+target to an existing npm script. It will not contain a second implementation
+of formatting, linting, building, testing or CI behavior.
+
 ## Technical decisions
 
 ### Prettier for formatting
@@ -113,6 +120,8 @@ permissions and the exact status-check names produced by the workflow.
   administrative configuration.
 - RF-11 and completion criteria: review the final documentation against the
   actual scripts, configuration, workflow and branch settings.
+- RF-12: run `make help` and each Makefile target, confirming that each target
+  delegates to the corresponding npm command and returns its result.
 - NFR-1–NFR-5: run `npm run check`, `npm run build`, `npm test`, formatting and
   lint controls on the supported Node.js runtime.
 

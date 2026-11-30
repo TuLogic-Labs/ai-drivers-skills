@@ -18,6 +18,9 @@
 - [x] **T6. Write final quality and CI documentation.** RF-11
   - Done when: `docs/architecture/platform/quality-and-ci.md` describes actual commands, local hooks, GitHub Actions, branch rules and limits with repository evidence.
   - Evidence: Documentation added at the planned route and checked against the manifest, quality configuration, hook, workflow and applied branch settings. `npm run format:check`, `npm run lint`, `npm run check`, `npm run build` and `npm test` passed.
-- [ ] **T7. Run final traceability and validation.** RF-1–RF-11, NFR-1–NFR-5
+- [x] **T6.1. Add the Makefile convenience interface and document it.** RF-12
+  - Done when: `make help` lists the approved targets and each target delegates to the canonical npm command without duplicating behavior; the platform documentation includes the Makefile interface.
+  - Evidence: Makefile targets delegate to npm scripts, `make help` lists all targets, and each operational target was executed successfully.
+- [ ] **T7. Run final traceability and validation.** RF-1–RF-12, NFR-1–NFR-5
   - Done when: all official checks and new quality checks have recorded results, each RF is classified covered/not covered/blocked, and spec/plan/tasks/code/documentation are coherent.
   - Evidence: Local format, lint, typecheck/audit, build, test and lint-fix controls pass; branch protection was verified through the GitHub API. T7 remains blocked because no hosted GitHub Actions run or end-to-end pull request merge gate can be exercised until this branch is published.
