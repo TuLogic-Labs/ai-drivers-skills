@@ -4,25 +4,25 @@ import { install } from './installer.js';
 import { skillNames } from './catalog.js';
 
 function help(): void {
-  console.log(`ai-drivers — instala skills reutilizables para agentes de código
+  console.log(`ai-drivers — installs reusable skills for coding agents
 
-Uso:
-  ai-drivers install --all [opciones]
-  ai-drivers install <skill> [skill...] [opciones]
+Usage:
+  ai-drivers install --all [options]
+  ai-drivers install <skill> [skill...] [options]
   ai-drivers list
 
-Opciones de install:
-  --all                 Instala las seis skills del catálogo
-  --context "..."       Guarda contexto del proyecto en .agents/skills-context.md
-  --context-file <ruta> Lee contexto desde un archivo existente
-  --language <código>   Idioma de respuestas y documentación (traducciones: en, es, fr)
-  --lang <código>       Alias de --language
-  --cwd <ruta>          Proyecto destino (por defecto: directorio actual)
-  --force               Sobrescribe archivos existentes
-  --help                Muestra esta ayuda
+Install options:
+  --all                 Install all six skills from the catalog
+  --context "..."       Save project context to .agents/skills-context.md
+  --context-file <path> Read context from an existing file
+  --language <code>     Response and documentation language (translations: en, es, fr)
+  --lang <code>         Alias for --language
+  --cwd <path>          Target project (defaults to the current directory)
+  --force               Overwrite existing files
+  --help                Show this help
 
-Ejemplos:
-  npx ai-drivers install --all --language es --context "API Node con PostgreSQL y Vitest"
+Examples:
+  npx ai-drivers install --all --language es --context "Node API with PostgreSQL and Vitest"
   npx ai-drivers install code-explanation quality-verification --context-file ./PROJECT.md
 `);
 }
@@ -74,8 +74,8 @@ async function main(): Promise<void> {
     force: args.includes('--force'),
   });
 
-  console.log(`Instaladas en ${cwd}: ${selected.join(', ')}`);
-  if (context || contextFile) console.log('Contexto guardado en .agents/skills-context.md');
+  console.log(`Installed in ${cwd}: ${selected.join(', ')}`);
+  if (context || contextFile) console.log('Context saved to .agents/skills-context.md');
 }
 
 main().catch((error: unknown) => {
