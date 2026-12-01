@@ -133,7 +133,7 @@ Install one or more skills by name. Invalid names are ignored; if no valid skill
 
 ### `--language <code>` / `--lang <code>`
 
-Select the language for the installed Markdown and the working-language instruction written to the project context. Supported translations currently include `en`, `es` and `fr`; BCP 47 forms such as `en-US` and `pt-BR` are accepted. The language base is normalized, and an unavailable translation falls back to English.
+Select the language for the installed Markdown and the working-language instruction written to the project context. Supported translations currently include `en`, `es` and `fr`. BCP 47 forms such as `en-US` and `pt-BR` are accepted for the working-language instruction; when no matching translation exists, the installed Markdown falls back to English. The language base is normalized.
 
 If omitted, English (`en`) is used.
 

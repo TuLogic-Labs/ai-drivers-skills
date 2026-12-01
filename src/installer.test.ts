@@ -67,6 +67,28 @@ try {
   } finally {
     await rm(languageRoot, { recursive: true, force: true });
   }
+
+  const fallbackRoot = await mkdtemp(join(tmpdir(), 'dev-skills-fallback-'));
+  try {
+    await install({
+      cwd: fallbackRoot,
+      skills: ['code-explanation'],
+      all: false,
+      language: 'pt-BR',
+      force: false,
+    });
+
+    assert.match(
+      await readFile(join(fallbackRoot, '.agents/skills-context.md'), 'utf8'),
+      /Use pt-BR as the preferred language for generated responses, specifications, and documentation/,
+    );
+    assert.match(
+      await readFile(join(fallbackRoot, '.agents/skills/code-explanation/SKILL.md'), 'utf8'),
+      /# Explain code to learn from the project/,
+    );
+  } finally {
+    await rm(fallbackRoot, { recursive: true, force: true });
+  }
 } finally {
   await rm(packageRoot, { recursive: true, force: true });
 }

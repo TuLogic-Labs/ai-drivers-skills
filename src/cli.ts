@@ -15,7 +15,7 @@ Opciones de install:
   --all                 Instala las seis skills del catálogo
   --context "..."       Guarda contexto del proyecto en .agents/skills-context.md
   --context-file <ruta> Lee contexto desde un archivo existente
-  --language <código>   Idioma de respuestas y documentación (en, es, fr, pt-BR)
+  --language <código>   Idioma de respuestas y documentación (traducciones: en, es, fr)
   --lang <código>       Alias de --language
   --cwd <ruta>          Proyecto destino (por defecto: directorio actual)
   --force               Sobrescribe archivos existentes
