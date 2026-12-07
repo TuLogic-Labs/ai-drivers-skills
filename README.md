@@ -133,13 +133,22 @@ Install one or more skills by name. Invalid names are ignored; if no valid skill
 
 ### `--language <code>` / `--lang <code>`
 
-Select the language for the installed Markdown and the working-language instruction written to the project context. Supported translations currently include `en`, `es` and `fr`. BCP 47 forms such as `en-US` and `pt-BR` are accepted for the working-language instruction; when no matching translation exists, the installed Markdown falls back to English. The language base is normalized.
+Select the language for installed Markdown, the generated project context template, and the working-language instruction. Supported translations currently include `en`, `es` and `fr`. BCP 47 forms such as `en-US` and `pt-BR` are accepted for the working-language instruction; when no matching translation exists, installed Markdown and context templates fall back to English. The language base is normalized.
 
 If omitted, English (`en`) is used.
 
+When neither `--context` nor `--context-file` is provided, installation creates
+the bundled structured context template at `.agents/skills-context.md` if the
+file does not already exist. The template includes guidance for stack,
+commands, architecture, APIs, controllers, persistence, migrations, external
+integrations, asynchronous work, testing, code quality, security, conventions,
+limits, and working language. Replace its placeholders with facts verified in
+the repository.
+
 ### `--context "..."`
 
-Write project context directly into `.agents/skills-context.md` while installing. Example:
+Write project context directly into `.agents/skills-context.md` while installing,
+instead of using the bundled template. Example:
 
 ```bash
 npx --no-install ai-drivers install --all \
@@ -188,7 +197,7 @@ npx --no-install ai-drivers install --all \
 
 ### `--force`
 
-Allow existing skill files to be overwritten. Use it deliberately when refreshing an installation. The project context is also rewritten when `--context`, `--context-file` or `--language` causes context output.
+Allow existing skill files and project context to be overwritten. Use it deliberately when refreshing an installation. Without user-provided context, `--force` replaces an existing `.agents/skills-context.md` with the selected bundled template.
 
 ### `--help`
 
@@ -284,7 +293,7 @@ Example for a small TypeScript project:
 - Do not invent commands that are not present in `package.json` or project documentation.
 ```
 
-If the file already exists, the installer preserves its existing project context and replaces only the working-language section when a language is selected. Do not put secrets in this file. The optional Constitution draft is generated separately at `docs/constitution.md` and is also protected from replacement unless `--force` is used.
+If the file already exists, the installer preserves its existing project context by default and replaces only the working-language section when a language is selected. Do not put secrets in this file. The optional Constitution draft is generated separately at `docs/constitution.md` and is also protected from replacement unless `--force` is used.
 
 Architecture descriptions must be factual. Do not write “DDD”, “hexagonal” or “event-driven” merely because the project may benefit from those ideas. If the architecture is unclear, the agent must inspect the repository and ask before imposing a pattern.
 

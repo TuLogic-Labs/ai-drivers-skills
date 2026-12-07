@@ -92,3 +92,26 @@ ReservationsController
 - Do not call unrelated modules directly when an event is the documented integration boundary.
 - Preserve reservation overlap, authorization, idempotency and retry guarantees.
 - Do not introduce a new queue, event bus or transport adapter without an explicit project decision.
+
+## Persistence and migrations
+
+- PostgreSQL stores rooms, room types, guests and reservations.
+- The example does not prescribe an ORM or migration tool; the repository must document the selected client and migration commands before agents use them.
+- Reservation overlap and state transitions require transaction and integrity rules at the configured persistence boundary.
+
+## Testing and code quality
+
+- `pnpm test` covers unit behavior and `pnpm test:e2e` covers end-to-end contracts.
+- `pnpm lint`, `pnpm typecheck` and `pnpm build` are required quality controls.
+- Reservation overlap, authorization, state transitions, idempotency and event contracts require tests.
+
+## External integrations and security
+
+- Confirmation and notification providers are accessed through application or infrastructure adapters; provider-specific behavior does not belong in the domain.
+- Controllers and gateways authenticate and authorize requests before invoking use cases or emitting updates.
+- Credentials and provider configuration come from the environment and are never committed.
+
+## Verified patterns and limits
+
+- Verified patterns are modular, domain-oriented, hexagonal boundaries and event-driven asynchronous workflows.
+- Do not add a new ORM, migration tool, queue, event bus, or transport adapter without an explicit project decision.
