@@ -13,6 +13,7 @@ export interface InstallOptions {
   context?: string;
   contextFile?: string;
   language?: string;
+  withConstitution?: boolean;
   force: boolean;
 }
 
@@ -40,6 +41,8 @@ export async function install(options: InstallOptions): Promise<SkillName[]> {
     await mkdir(dirname(destination), { recursive: true });
     await writeFile(destination, context.endsWith('\n') ? context : `${context}\n`, 'utf8');
   }
+
+  if (options.withConstitution) await writeConstitution(options, language);
 
   return selected;
 }
@@ -101,11 +104,33 @@ async function resolveSkillSource(skill: SkillName, language: string | undefined
   return skillRoot;
 }
 
+async function writeConstitution(
+  options: InstallOptions,
+  language: string | undefined,
+): Promise<void> {
+  const destination = resolve(options.cwd, 'docs', 'constitution.md');
+  if (!options.force && (await isFile(destination))) return;
+
+  const source = await resolveSkillSource('spec-driven-development', language);
+  const template = await readFile(join(source, 'assets', 'constitution-template.md'), 'utf8');
+  await mkdir(dirname(destination), { recursive: true });
+  await writeFile(destination, template.endsWith('\n') ? template : `${template}\n`, 'utf8');
+}
+
 async function isDirectory(path: string): Promise<boolean> {
   try {
     return (await stat(path)).isDirectory();
   } catch (error: unknown) {
     if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return false;
+    throw error;
+  }
+}
+
+async function isFile(path: string): Promise<boolean> {
+  try {
+    return (await stat(path)).isFile();
+  } catch (error: unknown) {
+    if (isFileNotFound(error)) return false;
     throw error;
   }
 }
