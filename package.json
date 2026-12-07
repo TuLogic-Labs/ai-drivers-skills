@@ -24,6 +24,7 @@
   "files": [
     "dist",
     "skill-definitions",
+    "templates",
     "context-examples",
     "README.md",
     "LICENSE"

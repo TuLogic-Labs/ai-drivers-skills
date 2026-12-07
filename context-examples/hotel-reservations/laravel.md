@@ -95,3 +95,26 @@ ReservationController
 - Do not call unrelated modules directly when an event is the documented integration boundary.
 - Preserve reservation overlap, authorization, idempotency and retry guarantees.
 - Do not introduce a new queue, event bus or broadcast adapter without an explicit project decision.
+
+## Persistence and migrations
+
+- PostgreSQL stores rooms, room types, guests and reservations through Eloquent.
+- Laravel migrations manage schema changes; `php artisan migrate` applies them.
+- Reservation overlap and state transitions require transaction and integrity rules at the configured persistence boundary.
+
+## Testing and code quality
+
+- `php artisan test` covers the test suite and `php artisan test --testsuite=Feature` covers feature behavior.
+- `./vendor/bin/pint --test` is the configured formatting check.
+- Reservation overlap, authorization, state transitions, idempotency and event contracts require tests.
+
+## External integrations and security
+
+- Confirmation and notification providers are accessed through application or infrastructure adapters; provider-specific behavior does not belong in the domain.
+- Controllers and broadcast channels authorize requests before invoking use cases or publishing updates.
+- Credentials and provider configuration come from the environment and are never committed.
+
+## Verified patterns and limits
+
+- Verified patterns are modular, domain-oriented, hexagonal boundaries and event-driven asynchronous workflows.
+- Do not add a new ORM, migration tool, queue, event bus, or broadcast adapter without an explicit project decision.

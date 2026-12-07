@@ -35,7 +35,7 @@ export async function install(options: InstallOptions): Promise<SkillName[]> {
     await rm(join(destination, 'locales'), { recursive: true, force: true });
   }
 
-  const context = addLanguage(await loadContext(options), language);
+  const context = addLanguage(await loadContext(options, language), language);
   if (context) {
     const destination = resolve(options.cwd, contextFile);
     await mkdir(dirname(destination), { recursive: true });
@@ -88,7 +88,7 @@ function addLanguage(
   if (!context) return languageContext;
 
   const withoutLanguage = context
-    .replace(/\n## (?:Working language|Idioma de trabajo)\n[\s\S]*$/m, '')
+    .replace(/\n## (?:Working language|Idioma de trabajo|Langue de travail)\n[\s\S]*$/m, '')
     .trimEnd();
   return `${withoutLanguage}\n\n${languageContext}`;
 }
@@ -135,15 +135,33 @@ async function isFile(path: string): Promise<boolean> {
   }
 }
 
-async function loadContext(options: InstallOptions): Promise<string | undefined> {
+async function loadContext(
+  options: InstallOptions,
+  language: string | undefined,
+): Promise<string | undefined> {
   if (options.context) return options.context;
-  if (!options.contextFile && !options.language) return undefined;
-  try {
-    return await readFile(resolve(options.cwd, options.contextFile ?? contextFile), 'utf8');
-  } catch (error: unknown) {
-    if (isFileNotFound(error)) return undefined;
-    throw error;
+  if (options.contextFile) {
+    return await readFile(resolve(options.cwd, options.contextFile), 'utf8');
   }
+
+  const destination = resolve(options.cwd, contextFile);
+  if (!options.force) {
+    try {
+      return await readFile(destination, 'utf8');
+    } catch (error: unknown) {
+      if (!isFileNotFound(error)) throw error;
+    }
+  }
+
+  return await readContextTemplate(language);
+}
+
+async function readContextTemplate(language: string | undefined): Promise<string> {
+  const templateRoot = join(packageRoot, 'templates', 'context', 'locales');
+  const requested = language?.split('-')[0] ?? 'en';
+  const localized = join(templateRoot, requested, 'skills-context.md');
+  if (await isFile(localized)) return readFile(localized, 'utf8');
+  return readFile(join(templateRoot, 'en', 'skills-context.md'), 'utf8');
 }
 
 function isFileNotFound(error: unknown): boolean {

@@ -22,6 +22,9 @@ Install options:
   --force               Overwrite existing files
   --help                Show this help
 
+When no --context or --context-file is provided, a structured project context
+template is created at .agents/skills-context.md if it does not exist.
+
 Examples:
   npx ai-drivers install --all --language es --context "Node API with PostgreSQL and Vitest"
   npx ai-drivers install code-explanation quality-verification --context-file ./PROJECT.md
@@ -77,7 +80,7 @@ async function main(): Promise<void> {
   });
 
   console.log(`Installed in ${cwd}: ${selected.join(', ')}`);
-  if (context || contextFile) console.log('Context saved to .agents/skills-context.md');
+  console.log('Project context available at .agents/skills-context.md');
   if (args.includes('--with-constitution'))
     console.log('Constitution draft saved to docs/constitution.md');
 }

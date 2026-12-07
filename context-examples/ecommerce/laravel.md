@@ -97,3 +97,26 @@ OrderController
 - Do not call payment, inventory and fulfillment modules directly when an event is the integration boundary.
 - Preserve idempotency for payment callbacks, inventory reservations and event delivery.
 - Do not introduce a provider, queue or broadcast adapter without an explicit project decision.
+
+## Persistence and migrations
+
+- PostgreSQL stores catalog, order and inventory data through Eloquent.
+- Laravel migrations manage schema changes; `php artisan migrate` applies them.
+- Constraints and transaction boundaries protect order, payment and inventory transitions.
+
+## Testing and code quality
+
+- `php artisan test` covers the test suite and `php artisan test --testsuite=Feature` covers feature behavior.
+- `./vendor/bin/pint --test` is the configured formatting check.
+- Domain rules, authorization boundaries, state transitions and event contracts require tests before visual details.
+
+## External integrations and security
+
+- Payment and fulfillment providers are accessed through infrastructure adapters; provider-specific behavior does not belong in domain modules.
+- Controllers and broadcast channels authorize requests before invoking application use cases or publishing updates.
+- Credentials and provider configuration come from the environment and are never committed.
+
+## Verified patterns and limits
+
+- Verified patterns are modular, domain-oriented, hexagonal boundaries and event-driven asynchronous workflows.
+- Do not add a persistence adapter, provider, queue, or broadcast transport without an explicit project decision.

@@ -30,6 +30,74 @@ try {
   );
   await assert.rejects(readFile(join(packageRoot, 'docs/constitution.md')), { code: 'ENOENT' });
 
+  const templateRoot = await mkdtemp(join(tmpdir(), 'dev-skills-context-template-'));
+  try {
+    await install({
+      cwd: templateRoot,
+      skills: ['code-explanation'],
+      all: false,
+      force: false,
+    });
+
+    let template = await readFile(join(templateRoot, '.agents/skills-context.md'), 'utf8');
+    assert.match(template, /# Project context: \{\{PROJECT_NAME\}\}/);
+    assert.match(template, /## Database and migrations/);
+    assert.match(template, /## External APIs and integrations/);
+    assert.match(template, /## Testing strategy/);
+    assert.match(template, /## Code quality and review/);
+    assert.match(template, /placeholder|open question/i);
+    assert.match(template, /\n$/);
+
+    await install({
+      cwd: templateRoot,
+      skills: ['code-explanation'],
+      all: false,
+      language: 'es',
+      force: true,
+    });
+    template = await readFile(join(templateRoot, '.agents/skills-context.md'), 'utf8');
+    assert.match(template, /# Contexto del proyecto/);
+    assert.match(template, /## Base de datos y migraciones/);
+    assert.match(template, /Responde en español/);
+
+    await install({
+      cwd: templateRoot,
+      skills: ['code-explanation'],
+      all: false,
+      language: 'fr',
+      force: true,
+    });
+    template = await readFile(join(templateRoot, '.agents/skills-context.md'), 'utf8');
+    assert.match(template, /# Contexte du projet/);
+    assert.match(template, /## Base de données et migrations/);
+    assert.match(template, /Réponds en français/);
+
+    await writeFile(join(templateRoot, '.agents/skills-context.md'), 'Approved context\n', 'utf8');
+    await install({
+      cwd: templateRoot,
+      skills: ['code-explanation'],
+      all: false,
+      force: false,
+    });
+    assert.equal(
+      await readFile(join(templateRoot, '.agents/skills-context.md'), 'utf8'),
+      'Approved context\n',
+    );
+
+    await install({
+      cwd: templateRoot,
+      skills: ['code-explanation'],
+      all: false,
+      force: true,
+    });
+    assert.match(
+      await readFile(join(templateRoot, '.agents/skills-context.md'), 'utf8'),
+      /# Project context: \{\{PROJECT_NAME\}\}/,
+    );
+  } finally {
+    await rm(templateRoot, { recursive: true, force: true });
+  }
+
   const languageRoot = await mkdtemp(join(tmpdir(), 'dev-skills-language-'));
   try {
     await mkdir(join(languageRoot, '.agents'), { recursive: true });
