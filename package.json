@@ -1,6 +1,6 @@
 {
   "name": "@vinoles/ai-drivers-skills",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Reusable development skills for coding agents",
   "author": "Felipe Viñoles",
   "repository": {
