@@ -17,6 +17,7 @@ Install options:
   --context-file <path> Read context from an existing file
   --language <code>     Response and documentation language (translations: en, es, fr)
   --lang <code>         Alias for --language
+  --with-constitution   Create a draft docs/constitution.md template
   --cwd <path>          Target project (defaults to the current directory)
   --force               Overwrite existing files
   --help                Show this help
@@ -71,11 +72,14 @@ async function main(): Promise<void> {
     context,
     contextFile,
     language,
+    withConstitution: args.includes('--with-constitution'),
     force: args.includes('--force'),
   });
 
   console.log(`Installed in ${cwd}: ${selected.join(', ')}`);
   if (context || contextFile) console.log('Context saved to .agents/skills-context.md');
+  if (args.includes('--with-constitution'))
+    console.log('Constitution draft saved to docs/constitution.md');
 }
 
 main().catch((error: unknown) => {

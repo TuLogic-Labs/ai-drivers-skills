@@ -159,6 +159,24 @@ npx --no-install ai-drivers install --all \
 
 The external file is not copied into `.agents/`; only its content is written to `.agents/skills-context.md`.
 
+### `--with-constitution`
+
+Create a generic Constitution draft at `docs/constitution.md` using the selected
+language. Templates are currently available in English, Spanish and French;
+when a matching translation is unavailable, the installer falls back to
+English. The draft includes guidance and placeholders for sections that require
+project evidence, and must be reviewed and approved before becoming a project
+contract.
+
+The installer preserves an existing `docs/constitution.md` by default. Use
+`--force` only when intentionally replacing it with the selected template:
+
+```bash
+npx --no-install ai-drivers install --all \
+  --language es \
+  --with-constitution
+```
+
 ### `--cwd <path>`
 
 Install into a project other than the current working directory:
@@ -266,7 +284,7 @@ Example for a small TypeScript project:
 - Do not invent commands that are not present in `package.json` or project documentation.
 ```
 
-If the file already exists, the installer preserves its existing project context and replaces only the working-language section when a language is selected. Do not put secrets in this file.
+If the file already exists, the installer preserves its existing project context and replaces only the working-language section when a language is selected. Do not put secrets in this file. The optional Constitution draft is generated separately at `docs/constitution.md` and is also protected from replacement unless `--force` is used.
 
 Architecture descriptions must be factual. Do not write “DDD”, “hexagonal” or “event-driven” merely because the project may benefit from those ideas. If the architecture is unclear, the agent must inspect the repository and ask before imposing a pattern.
 

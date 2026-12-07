@@ -28,6 +28,7 @@ try {
     await readFile(join(packageRoot, '.agents/skills-context.md'), 'utf8'),
     'Node.js + TypeScript\n',
   );
+  await assert.rejects(readFile(join(packageRoot, 'docs/constitution.md')), { code: 'ENOENT' });
 
   const languageRoot = await mkdtemp(join(tmpdir(), 'dev-skills-language-'));
   try {
@@ -88,6 +89,67 @@ try {
     );
   } finally {
     await rm(fallbackRoot, { recursive: true, force: true });
+  }
+
+  const constitutionRoot = await mkdtemp(join(tmpdir(), 'dev-skills-constitution-'));
+  try {
+    await install({
+      cwd: constitutionRoot,
+      skills: ['code-explanation'],
+      all: false,
+      language: 'es',
+      withConstitution: true,
+      force: false,
+    });
+
+    let constitution = await readFile(join(constitutionRoot, 'docs/constitution.md'), 'utf8');
+    assert.match(constitution, /Constitución de \{\{PROJECT_NAME\}\}/);
+    assert.match(constitution, /Borrador generado/);
+    assert.match(constitution, /qué evidencia/);
+    assert.doesNotMatch(constitution, /Laravel|React|Veetri|multi-tenant/i);
+    assert.match(constitution, /\n$/);
+
+    await install({
+      cwd: constitutionRoot,
+      skills: ['code-explanation'],
+      all: false,
+      language: 'fr',
+      withConstitution: true,
+      force: true,
+    });
+    constitution = await readFile(join(constitutionRoot, 'docs/constitution.md'), 'utf8');
+    assert.match(constitution, /Constitution de \{\{PROJECT_NAME\}\}/);
+    assert.match(constitution, /Brouillon généré/);
+
+    await install({
+      cwd: constitutionRoot,
+      skills: ['code-explanation'],
+      all: false,
+      language: 'de-DE',
+      withConstitution: true,
+      force: true,
+    });
+    constitution = await readFile(join(constitutionRoot, 'docs/constitution.md'), 'utf8');
+    assert.match(constitution, /Constitution of \{\{PROJECT_NAME\}\}/);
+
+    await writeFile(
+      join(constitutionRoot, 'docs/constitution.md'),
+      'Approved constitution\n',
+      'utf8',
+    );
+    await install({
+      cwd: constitutionRoot,
+      skills: ['code-explanation'],
+      all: false,
+      withConstitution: true,
+      force: false,
+    });
+    assert.equal(
+      await readFile(join(constitutionRoot, 'docs/constitution.md'), 'utf8'),
+      'Approved constitution\n',
+    );
+  } finally {
+    await rm(constitutionRoot, { recursive: true, force: true });
   }
 } finally {
   await rm(packageRoot, { recursive: true, force: true });
