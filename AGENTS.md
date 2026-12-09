@@ -12,3 +12,11 @@
 - The current catalog is installable individually or with `--all`: `git-workflow`, `issue-management`, `code-explanation`, `feature-implementation`, `spec-driven-development`, and `quality-verification`.
 - Keep the catalog, README examples, CLI help text, and installer test synchronized when renaming or adding skills.
 - The configured quality controls are `npm run format:check`, `npm run lint`, `npm run check`, `npm run build` and `npm test`; `make ci` runs the complete local CI sequence.
+
+## Mandatory pre-implementation workflow
+
+- Before editing code for an issue, inspect the issue, repository context, relevant contracts and applicable installed skills.
+- Classify the change as lightweight, standard or Full SDD before implementation.
+- Load `spec-driven-development` before `feature-implementation` whenever the change adds a capability, changes a public CLI/API contract, crosses multiple boundaries, introduces an external effect, contains unresolved product decisions, or requires coordinated code, tests and documentation.
+- An issue description is not automatically a specification. For Standard or Full SDD work, record the required specification, decisions, plan and tasks before writing implementation code, following the workflow defined by the installed SDD skill.
+- Do not begin implementation until the required SDD phase and approvals for the change classification are complete. Use `feature-implementation` only after that classification and preparation.
