@@ -2,6 +2,7 @@
 import { createInterface } from 'node:readline/promises';
 import { resolve } from 'node:path';
 import { isSkillName } from './catalog.js';
+import { commandHelp, commandList } from './command-help.js';
 import { generalHelp, skillHelp } from './help.js';
 import { install } from './installer.js';
 import { skillNames } from './catalog.js';
@@ -88,9 +89,16 @@ function positionalSkills(args: string[]): string[] {
 async function main(): Promise<void> {
   const [, , command, ...args] = process.argv;
   if (command === 'help') {
-    console.log(
-      await generalHelp({ cwd: process.cwd(), language: value(args, '--language', '--lang') }),
-    );
+    const topic = positionalHelpTopic(args);
+    if (topic) {
+      console.log(commandHelp(topic));
+      return;
+    }
+    const skills = await generalHelp({
+      cwd: process.cwd(),
+      language: value(args, '--language', '--lang'),
+    });
+    console.log(`Commands:\n${commandList()}\n\nSkills:\n${skills}`);
     return;
   }
   if (command === 'remove') {
@@ -124,7 +132,11 @@ async function main(): Promise<void> {
     console.log(skillNames.join('\n'));
     return;
   }
-  if (command !== 'install' || args.includes('--help') || args.length === 0) {
+  if (command === 'install' && args.includes('--help')) {
+    console.log(commandHelp('install'));
+    return;
+  }
+  if (command !== 'install' || args.length === 0) {
     help();
     return;
   }
@@ -153,18 +165,21 @@ async function main(): Promise<void> {
     console.log('Constitution draft saved to docs/constitution.md');
 }
 
+function positionalHelpTopic(args: string[]): string | undefined {
+  const valueFlags = new Set(['--language', '--lang']);
+  for (let index = 0; index < args.length; index += 1) {
+    if (valueFlags.has(args[index])) {
+      index += 1;
+    } else if (!args[index].startsWith('--')) {
+      return args[index];
+    }
+  }
+  return undefined;
+}
+
 async function removeCommand(args: string[]): Promise<void> {
   if (args.includes('--help')) {
-    console.log(`Usage:
-  ai-drivers remove <skill> [options]
-  ai-drivers <skill> remove [options]
-
-  Options:
-  --all           Remove all installed catalog skills
-  --yes, -y       Skip the removal confirmation prompt
-  --cwd <path>    Target project (defaults to the current directory)
-  --help          Show this help
-`);
+    console.log(commandHelp('remove'));
     return;
   }
 

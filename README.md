@@ -123,6 +123,28 @@ npx --no-install ai-drivers list
 
 ## Explore skills
 
+Show the available CLI commands and their short descriptions:
+
+```bash
+npx --no-install ai-drivers help
+```
+
+Show detailed help for a command:
+
+```bash
+npx --no-install ai-drivers help install
+npx --no-install ai-drivers help remove
+npx --no-install ai-drivers help list
+npx --no-install ai-drivers help help
+```
+
+The existing command-specific forms remain available:
+
+```bash
+npx --no-install ai-drivers install --help
+npx --no-install ai-drivers remove --help
+```
+
 Show every catalog skill with a short description:
 
 ```bash
