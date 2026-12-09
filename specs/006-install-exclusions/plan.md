@@ -13,13 +13,14 @@
 ## Technical flow
 
 1. The CLI scans all `--exclude` flags and collects their following values in order.
-2. The CLI treats each exclusion value as a flag argument rather than as an explicit positional skill.
-3. The installer receives the exclusions as an optional list. An empty or absent list preserves current behavior.
-4. If the list is non-empty and `all` is false, the installer raises an error before creating or copying installation content.
-5. If any exclusion is not in `skillNames`, the installer raises an error identifying the invalid values before copying content.
-6. For `all: true`, the installer filters `skillNames` by the exclusions and uses the resulting list for the existing copy and context flow.
-7. If filtering produces an empty list, the existing no-valid-skills error path stops the operation before copying skills.
-8. All existing language, context, Constitution, target directory and force behavior continues to use the selected list and current code paths.
+2. The CLI splits each exclusion value on commas, trims each resulting name, preserves the resulting order, and rejects empty entries.
+3. The CLI treats each exclusion value as a flag argument rather than as an explicit positional skill.
+4. The installer receives the normalized exclusions as an optional list. An empty or absent list preserves current behavior.
+5. If the list is non-empty and `all` is false, the installer raises an error before creating or copying installation content.
+6. If any exclusion is not in `skillNames`, the installer raises an error identifying the invalid values before copying content.
+7. For `all: true`, the installer filters `skillNames` by the exclusions and uses the resulting list for the existing copy and context flow.
+8. If filtering produces an empty list, the existing no-valid-skills error path stops the operation before copying skills.
+9. All existing language, context, Constitution, target directory and force behavior continues to use the selected list and current code paths.
 
 ## Interfaces and effects
 
@@ -31,7 +32,7 @@
 
 ## Technical decisions
 
-- **Repeated options only:** support `--exclude skill-a --exclude skill-b`; comma-separated values are explicitly out of scope for this iteration.
+- **Flexible shell syntax:** support repeated options, comma-separated values and mixed usage; normalize values before catalog validation.
 - **Installer-level validation:** validate both the `--all` relationship and catalog membership in `install`, so direct callers and the CLI share the same contract.
 - **Explicit errors:** reject unknown exclusions instead of silently ignoring them, preventing a typo from producing an unexpected installation.
 - **Catalog filtering:** filter the existing `skillNames` collection instead of maintaining a second list or a fixed skill count, preserving compatibility with future catalog entries.
@@ -46,7 +47,7 @@
 - Direct installer call excluding every catalog entry: confirm the no-valid-skills error. RF-5.
 - Existing complete installation without exclusions: confirm the full catalog remains selected. RF-6.
 - Existing context, language, Constitution, `--cwd` and `--force` tests remain green; add a focused combined-options case only if needed to prove RF-8 without duplicating existing coverage.
-- CLI help and README review: confirm the option is described as repeatable and limited to `--all`. NFR-1.
+- CLI help and README review: confirm the option is described as repeatable, comma-list compatible and limited to `--all`. NFR-1.
 - Run `npm run format:check`, `npm run lint`, `npm run check`, and `npm test`.
 
 ## Final documentation

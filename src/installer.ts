@@ -26,6 +26,10 @@ export async function install(options: InstallOptions): Promise<SkillName[]> {
     throw new Error('--exclude can only be used together with --all.');
   }
 
+  if (excluded.some((skill) => skill.trim() === '')) {
+    throw new Error('Empty skill in --exclude.');
+  }
+
   const invalidExcluded = excluded.filter((skill) => !isSkillName(skill));
   if (invalidExcluded.length > 0) {
     throw new Error(`Unknown skills in --exclude: ${invalidExcluded.join(', ')}.`);

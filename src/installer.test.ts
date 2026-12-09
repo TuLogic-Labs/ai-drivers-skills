@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
+import { execFile as execFileCallback } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 import { skillNames } from './catalog.js';
 import { install } from './installer.js';
 
+const execFile = promisify(execFileCallback);
 const packageRoot = await mkdtemp(join(tmpdir(), 'dev-skills-'));
 
 try {
@@ -62,6 +66,30 @@ try {
       code: 'ENOENT',
     });
     await readdir(join(exclusionRoot, '.agents/skills/code-explanation'));
+
+    const cliRoot = await mkdtemp(join(tmpdir(), 'dev-skills-cli-exclude-'));
+    try {
+      const { stdout } = await execFile(process.execPath, [
+        join(dirname(fileURLToPath(import.meta.url)), 'cli.js'),
+        'install',
+        '--all',
+        '--exclude',
+        'git-workflow,issue-management',
+        '--exclude',
+        'code-explanation',
+        '--cwd',
+        cliRoot,
+        '--context',
+        'CLI exclusion test',
+      ]);
+      assert.match(stdout, /feature-implementation, spec-driven-development, quality-verification/);
+      await assert.rejects(readdir(join(cliRoot, '.agents/skills/git-workflow')), {
+        code: 'ENOENT',
+      });
+      await readdir(join(cliRoot, '.agents/skills/feature-implementation'));
+    } finally {
+      await rm(cliRoot, { recursive: true, force: true });
+    }
 
     await assert.rejects(
       install({

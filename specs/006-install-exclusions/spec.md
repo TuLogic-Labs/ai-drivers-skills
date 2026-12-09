@@ -20,7 +20,7 @@ third-party skills with additional provenance metadata.
 ## User stories
 
 - US-1. As a developer, I want to exclude selected skills from `install --all` so that the project receives only the skills it needs.
-- US-2. As an automation author, I want exclusion options to be repeatable so that I can express multiple exclusions without relying on a custom array syntax.
+- US-2. As an automation author, I want exclusion values to support repeated options and comma-separated lists so that I can express multiple exclusions conveniently in shell commands.
 - US-3. As a developer, I want invalid or ambiguous exclusion requests to fail clearly so that a typo does not produce an unexpected installation.
 - US-4. As a maintainer, I want exclusion selection to use the catalog so that future first-party or third-party skills work without a fixed list or count.
 
@@ -33,7 +33,7 @@ third-party skills with additional provenance metadata.
 ## Functional requirements
 
 - RF-1: WHEN `install --all` receives one or more `--exclude <skill>` options, THE SYSTEM SHALL install every catalog skill except the valid excluded skill names.
-- RF-2: WHEN multiple skills must be excluded, THE SYSTEM SHALL accept repeated `--exclude <skill>` options.
+- RF-2: WHEN multiple skills must be excluded, THE SYSTEM SHALL accept repeated `--exclude <skill>` options, comma-separated skill values, and any combination of both forms.
 - RF-3: WHEN an exclusion name is not present in the catalog, THE SYSTEM SHALL fail before copying skills and identify the invalid name or names.
 - RF-4: WHEN `--exclude` is provided without `--all`, THE SYSTEM SHALL fail with a message explaining that the option requires `--all`.
 - RF-5: WHEN all catalog skills are excluded, THE SYSTEM SHALL fail because no valid skill remains to install.
@@ -61,7 +61,7 @@ third-party skills with additional provenance metadata.
 
 ## Out of scope
 
-- Comma-separated exclusion values; repeated options are the supported interface.
+- Empty exclusion values, such as a leading, trailing or doubled comma, are invalid input.
 - Installing only third-party or only first-party skills; that belongs to the catalog evolution work in issue #16.
 - Adding third-party skills or provenance metadata; that belongs to issue #15.
 - Changing the behavior of explicit skill installation without `--all`.
@@ -83,4 +83,4 @@ third-party skills with additional provenance metadata.
 
 ## Open questions
 
-- [NEEDS CLARIFICATION] None identified; the issue scope and repository conventions support repeated options and explicit errors for invalid or ambiguous requests.
+- [NEEDS CLARIFICATION] None identified; the issue scope supports repeated options, comma-separated values and explicit errors for invalid or ambiguous requests.
