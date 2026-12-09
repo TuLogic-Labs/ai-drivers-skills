@@ -25,6 +25,7 @@ forms.
 - US-2. As a developer, I want `ai-drivers help <command>` to explain a command's purpose and options so that I can use it without reading the source.
 - US-3. As a developer, I want existing `install --help` and `remove --help` forms to remain available so that current usage continues to work.
 - US-4. As a maintainer, I want command help content to come from a maintainable command-help source so that the general and specific outputs do not drift.
+- US-5. As a developer, I want `<command> help` aliases so that command-specific help follows the same syntax as skill-specific help.
 
 ## Definitions
 
@@ -44,6 +45,7 @@ forms.
 - RF-8: WHEN `ai-drivers help <command>` receives an unsupported command, THE SYSTEM SHALL fail clearly with a non-zero exit code.
 - RF-9: THE SYSTEM SHALL preserve `ai-drivers install --help`, `ai-drivers remove --help`, `ai-drivers <skill> help` and `ai-drivers list` behavior.
 - RF-10: THE Commands and Skills sections SHALL use their respective maintainable sources rather than duplicating skill or command descriptions in unrelated routing code.
+- RF-11: WHEN `ai-drivers <command> help` is invoked for `install`, `remove` or `list`, THE SYSTEM SHALL display the same detailed documentation as `ai-drivers help <command>`.
 
 ## Non-functional requirements
 
@@ -59,6 +61,7 @@ forms.
 - `ai-drivers help list` is requested.
 - `ai-drivers help help` is requested.
 - `ai-drivers help <unknown-command>` is requested.
+- `ai-drivers install help`, `ai-drivers remove help` and `ai-drivers list help` are requested.
 - `ai-drivers help --language es` continues to localize skill descriptions while command help remains structurally available.
 - A future command is added to the command catalog.
 
@@ -79,7 +82,7 @@ forms.
 ## Completion criteria
 
 - [x] General help lists commands and skills.
-- [x] Detailed help exists for all supported commands.
+- [x] Detailed help exists for all supported commands and aliases.
 - [x] Existing help and list forms remain compatible.
 - [x] README and CLI help document the new behavior.
 - [x] Official quality controls pass.

@@ -108,13 +108,19 @@ try {
   const { stdout: detailedInstallHelp } = await runCli('help', 'install');
   assert.match(detailedInstallHelp, /Usage:/);
   assert.match(detailedInstallHelp, /--with-constitution/);
+  const { stdout: installHelpAlias } = await runCli('install', 'help');
+  assert.equal(installHelpAlias, detailedInstallHelp);
 
   const { stdout: detailedRemoveHelp } = await runCli('help', 'remove');
   assert.match(detailedRemoveHelp, /--all/);
   assert.match(detailedRemoveHelp, /--yes/);
+  const { stdout: removeHelpAlias } = await runCli('remove', 'help');
+  assert.equal(removeHelpAlias, detailedRemoveHelp);
 
   const { stdout: detailedListHelp } = await runCli('help', 'list');
   assert.match(detailedListHelp, /catalog skill names/);
+  const { stdout: listHelpAlias } = await runCli('list', 'help');
+  assert.equal(listHelpAlias, detailedListHelp);
 
   const { stdout: detailedHelpHelp } = await runCli('help', 'help');
   assert.match(detailedHelpHelp, /command-specific help/);
