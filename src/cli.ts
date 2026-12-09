@@ -12,7 +12,8 @@ Usage:
   ai-drivers list
 
 Install options:
-  --all                 Install all six skills from the catalog
+  --all                 Install all skills from the catalog
+  --exclude <skill>     Exclude a skill when using --all (repeatable)
   --context "..."       Save project context to .agents/skills-context.md
   --context-file <path> Read context from an existing file
   --language <code>     Response and documentation language (translations: en, es, fr)
@@ -36,8 +37,23 @@ function value(args: string[], ...flags: string[]): string | undefined {
   return index >= 0 ? args[index + 1] : undefined;
 }
 
+function values(args: string[], flag: string): string[] {
+  const result: string[] = [];
+  for (let index = 0; index < args.length; index += 1) {
+    if (args[index] === flag && args[index + 1]) result.push(args[index + 1]);
+  }
+  return result;
+}
+
 function positionalSkills(args: string[]): string[] {
-  const valueFlags = new Set(['--context', '--context-file', '--language', '--lang', '--cwd']);
+  const valueFlags = new Set([
+    '--context',
+    '--context-file',
+    '--language',
+    '--lang',
+    '--cwd',
+    '--exclude',
+  ]);
   const skills: string[] = [];
 
   for (let index = 0; index < args.length; index += 1) {
@@ -68,10 +84,12 @@ async function main(): Promise<void> {
   const contextFile = value(args, '--context-file');
   const language = value(args, '--language', '--lang');
   const cwd = resolve(value(args, '--cwd') ?? process.cwd());
+  const exclude = values(args, '--exclude');
   const selected = await install({
     cwd,
     skills,
     all: args.includes('--all'),
+    exclude,
     context,
     contextFile,
     language,

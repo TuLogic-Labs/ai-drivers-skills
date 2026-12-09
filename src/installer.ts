@@ -10,6 +10,7 @@ export interface InstallOptions {
   cwd: string;
   skills: string[];
   all: boolean;
+  exclude?: string[];
   context?: string;
   contextFile?: string;
   language?: string;
@@ -19,7 +20,20 @@ export interface InstallOptions {
 
 export async function install(options: InstallOptions): Promise<SkillName[]> {
   const language = options.language ? normalizeLanguage(options.language) : undefined;
-  const selected = options.all ? [...skillNames] : options.skills.filter(isSkillName);
+  const excluded = options.exclude ?? [];
+
+  if (excluded.length > 0 && !options.all) {
+    throw new Error('--exclude can only be used together with --all.');
+  }
+
+  const invalidExcluded = excluded.filter((skill) => !isSkillName(skill));
+  if (invalidExcluded.length > 0) {
+    throw new Error(`Unknown skills in --exclude: ${invalidExcluded.join(', ')}.`);
+  }
+
+  const selected = options.all
+    ? skillNames.filter((skill) => !excluded.includes(skill))
+    : options.skills.filter(isSkillName);
 
   if (selected.length === 0) {
     throw new Error('No valid skills selected. Use --all or provide catalog skill names.');
