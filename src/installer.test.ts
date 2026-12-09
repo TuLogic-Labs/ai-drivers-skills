@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { skillNames } from './catalog.js';
 import { install } from './installer.js';
 
 const packageRoot = await mkdtemp(join(tmpdir(), 'dev-skills-'));
@@ -29,6 +30,72 @@ try {
     'Node.js + TypeScript\n',
   );
   await assert.rejects(readFile(join(packageRoot, 'docs/constitution.md')), { code: 'ENOENT' });
+
+  const complete = await install({
+    cwd: packageRoot,
+    skills: [],
+    all: true,
+    force: false,
+  });
+  assert.deepEqual(complete, [...skillNames]);
+
+  const exclusionRoot = await mkdtemp(join(tmpdir(), 'dev-skills-exclude-'));
+  try {
+    const excluded = await install({
+      cwd: exclusionRoot,
+      skills: [],
+      all: true,
+      exclude: ['git-workflow', 'issue-management'],
+      force: false,
+    });
+
+    assert.deepEqual(excluded, [
+      'code-explanation',
+      'feature-implementation',
+      'spec-driven-development',
+      'quality-verification',
+    ]);
+    await assert.rejects(readdir(join(exclusionRoot, '.agents/skills/git-workflow')), {
+      code: 'ENOENT',
+    });
+    await assert.rejects(readdir(join(exclusionRoot, '.agents/skills/issue-management')), {
+      code: 'ENOENT',
+    });
+    await readdir(join(exclusionRoot, '.agents/skills/code-explanation'));
+
+    await assert.rejects(
+      install({
+        cwd: exclusionRoot,
+        skills: [],
+        all: false,
+        exclude: ['git-workflow'],
+        force: false,
+      }),
+      /--exclude can only be used together with --all/,
+    );
+    await assert.rejects(
+      install({
+        cwd: exclusionRoot,
+        skills: [],
+        all: true,
+        exclude: ['not-a-skill'],
+        force: false,
+      }),
+      /Unknown skills in --exclude: not-a-skill/,
+    );
+    await assert.rejects(
+      install({
+        cwd: exclusionRoot,
+        skills: [],
+        all: true,
+        exclude: [...skillNames],
+        force: false,
+      }),
+      /No valid skills selected/,
+    );
+  } finally {
+    await rm(exclusionRoot, { recursive: true, force: true });
+  }
 
   const templateRoot = await mkdtemp(join(tmpdir(), 'dev-skills-context-template-'));
   try {

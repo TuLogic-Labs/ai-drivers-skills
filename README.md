@@ -127,6 +127,18 @@ npx --no-install ai-drivers list
 
 Install every skill in the catalog. Do not combine it with skill names unless you intentionally want the complete catalog; otherwise pass the specific names instead.
 
+### `--exclude <skill>`
+
+Exclude one or more skills when installing the complete catalog. Repeat the option for multiple skills:
+
+```bash
+npx --no-install ai-drivers install --all \
+  --exclude git-workflow \
+  --exclude issue-management
+```
+
+This option requires `--all`. Skill names are validated against the catalog, and the command fails if all skills are excluded. Exclusions do not remove skills installed by an earlier command.
+
 ### `<skill> [skill...]`
 
 Install one or more skills by name. Invalid names are ignored; if no valid skill remains, the command fails. Use `ai-drivers list` to see the catalog.
