@@ -3,7 +3,7 @@
 ## Files and responsibilities
 
 - `src/command-help.ts`: define the supported command catalog, short descriptions, detailed usage text and command lookup. RF-1–RF-8, RF-10, NFR-1–NFR-2
-- `src/cli.ts`: route `help <command>`, render command entries in general help, and reuse command documentation for `install --help` and `remove --help` without changing command behavior. RF-1–RF-9
+- `src/cli.ts`: route `help <command>` and `<command> help`, render command entries in general help, and reuse command documentation for `install --help` and `remove --help` without changing command behavior. RF-1–RF-11
 - `src/cli.test.ts`: cover general command listing, detailed help for every command, invalid commands, compatibility forms and existing skill help. RF-1–RF-10, NFR-3
 - `README.md`: document general command discovery and detailed command help examples. NFR-4
 - `specs/009-command-help/spec.md`: preserve approved requirements and clarification.
@@ -18,11 +18,12 @@
 4. An unknown command produces a clear error before any skill-help resolution or filesystem operation.
 5. The existing `install --help` branch renders the install command documentation from the same source.
 6. The existing `remove --help` branch renders the remove command documentation from the same source.
-7. `list`, `ai-drivers <skill> help` and all installation/removal execution paths retain their existing behavior.
+7. `ai-drivers <command> help` routes `install`, `remove` and `list` to the same command documentation as `help <command>`.
+8. `list`, `ai-drivers <skill> help` and all installation/removal execution paths retain their existing behavior.
 
 ## Interfaces and effects
 
-- New public forms: `ai-drivers help install`, `ai-drivers help remove`, `ai-drivers help list` and `ai-drivers help help`.
+- New public forms: `ai-drivers help install`, `ai-drivers help remove`, `ai-drivers help list`, `ai-drivers help help`, `ai-drivers install help`, `ai-drivers remove help` and `ai-drivers list help`.
 - General help output gains a Commands section before the Skills section.
 - Command help is read-only and has no filesystem effects.
 - No runtime dependency or new command behavior is introduced.
@@ -42,6 +43,7 @@
 - Invalid command: assert a non-zero result and clear error for `help unknown-command`. RF-8.
 - Compatibility: assert `install --help`, `remove --help`, `list` and skill-specific help remain available. RF-9.
 - Language interaction: assert `help --language es` still returns localized skill descriptions while Commands remains available. RF-1, RF-9.
+- Command aliases: assert `install help`, `remove help` and `list help` match their `help <command>` output. RF-11.
 - Run `npm run format:check`, `npm run lint`, `npm run check`, and `npm test`.
 
 ## Final documentation

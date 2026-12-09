@@ -138,6 +138,14 @@ npx --no-install ai-drivers help list
 npx --no-install ai-drivers help help
 ```
 
+Command-oriented aliases are also supported:
+
+```bash
+npx --no-install ai-drivers install help
+npx --no-install ai-drivers remove help
+npx --no-install ai-drivers list help
+```
+
 The existing command-specific forms remain available:
 
 ```bash

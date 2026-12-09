@@ -15,6 +15,12 @@
 - [x] **T5. Validate the implementation and record traceability evidence.** RF-1–RF-10, NFR-1–NFR-4
   - Done when: `npm run format:check`, `npm run lint`, `npm run check`, and `npm test` pass; final documentation and this task list record the implemented behavior and validation results.
 
+- [x] **T6. Add tests for command-oriented help aliases.** RF-11, NFR-3
+  - Done when: tests assert `install help`, `remove help` and `list help` return the same documentation as `help <command>` without changing command execution behavior.
+
+- [x] **T7. Integrate aliases, update documentation and validate the scope extension.** RF-11, NFR-4
+  - Done when: CLI routing supports all command-help aliases, README and CLI usage document them, official quality controls pass, and this task list records the evidence.
+
 ## Validation evidence
 
 - `npm run format:check`: passed.
@@ -22,3 +28,5 @@
 - `npm run check`: passed, including the skill genericity audit.
 - `npm test`: passed, including installer and CLI help tests.
 - `make ci`: passed.
+- Command-oriented aliases: covered by CLI tests and README documentation.
+- `make ci`: passed after the alias extension.

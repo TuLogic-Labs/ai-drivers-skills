@@ -2,7 +2,7 @@
 import { createInterface } from 'node:readline/promises';
 import { resolve } from 'node:path';
 import { isSkillName } from './catalog.js';
-import { commandHelp, commandList } from './command-help.js';
+import { commandHelp, commandList, isCommandName } from './command-help.js';
 import { generalHelp, skillHelp } from './help.js';
 import { install } from './installer.js';
 import { skillNames } from './catalog.js';
@@ -100,6 +100,12 @@ async function main(): Promise<void> {
     });
     console.log(`Commands:\n${commandList()}\n\nSkills:\n${skills}`);
     return;
+  }
+  if (args[0] === 'help' && command && command !== 'help') {
+    if (isCommandName(command)) {
+      console.log(commandHelp(command));
+      return;
+    }
   }
   if (command === 'remove') {
     await removeCommand(args);
