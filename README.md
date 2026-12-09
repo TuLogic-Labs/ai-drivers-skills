@@ -148,6 +148,32 @@ available, the bundled English documentation is used. General help can
 therefore contain descriptions in different languages when the project has a
 mixed-language installation.
 
+## Remove an installed skill
+
+Remove one skill from the current project. The CLI asks for confirmation by
+default:
+
+```bash
+npx --no-install ai-drivers remove code-explanation
+```
+
+The skill-oriented alias is also supported:
+
+```bash
+npx --no-install ai-drivers code-explanation remove
+```
+
+Use `--yes` or `-y` for automation, and `--cwd` to target another project:
+
+```bash
+npx --no-install ai-drivers remove code-explanation --yes --cwd /path/to/project
+```
+
+Only `.agents/skills/code-explanation/` is removed. Other skills,
+`.agents/skills-context.md`, `docs/constitution.md`, and files outside the
+selected skill directory are preserved. Any response other than `y` or `yes`
+cancels the operation.
+
 ## Installation parameters
 
 ### `--all`
