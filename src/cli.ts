@@ -13,7 +13,7 @@ Usage:
 
 Install options:
   --all                 Install all skills from the catalog
-  --exclude <skill>     Exclude a skill when using --all (repeatable)
+  --exclude <skill>     Exclude skills with repeated or comma-separated values
   --context "..."       Save project context to .agents/skills-context.md
   --context-file <path> Read context from an existing file
   --language <code>     Response and documentation language (translations: en, es, fr)
@@ -40,7 +40,9 @@ function value(args: string[], ...flags: string[]): string | undefined {
 function values(args: string[], flag: string): string[] {
   const result: string[] = [];
   for (let index = 0; index < args.length; index += 1) {
-    if (args[index] === flag && args[index + 1]) result.push(args[index + 1]);
+    if (args[index] === flag && args[index + 1]) {
+      result.push(...args[index + 1].split(',').map((value) => value.trim()));
+    }
   }
   return result;
 }

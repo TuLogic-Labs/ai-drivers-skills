@@ -129,15 +129,15 @@ Install every skill in the catalog. Do not combine it with skill names unless yo
 
 ### `--exclude <skill>`
 
-Exclude one or more skills when installing the complete catalog. Repeat the option for multiple skills:
+Exclude one or more skills when installing the complete catalog. Repeat the option or provide comma-separated values:
 
 ```bash
 npx --no-install ai-drivers install --all \
   --exclude git-workflow \
-  --exclude issue-management
+  --exclude issue-management,code-explanation
 ```
 
-This option requires `--all`. Skill names are validated against the catalog, and the command fails if all skills are excluded. Exclusions do not remove skills installed by an earlier command.
+This option requires `--all`. Skill names are validated against the catalog, empty values fail, and the command fails if all skills are excluded. Exclusions do not remove skills installed by an earlier command.
 
 ### `<skill> [skill...]`
 
