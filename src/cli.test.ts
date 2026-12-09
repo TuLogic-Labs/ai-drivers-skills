@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { execFile as execFileCallback } from 'node:child_process';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { execFile as execFileCallback, spawn } from 'node:child_process';
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
@@ -12,6 +12,42 @@ const cliPath = join(dirname(fileURLToPath(import.meta.url)), 'cli.js');
 
 async function runCli(...args: string[]): Promise<{ stdout: string; stderr: string }> {
   return execFile(process.execPath, [cliPath, ...args]);
+}
+
+function runInteractive(
+  args: string[],
+  cwd: string,
+  input: string,
+): Promise<{ stdout: string; stderr: string; code: number | null }> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [cliPath, ...args], { cwd });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (chunk: Buffer) => {
+      stdout += chunk.toString();
+    });
+    child.stderr.on('data', (chunk: Buffer) => {
+      stderr += chunk.toString();
+    });
+    child.once('error', reject);
+    child.once('close', (code) => resolve({ stdout, stderr, code }));
+    child.stdin.end(input);
+  });
+}
+
+async function createInstalledProject(parent: string, name: string): Promise<string> {
+  const project = await mkdtemp(join(parent, `${name}-`));
+  await mkdir(join(project, '.agents/skills/code-explanation/nested'), { recursive: true });
+  await writeFile(
+    join(project, '.agents/skills/code-explanation/nested/file.md'),
+    'skill content',
+    'utf8',
+  );
+  await mkdir(join(project, '.agents/skills/quality-verification'), { recursive: true });
+  await writeFile(join(project, '.agents/skills-context.md'), 'approved context\n', 'utf8');
+  await mkdir(join(project, 'docs'), { recursive: true });
+  await writeFile(join(project, 'docs/constitution.md'), 'approved constitution\n', 'utf8');
+  return project;
 }
 
 const testRoot = await mkdtemp(join(tmpdir(), 'dev-skills-cli-help-'));
@@ -62,6 +98,61 @@ try {
 
   const { stdout: installHelp } = await runCli('install', '--help');
   assert.match(installHelp, /--exclude/);
+
+  const confirmedRoot = await createInstalledProject(testRoot, 'confirmed');
+  const confirmed = await runInteractive(['remove', 'code-explanation'], confirmedRoot, 'YES\n');
+  assert.equal(confirmed.code, 0);
+  assert.match(confirmed.stdout, /removed/i);
+  await assert.rejects(
+    readFile(join(confirmedRoot, '.agents/skills/code-explanation/nested/file.md')),
+    {
+      code: 'ENOENT',
+    },
+  );
+  assert.equal(
+    await readFile(join(confirmedRoot, '.agents/skills-context.md'), 'utf8'),
+    'approved context\n',
+  );
+  assert.equal(
+    await readFile(join(confirmedRoot, 'docs/constitution.md'), 'utf8'),
+    'approved constitution\n',
+  );
+  await readdir(join(confirmedRoot, '.agents/skills/quality-verification'));
+
+  const canceledRoot = await createInstalledProject(testRoot, 'canceled');
+  const canceled = await runInteractive(['remove', 'code-explanation'], canceledRoot, 'n\n');
+  assert.equal(canceled.code, 0);
+  assert.match(canceled.stdout, /canceled/i);
+  await readFile(join(canceledRoot, '.agents/skills/code-explanation/nested/file.md'));
+
+  const aliasRoot = await createInstalledProject(testRoot, 'alias');
+  const alias = await runCli('code-explanation', 'remove', '--yes', '--cwd', aliasRoot);
+  assert.match(alias.stdout, /removed/i);
+  await assert.rejects(
+    readFile(join(aliasRoot, '.agents/skills/code-explanation/nested/file.md')),
+    {
+      code: 'ENOENT',
+    },
+  );
+
+  const shortYesRoot = await createInstalledProject(testRoot, 'short-yes');
+  await runCli('remove', 'code-explanation', '-y', '--cwd', shortYesRoot);
+  await assert.rejects(
+    readFile(join(shortYesRoot, '.agents/skills/code-explanation/nested/file.md')),
+    {
+      code: 'ENOENT',
+    },
+  );
+
+  await assert.rejects(runCli('remove', 'unknown-skill', '--yes'), /Unknown skill/);
+  const missingRoot = await mkdtemp(join(testRoot, 'missing-'));
+  await assert.rejects(
+    runCli('remove', 'code-explanation', '--yes', '--cwd', missingRoot),
+    /not installed/i,
+  );
+
+  const removeHelp = await runCli('remove', '--help');
+  assert.match(removeHelp.stdout, /--yes/);
 } finally {
   await rm(testRoot, { recursive: true, force: true });
 }

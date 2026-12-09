@@ -1,9 +1,11 @@
 #!/usr/bin/env node
+import { createInterface } from 'node:readline/promises';
 import { resolve } from 'node:path';
 import { isSkillName } from './catalog.js';
 import { generalHelp, skillHelp } from './help.js';
 import { install } from './installer.js';
 import { skillNames } from './catalog.js';
+import { assertSkillInstalled, removeSkill } from './remover.js';
 
 function help(): void {
   console.log(`ai-drivers — installs reusable skills for coding agents
@@ -13,6 +15,8 @@ Usage:
   ai-drivers install <skill> [skill...] [options]
   ai-drivers help [--language <code>]
   ai-drivers <skill> help [--language <code>]
+  ai-drivers remove <skill> [options]
+  ai-drivers <skill> remove [options]
   ai-drivers list
 
 Install options:
@@ -26,6 +30,11 @@ Install options:
   --cwd <path>          Target project (defaults to the current directory)
   --force               Overwrite existing files
   --help                Show this help
+
+Remove options:
+  --yes, -y             Skip the removal confirmation prompt
+  --cwd <path>          Target project (defaults to the current directory)
+  --help                Show removal help
 
 When no --context or --context-file is provided, a structured project context
 template is created at .agents/skills-context.md if it does not exist.
@@ -84,6 +93,19 @@ async function main(): Promise<void> {
     );
     return;
   }
+  if (command === 'remove') {
+    await removeCommand(args);
+    return;
+  }
+  if (args[0] === 'remove') {
+    if (!isSkillName(command ?? '')) {
+      throw new Error(
+        `Unknown skill: "${command ?? ''}". Use "ai-drivers list" to see the catalog.`,
+      );
+    }
+    await removeCommand([command, ...args.slice(1)]);
+    return;
+  }
   if (args[0] === 'help') {
     if (!isSkillName(command ?? '')) {
       throw new Error(
@@ -129,6 +151,54 @@ async function main(): Promise<void> {
   console.log('Project context available at .agents/skills-context.md');
   if (args.includes('--with-constitution'))
     console.log('Constitution draft saved to docs/constitution.md');
+}
+
+async function removeCommand(args: string[]): Promise<void> {
+  if (args.includes('--help')) {
+    console.log(`Usage:
+  ai-drivers remove <skill> [options]
+  ai-drivers <skill> remove [options]
+
+Options:
+  --yes, -y       Skip the removal confirmation prompt
+  --cwd <path>    Target project (defaults to the current directory)
+  --help          Show this help
+`);
+    return;
+  }
+
+  const skill = positionalRemoveSkill(args);
+  if (!skill) throw new Error('Provide a catalog skill name to remove.');
+
+  const cwd = resolve(value(args, '--cwd') ?? process.cwd());
+  await assertSkillInstalled(skill, cwd);
+  const confirmed = args.includes('--yes') || args.includes('-y') || (await confirmRemoval(skill));
+  if (!confirmed) {
+    console.log(`Removal of ${skill} canceled.`);
+    return;
+  }
+
+  await removeSkill(skill, cwd);
+  console.log(`Removed ${skill} from ${cwd}.`);
+}
+
+function positionalRemoveSkill(args: string[]): string | undefined {
+  const skill = args.find((arg, index) => {
+    if (arg === '--cwd') return false;
+    if (index > 0 && args[index - 1] === '--cwd') return false;
+    return !arg.startsWith('-');
+  });
+  return skill;
+}
+
+async function confirmRemoval(skill: string): Promise<boolean> {
+  const readline = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const answer = await readline.question(`Remove skill "${skill}"? [y/N] `);
+    return /^(?:y|yes)$/i.test(answer.trim());
+  } finally {
+    readline.close();
+  }
 }
 
 main().catch((error: unknown) => {
