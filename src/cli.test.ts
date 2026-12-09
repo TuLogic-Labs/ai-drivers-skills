@@ -102,6 +102,7 @@ try {
   const confirmedRoot = await createInstalledProject(testRoot, 'confirmed');
   const confirmed = await runInteractive(['remove', 'code-explanation'], confirmedRoot, 'YES\n');
   assert.equal(confirmed.code, 0);
+  assert.match(confirmed.stdout, /The following skill will be removed:\n- code-explanation/);
   assert.match(confirmed.stdout, /removed/i);
   await assert.rejects(
     readFile(join(confirmedRoot, '.agents/skills/code-explanation/nested/file.md')),
@@ -153,6 +154,36 @@ try {
 
   const removeHelp = await runCli('remove', '--help');
   assert.match(removeHelp.stdout, /--yes/);
+  assert.match(removeHelp.stdout, /--all/);
+
+  const allRoot = await createInstalledProject(testRoot, 'all');
+  await mkdir(join(allRoot, '.agents/skills/foreign-skill'), { recursive: true });
+  await writeFile(join(allRoot, '.agents/skills/foreign-skill/SKILL.md'), 'foreign skill', 'utf8');
+  const all = await runInteractive(['remove', '--all', '--cwd', allRoot], allRoot, 'y\n');
+  assert.equal(all.code, 0);
+  assert.match(
+    all.stdout,
+    /The following skills will be removed:[\s\S]*- code-explanation[\s\S]*- quality-verification/,
+  );
+  await assert.rejects(readFile(join(allRoot, '.agents/skills/code-explanation/nested/file.md')), {
+    code: 'ENOENT',
+  });
+  await readdir(join(allRoot, '.agents/skills/foreign-skill'));
+  await readFile(join(allRoot, '.agents/skills-context.md'));
+  await readFile(join(allRoot, 'docs/constitution.md'));
+
+  const allYesRoot = await createInstalledProject(testRoot, 'all-yes');
+  const allYes = await runCli('remove', '--all', '--yes', '--cwd', allYesRoot);
+  assert.match(allYes.stdout, /The following skills will be removed:/);
+  await assert.rejects(readFile(join(allYesRoot, '.agents/skills/quality-verification')), {
+    code: 'ENOENT',
+  });
+
+  const emptyRoot = await mkdtemp(join(testRoot, 'empty-'));
+  await assert.rejects(
+    runCli('remove', '--all', '--yes', '--cwd', emptyRoot),
+    /No installed skills/,
+  );
 } finally {
   await rm(testRoot, { recursive: true, force: true });
 }

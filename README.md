@@ -169,6 +169,17 @@ Use `--yes` or `-y` for automation, and `--cwd` to target another project:
 npx --no-install ai-drivers remove code-explanation --yes --cwd /path/to/project
 ```
 
+Before removing a skill, the CLI displays the exact list of targets. To remove
+all installed skills from the catalog, use:
+
+```bash
+npx --no-install ai-drivers remove --all
+npx --no-install ai-drivers remove --all --yes
+```
+
+The list is displayed even with `--yes`. Unknown directories inside
+`.agents/skills/` are not included in `--all` and are preserved.
+
 Only `.agents/skills/code-explanation/` is removed. Other skills,
 `.agents/skills-context.md`, `docs/constitution.md`, and files outside the
 selected skill directory are preserved. Any response other than `y` or `yes`
