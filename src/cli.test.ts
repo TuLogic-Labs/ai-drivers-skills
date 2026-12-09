@@ -54,6 +54,12 @@ const testRoot = await mkdtemp(join(tmpdir(), 'dev-skills-cli-help-'));
 
 try {
   const { stdout: generalHelp } = await runCli('help');
+  assert.match(generalHelp, /Commands:/);
+  assert.match(generalHelp, /Skills:/);
+  assert.match(generalHelp, /install.*Install skills/);
+  assert.match(generalHelp, /remove.*Remove installed skills/);
+  assert.match(generalHelp, /list.*List catalog skill names/);
+  assert.match(generalHelp, /help.*Show help/);
   for (const skill of skillNames) assert.match(generalHelp, new RegExp(skill));
   assert.match(generalHelp, /Explain code, functions, flows, and modules/);
   assert.match(generalHelp, /Implement a complete capability/);
@@ -98,6 +104,25 @@ try {
 
   const { stdout: installHelp } = await runCli('install', '--help');
   assert.match(installHelp, /--exclude/);
+
+  const { stdout: detailedInstallHelp } = await runCli('help', 'install');
+  assert.match(detailedInstallHelp, /Usage:/);
+  assert.match(detailedInstallHelp, /--with-constitution/);
+
+  const { stdout: detailedRemoveHelp } = await runCli('help', 'remove');
+  assert.match(detailedRemoveHelp, /--all/);
+  assert.match(detailedRemoveHelp, /--yes/);
+
+  const { stdout: detailedListHelp } = await runCli('help', 'list');
+  assert.match(detailedListHelp, /catalog skill names/);
+
+  const { stdout: detailedHelpHelp } = await runCli('help', 'help');
+  assert.match(detailedHelpHelp, /command-specific help/);
+
+  const { stdout: localizedGeneralHelp } = await runCli('help', '--language', 'es');
+  assert.match(localizedGeneralHelp, /Commands:/);
+  assert.match(localizedGeneralHelp, /Explicar código/);
+  await assert.rejects(runCli('help', 'unknown-command'), /Unknown command/);
 
   const confirmedRoot = await createInstalledProject(testRoot, 'confirmed');
   const confirmed = await runInteractive(['remove', 'code-explanation'], confirmedRoot, 'YES\n');
