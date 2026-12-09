@@ -121,6 +121,33 @@ List the available skill names with:
 npx --no-install ai-drivers list
 ```
 
+## Explore skills
+
+Show every catalog skill with a short description:
+
+```bash
+npx --no-install ai-drivers help
+```
+
+Show the complete documentation for one skill:
+
+```bash
+npx --no-install ai-drivers code-explanation help
+```
+
+Select the help language explicitly with `--language` or `--lang`:
+
+```bash
+npx --no-install ai-drivers code-explanation help --language es
+npx --no-install ai-drivers help --lang fr
+```
+
+Without an explicit language, help uses the language of each installed skill in
+the current project. If a skill is not installed or its translation is not
+available, the bundled English documentation is used. General help can
+therefore contain descriptions in different languages when the project has a
+mixed-language installation.
+
 ## Installation parameters
 
 ### `--all`

@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import { resolve } from 'node:path';
+import { isSkillName } from './catalog.js';
+import { generalHelp, skillHelp } from './help.js';
 import { install } from './installer.js';
 import { skillNames } from './catalog.js';
 
@@ -9,6 +11,8 @@ function help(): void {
 Usage:
   ai-drivers install --all [options]
   ai-drivers install <skill> [skill...] [options]
+  ai-drivers help [--language <code>]
+  ai-drivers <skill> help [--language <code>]
   ai-drivers list
 
 Install options:
@@ -27,6 +31,8 @@ When no --context or --context-file is provided, a structured project context
 template is created at .agents/skills-context.md if it does not exist.
 
 Examples:
+  npx ai-drivers help
+  npx ai-drivers code-explanation help --language es
   npx ai-drivers install --all --language es --context "Node API with PostgreSQL and Vitest"
   npx ai-drivers install code-explanation quality-verification --context-file ./PROJECT.md
 `);
@@ -72,6 +78,26 @@ function positionalSkills(args: string[]): string[] {
 
 async function main(): Promise<void> {
   const [, , command, ...args] = process.argv;
+  if (command === 'help') {
+    console.log(
+      await generalHelp({ cwd: process.cwd(), language: value(args, '--language', '--lang') }),
+    );
+    return;
+  }
+  if (args[0] === 'help') {
+    if (!isSkillName(command ?? '')) {
+      throw new Error(
+        `Unknown skill: "${command ?? ''}". Use "ai-drivers help" to see the catalog.`,
+      );
+    }
+    console.log(
+      await skillHelp(command, {
+        cwd: process.cwd(),
+        language: value(args, '--language', '--lang'),
+      }),
+    );
+    return;
+  }
   if (command === 'list') {
     console.log(skillNames.join('\n'));
     return;

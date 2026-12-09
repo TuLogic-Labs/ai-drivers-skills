@@ -37,7 +37,7 @@
     "format:check": "prettier . --check",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "test": "npm run build && node --test dist/installer.test.js",
+    "test": "npm run build && node --test dist/installer.test.js dist/cli.test.js",
     "prepare": "npm run build && husky"
   },
   "engines": {
