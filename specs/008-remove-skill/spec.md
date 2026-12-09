@@ -24,6 +24,8 @@ alter project context, other skills, Constitution files or arbitrary paths.
 - US-3. As an automation author, I want `--yes` or `-y` to confirm removal non-interactively so that scripts can manage installations.
 - US-4. As a developer, I want to target another project with `--cwd` so that I can manage a consumer project without changing directories.
 - US-5. As a developer, I want removal to preserve unrelated project files so that cleanup has a narrow and predictable effect.
+- US-6. As a developer, I want to see the exact skills that will be removed before confirming so that I understand the operation's scope.
+- US-7. As a developer, I want to remove all installed catalog skills at once so that I can reset the project's skill installation without deleting project context.
 
 ## Definitions
 
@@ -44,6 +46,10 @@ alter project context, other skills, Constitution files or arbitrary paths.
 - RF-8: WHEN the requested catalog skill is not installed in the target project, THE SYSTEM SHALL fail with a clear error and a non-zero exit code.
 - RF-9: WHEN `--cwd <path>` is supplied, THE SYSTEM SHALL inspect and modify only the corresponding target project's `.agents/skills/` directory.
 - RF-10: THE SYSTEM SHALL preserve `.agents/skills-context.md`, other skill directories, `docs/constitution.md`, and files outside the selected skill directory.
+- RF-11: WHEN an individual or `--all` removal target is resolved, THE SYSTEM SHALL display the complete list of skills that will be removed before confirmation or deletion.
+- RF-12: WHEN `ai-drivers remove --all` is invoked, THE SYSTEM SHALL select all installed skills whose names are in the catalog and SHALL not select unknown directories under `.agents/skills/`.
+- RF-13: WHEN `--all` finds no installed catalog skills, THE SYSTEM SHALL fail with a clear error and SHALL not modify the target project.
+- RF-14: WHEN `--yes` or `-y` is used with `--all`, THE SYSTEM SHALL still display the removal list before deleting the selected skills.
 
 ## Non-functional requirements
 
@@ -52,6 +58,7 @@ alter project context, other skills, Constitution files or arbitrary paths.
 - NFR-3: The implementation SHALL use existing Node.js and TypeScript tooling without adding a runtime dependency.
 - NFR-4: Tests SHALL cover affirmative confirmation, cancellation, `--yes`, `-y`, unknown skill, uninstalled skill, `--cwd`, alias syntax and preservation of unrelated files.
 - NFR-5: README and CLI help SHALL document the canonical command, alias, confirmation behavior and automation option.
+- NFR-6: README and CLI help SHALL document `remove --all`, the preview list and the preserved project files.
 
 ## Edge cases
 
@@ -63,10 +70,14 @@ alter project context, other skills, Constitution files or arbitrary paths.
 - The target project does not exist yet.
 - Other skill directories, context and Constitution files exist beside the target.
 - The canonical and alias command forms are both used.
+- `remove --all` finds multiple installed catalog skills.
+- `remove --all` encounters unknown directories under `.agents/skills/`.
+- `remove --all` finds no installed catalog skills.
 
 ## Out of scope
 
 - Removing multiple skills in one command.
+- Removing arbitrary or unknown directories with `--all`.
 - Removing skills from the package catalog or source `skill-definitions/`.
 - Automatically updating `.agents/skills-context.md` after removal.
 - Removing the project Constitution or any file outside the selected installed skill directory.
@@ -81,8 +92,8 @@ alter project context, other skills, Constitution files or arbitrary paths.
 
 ## Completion criteria
 
-- [x] Canonical and alias removal commands are implemented.
-- [x] Confirmation, cancellation, automation and safety boundaries are tested.
+- [x] Canonical, alias and `--all` removal commands are implemented.
+- [x] Preview listing, confirmation, cancellation, automation and safety boundaries are tested.
 - [x] README and CLI help document the final behavior.
 - [x] Official quality controls pass.
 

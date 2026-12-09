@@ -5,7 +5,7 @@ import { isSkillName } from './catalog.js';
 import { generalHelp, skillHelp } from './help.js';
 import { install } from './installer.js';
 import { skillNames } from './catalog.js';
-import { assertSkillInstalled, removeSkill } from './remover.js';
+import { assertSkillInstalled, installedSkills, removeSkill } from './remover.js';
 
 function help(): void {
   console.log(`ai-drivers — installs reusable skills for coding agents
@@ -159,7 +159,8 @@ async function removeCommand(args: string[]): Promise<void> {
   ai-drivers remove <skill> [options]
   ai-drivers <skill> remove [options]
 
-Options:
+  Options:
+  --all           Remove all installed catalog skills
   --yes, -y       Skip the removal confirmation prompt
   --cwd <path>    Target project (defaults to the current directory)
   --help          Show this help
@@ -167,19 +168,31 @@ Options:
     return;
   }
 
-  const skill = positionalRemoveSkill(args);
-  if (!skill) throw new Error('Provide a catalog skill name to remove.');
-
   const cwd = resolve(value(args, '--cwd') ?? process.cwd());
-  await assertSkillInstalled(skill, cwd);
-  const confirmed = args.includes('--yes') || args.includes('-y') || (await confirmRemoval(skill));
+  const skill = positionalRemoveSkill(args);
+  if (args.includes('--all') && skill) {
+    throw new Error('Do not combine --all with an individual skill name.');
+  }
+
+  const skills = args.includes('--all')
+    ? await installedSkills(cwd)
+    : skill
+      ? (await assertSkillInstalled(skill, cwd), [skill])
+      : [];
+  if (skills.length === 0) {
+    if (args.includes('--all')) throw new Error(`No installed skills found in ${cwd}.`);
+    throw new Error('Provide a catalog skill name to remove.');
+  }
+
+  printRemovalPreview(skills);
+  const confirmed = args.includes('--yes') || args.includes('-y') || (await confirmRemoval());
   if (!confirmed) {
-    console.log(`Removal of ${skill} canceled.`);
+    console.log('Removal canceled.');
     return;
   }
 
-  await removeSkill(skill, cwd);
-  console.log(`Removed ${skill} from ${cwd}.`);
+  for (const selected of skills) await removeSkill(selected, cwd);
+  console.log(`Removed ${skills.join(', ')} from ${cwd}.`);
 }
 
 function positionalRemoveSkill(args: string[]): string | undefined {
@@ -191,10 +204,17 @@ function positionalRemoveSkill(args: string[]): string | undefined {
   return skill;
 }
 
-async function confirmRemoval(skill: string): Promise<boolean> {
+function printRemovalPreview(skills: string[]): void {
+  const noun = skills.length === 1 ? 'skill' : 'skills';
+  console.log(
+    `The following ${noun} will be removed:\n${skills.map((skill) => `- ${skill}`).join('\n')}`,
+  );
+}
+
+async function confirmRemoval(): Promise<boolean> {
   const readline = createInterface({ input: process.stdin, output: process.stdout });
   try {
-    const answer = await readline.question(`Remove skill "${skill}"? [y/N] `);
+    const answer = await readline.question('Continue? [y/N] ');
     return /^(?:y|yes)$/i.test(answer.trim());
   } finally {
     readline.close();
